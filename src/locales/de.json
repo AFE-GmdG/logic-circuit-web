@@ -706,6 +706,8 @@
       "hostingTitle": "Hosting-Standort:",
       "hostingDefault": "Bereitstellung gemäß Server-Konfiguration des Betreibers.",
       "hostingStaticDefault": "Statische Bereitstellung (rein clientseitige Ausführung im Browser).",
+      "sidecarHostingTitle": "SideCar-Standort:",
+      "sidecarHostingDefault": "Bereitstellung gemäß Konfiguration des verbundenen SideCar-Servers.",
       "rightsSection": "Ihre Rechte",
       "rightsBody": "Bei Verarbeitung personenbezogener Daten stehen Ihnen nach Art. 15 ff. DSGVO das Recht auf Auskunft, Berichtigung, Löschung sowie Beschwerde bei einer zuständigen Datenschutzaufsichtsbehörde zu."
     },

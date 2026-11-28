@@ -706,6 +706,8 @@
       "hostingTitle": "Hosting location:",
       "hostingDefault": "Provided according to the operator's server configuration.",
       "hostingStaticDefault": "Static hosting (purely client-side execution in the browser).",
+      "sidecarHostingTitle": "SideCar location:",
+      "sidecarHostingDefault": "Provided according to the connected SideCar server's configuration.",
       "rightsSection": "Your Rights",
       "rightsBody": "Where personal data is processed, you have rights under Art. 15 et seq. GDPR to access, rectification, erasure, and to lodge a complaint with a competent supervisory authority."
     },

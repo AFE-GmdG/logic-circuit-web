@@ -12,6 +12,7 @@ import { isCollabDisabledByEnv } from "../../utils/collabIceConfig";
 import {
   fetchRuntimePrivacyConfig,
   getBuildPrivacyConfig,
+  getConfiguredCustomSidecarUrl,
   mergePrivacyConfig,
 } from "../../utils/privacyConfig";
 import { isCustomSidecarRequired } from "../../utils/sidecarStorage";
@@ -21,6 +22,7 @@ export const OPEN_PRIVACY_DIALOG_EVENT = "logic-circuit:open-privacy-dialog";
 export type PrivacyDialogProps = React.ComponentPropsWithoutRef<"div"> & {
   isOpen: boolean;
   initialConfig?: Partial<PrivacyConfig>;
+  initialSidecarHostingLocation?: string;
   onClose: () => void;
 };
 
@@ -28,6 +30,7 @@ export type PrivacyDialogProps = React.ComponentPropsWithoutRef<"div"> & {
 const PrivacyDialog = styled(({
   isOpen,
   initialConfig,
+  initialSidecarHostingLocation,
   onClose,
   ...other
 }: PrivacyDialogProps) => {
@@ -35,11 +38,17 @@ const PrivacyDialog = styled(({
   const mcpDisabled = isMcpDisabledByEnv();
   const collabDisabled = isCollabDisabledByEnv();
   const isStaticCustomOnly = isCustomSidecarRequired();
+  const configuredSidecarUrl = getConfiguredCustomSidecarUrl();
+  const hasCustomSidecar = !mcpDisabled && configuredSidecarUrl.length > 0;
+  const normalizedInitialSidecarLocation = initialSidecarHostingLocation?.trim() ?? "";
   const baseConfig = React.useMemo(
     () => mergePrivacyConfig(getBuildPrivacyConfig(), initialConfig),
     [initialConfig],
   );
   const [config, setConfig] = React.useState<PrivacyConfig>(baseConfig);
+  const [sidecarHostingLocation, setSidecarHostingLocation] = React.useState<string>(
+    normalizedInitialSidecarLocation,
+  );
 
   React.useEffect(
     () => {
@@ -50,15 +59,34 @@ const PrivacyDialog = styled(({
 
   React.useEffect(
     () => {
+      setSidecarHostingLocation(normalizedInitialSidecarLocation);
+    },
+    [
+      normalizedInitialSidecarLocation,
+      hasCustomSidecar,
+      configuredSidecarUrl,
+    ],
+  );
+
+  React.useEffect(
+    () => {
       if (!isOpen) {
         return;
       }
 
       const controller = new AbortController();
-      if (!mcpDisabled) {
-        void fetchRuntimePrivacyConfig(controller.signal).then((runtimeConfig) => {
+      if (!mcpDisabled && !isStaticCustomOnly) {
+        void fetchRuntimePrivacyConfig(controller.signal, "").then((runtimeConfig) => {
           if (runtimeConfig && !controller.signal.aborted) {
             setConfig((prev) => mergePrivacyConfig(prev, runtimeConfig));
+          }
+        });
+      }
+
+      if (hasCustomSidecar) {
+        void fetchRuntimePrivacyConfig(controller.signal, configuredSidecarUrl).then((runtimeConfig) => {
+          if (runtimeConfig && !controller.signal.aborted) {
+            setSidecarHostingLocation(runtimeConfig.hostingLocation?.trim() || normalizedInitialSidecarLocation);
           }
         });
       }
@@ -80,6 +108,10 @@ const PrivacyDialog = styled(({
     [
       isOpen,
       mcpDisabled,
+      isStaticCustomOnly,
+      hasCustomSidecar,
+      configuredSidecarUrl,
+      normalizedInitialSidecarLocation,
       onClose,
     ],
   );
@@ -171,6 +203,12 @@ const PrivacyDialog = styled(({
                 <strong>{t("dialog.privacy.hostingTitle")}</strong>{" "}
                 {config.hostingLocation || t(mcpDisabled || isStaticCustomOnly ? "dialog.privacy.hostingStaticDefault" : "dialog.privacy.hostingDefault")}
               </li>
+              {!mcpDisabled && (hasCustomSidecar || sidecarHostingLocation.length > 0) && (
+                <li data-testid="privacy-sidecar-hosting-section">
+                  <strong>{t("dialog.privacy.sidecarHostingTitle")}</strong>{" "}
+                  {sidecarHostingLocation || t("dialog.privacy.sidecarHostingDefault")}
+                </li>
+              )}
             </ul>
           </section>
 

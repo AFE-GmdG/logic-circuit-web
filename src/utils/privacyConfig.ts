@@ -40,6 +40,15 @@ export function mergePrivacyConfig(
   };
 }
 
+// Prüft, ob in den Einstellungen eine gültige benutzerdefinierte SideCar-URL hinterlegt ist
+export function getConfiguredCustomSidecarUrl(): string {
+  const storedUrl = loadSidecarBaseUrl();
+  if (storedUrl.length === 0) {
+    return "";
+  }
+  return resolveEffectiveSidecarBaseUrl({ customBaseUrl: storedUrl }) ?? "";
+}
+
 // Lädt optionale Runtime-Betreiberangaben vom Sidecar-/Dev-Endpunkt (/__mcp/privacy)
 export async function fetchRuntimePrivacyConfig(
   signal?: AbortSignal,

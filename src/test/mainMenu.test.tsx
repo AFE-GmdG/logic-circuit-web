@@ -9,6 +9,7 @@ import SimulationContextProvider from "../contexts/simulationContext/provider";
 
 import { createDemoCircuitProject, createEmptyCircuitProject } from "../utils/circuitLayout";
 import { getCircuitDeletionBlockReason } from "../utils/circuitManagement";
+import { clearSidecarBaseUrl, saveSidecarBaseUrl } from "../utils/sidecarStorage";
 
 import AppHeader from "../components/app/appHeader";
 import ConfirmDialog from "../components/app/confirmDialog";
@@ -338,6 +339,8 @@ describe("T-040: Hauptmenü, Schaltplanverwaltung & Hilfe-Dialog", () => {
     expect(configuredHtml).toContain("Musterstraße 1, 12345 Musterstadt");
     expect(configuredHtml).toContain("mailto:privacy@example.com");
     expect(configuredHtml).toContain("Deutschland, Frankfurt");
+    expect(configuredHtml).not.toContain("SideCar-Standort:");
+    expect(configuredHtml).not.toContain("privacy-sidecar-hosting-section");
 
     const fallbackHtml = renderToStaticMarkup(
       <PrivacyDialog isOpen={true} onClose={noop} />,
@@ -345,6 +348,8 @@ describe("T-040: Hauptmenü, Schaltplanverwaltung & Hilfe-Dialog", () => {
     expect(fallbackHtml).not.toContain("PRIVACY_RESPONSIBLE_NAME");
     expect(fallbackHtml).toContain("keine gesonderten Betreiberangaben");
     expect(fallbackHtml).toContain("Keine Cookies &amp; kein Tracking");
+    expect(fallbackHtml).not.toContain("SideCar-Standort:");
+    expect(fallbackHtml).not.toContain("privacy-sidecar-hosting-section");
 
     const prevDisableMcp = process.env.DISABLE_MCP;
     process.env.DISABLE_MCP = "true";
@@ -360,6 +365,90 @@ describe("T-040: Hauptmenü, Schaltplanverwaltung & Hilfe-Dialog", () => {
         delete process.env.DISABLE_MCP;
       } else {
         process.env.DISABLE_MCP = prevDisableMcp;
+      }
+    }
+  });
+
+  it("zeigt im PrivacyDialog bei konfigurierter SideCar-URL den SideCar-Standort getrennt vom Hosting-Standort", () => {
+    const originalWindow = (globalThis as { window?: Window & typeof globalThis }).window;
+    const originalCustomOnly = process.env.SIDECAR_CUSTOM_ONLY;
+    const store = new Map<string, string>();
+
+    (globalThis as { window?: Window & typeof globalThis }).window = {
+      location: {
+        protocol: "https:",
+        host: "afe-gmdg.github.io",
+        origin: "https://afe-gmdg.github.io",
+      },
+      localStorage: {
+        getItem: (key: string) => store.get(key) ?? null,
+        setItem: (key: string, value: string) => { store.set(key, value); },
+        removeItem: (key: string) => { store.delete(key); },
+      },
+    } as unknown as Window & typeof globalThis;
+
+    process.env.SIDECAR_CUSTOM_ONLY = "true";
+
+    try {
+      saveSidecarBaseUrl("http://localhost:3001");
+
+      const withLocationHtml = renderToStaticMarkup(
+        <PrivacyDialog
+          isOpen={true}
+          initialConfig={{
+            responsibleName: "Andreas Friedel",
+            hostingLocation: "GitHub Pages (USA / CDN)",
+          }}
+          initialSidecarHostingLocation="Deutschland, Frankfurt"
+          onClose={noop}
+        />,
+      );
+
+      expect(withLocationHtml).toContain("Hosting-Standort:");
+      expect(withLocationHtml).toContain("GitHub Pages (USA / CDN)");
+      expect(withLocationHtml).toContain("data-testid=\"privacy-sidecar-hosting-section\"");
+      expect(withLocationHtml).toContain("SideCar-Standort:");
+      expect(withLocationHtml).toContain("Deutschland, Frankfurt");
+
+      const withDefaultSidecarHtml = renderToStaticMarkup(
+        <PrivacyDialog
+          isOpen={true}
+          initialConfig={{
+            hostingLocation: "GitHub Pages (USA / CDN)",
+          }}
+          onClose={noop}
+        />,
+      );
+
+      expect(withDefaultSidecarHtml).toContain("GitHub Pages (USA / CDN)");
+      expect(withDefaultSidecarHtml).toContain("SideCar-Standort:");
+      expect(withDefaultSidecarHtml).toContain("Bereitstellung gemäß Konfiguration des verbundenen SideCar-Servers.");
+
+      clearSidecarBaseUrl();
+
+      const withoutSidecarHtml = renderToStaticMarkup(
+        <PrivacyDialog
+          isOpen={true}
+          initialConfig={{
+            hostingLocation: "GitHub Pages (USA / CDN)",
+          }}
+          onClose={noop}
+        />,
+      );
+
+      expect(withoutSidecarHtml).toContain("GitHub Pages (USA / CDN)");
+      expect(withoutSidecarHtml).not.toContain("SideCar-Standort:");
+      expect(withoutSidecarHtml).not.toContain("privacy-sidecar-hosting-section");
+    } finally {
+      if (originalWindow === undefined) {
+        delete (globalThis as { window?: Window & typeof globalThis }).window;
+      } else {
+        (globalThis as { window?: Window & typeof globalThis }).window = originalWindow;
+      }
+      if (originalCustomOnly === undefined) {
+        delete process.env.SIDECAR_CUSTOM_ONLY;
+      } else {
+        process.env.SIDECAR_CUSTOM_ONLY = originalCustomOnly;
       }
     }
   });

@@ -1,6 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  fetchRuntimePrivacyConfig,
+  getConfiguredCustomSidecarUrl,
+} from "../utils/privacyConfig";
+import {
   clearSidecarBaseUrl,
   DEFAULT_LOCAL_SIDECAR_URL,
   isCustomSidecarRequired,
@@ -222,5 +226,62 @@ describe("sidecarVersion (SemVer-Abgleich & Sidecar-Probe)", () => {
     expect(probe.serverVersion).toBe("1.0.0");
     expect(probe.versionCheck.relation).toBe("server-outdated");
     expect(probe.versionCheck.updateRecommended).toBe(true);
+  });
+
+  it("liefert konfigurierte SideCar-URL über getConfiguredCustomSidecarUrl und trennt Same-Origin- vs. SideCar-Privacy-Fetch", async () => {
+    const store = new Map<string, string>();
+    (globalThis as { window?: Window & typeof globalThis }).window = {
+      location: {
+        protocol: "https:",
+        host: "afe-gmdg.github.io",
+        origin: "https://afe-gmdg.github.io",
+      },
+      localStorage: {
+        getItem: (key: string) => store.get(key) ?? null,
+        setItem: (key: string, value: string) => { store.set(key, value); },
+        removeItem: (key: string) => { store.delete(key); },
+      },
+    } as unknown as Window & typeof globalThis;
+
+    const fetchMock = vi.fn().mockImplementation(async () => new Response(
+      JSON.stringify({
+        responsibleName: "SideCar Operator",
+        responsibleAddress: "Musterstraße 2",
+        contactEmail: "sidecar@example.com",
+        hostingLocation: "Deutschland, Frankfurt",
+      }),
+      { status: 200, headers: { "Content-Type": "application/json" } },
+    ));
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+
+    process.env.SIDECAR_CUSTOM_ONLY = "true";
+    expect(getConfiguredCustomSidecarUrl()).toBe("");
+
+    saveSidecarBaseUrl("http://localhost:3001/");
+    expect(getConfiguredCustomSidecarUrl()).toBe("http://localhost:3001");
+
+    // Expliziter Same-Origin-Check ("") darf im Pages-Modus keine Netzwerkanfrage senden
+    expect(await fetchRuntimePrivacyConfig(undefined, "")).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    const sidecarPrivacy = await fetchRuntimePrivacyConfig(undefined, "http://localhost:3001");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith(
+      "http://localhost:3001/__mcp/privacy",
+      expect.objectContaining({ method: "GET", cache: "no-store" }),
+    );
+    expect(sidecarPrivacy?.hostingLocation).toBe("Deutschland, Frankfurt");
+
+    clearSidecarBaseUrl();
+    expect(getConfiguredCustomSidecarUrl()).toBe("");
+
+    delete process.env.SIDECAR_CUSTOM_ONLY;
+    const sameOriginPrivacy = await fetchRuntimePrivacyConfig(undefined, "");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenLastCalledWith(
+      "/__mcp/privacy",
+      expect.objectContaining({ method: "GET", cache: "no-store" }),
+    );
+    expect(sameOriginPrivacy?.hostingLocation).toBe("Deutschland, Frankfurt");
   });
 });
