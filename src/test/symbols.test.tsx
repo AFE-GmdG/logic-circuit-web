@@ -847,7 +847,7 @@ describe("Gate Symbols & Pin Layouts", () => {
 
     const html = renderToStaticMarkup(<svg><CircuitSymbolView symbol={syncedSubSym} /></svg>);
     expect(html).toContain("data-circuit-shape=\"display\"");
-    expect(html).toContain("width=\"36\" height=\"36\"");
+    expect(html).toContain("x=\"1\" y=\"1\" width=\"34\" height=\"34\"");
     expect(html).toContain("transform=\"translate(0, 0)\"");
     expect(html).toContain("data-component=\"LedMatrixShape\"");
 

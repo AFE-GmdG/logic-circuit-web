@@ -74,6 +74,8 @@ export type MainMenuProps = React.ComponentPropsWithoutRef<"div"> & {
   onStopSimulation: () => void;
   isCleanUpVisualizationEnabled?: boolean;
   onToggleCleanUpVisualization?: () => void;
+  isWireStateVisualizationEnabled?: boolean;
+  onToggleWireStateVisualization?: () => void;
   onOpenSearch?: () => void;
   onOpenOptions: () => void;
   onOpenPrivacy?: () => void;
@@ -143,6 +145,8 @@ const MainMenu = styled(({
   onStopSimulation,
   isCleanUpVisualizationEnabled = false,
   onToggleCleanUpVisualization,
+  isWireStateVisualizationEnabled = false,
+  onToggleWireStateVisualization,
   onOpenSearch,
   onOpenOptions,
   onOpenPrivacy,
@@ -573,6 +577,14 @@ const MainMenu = styled(({
               onSelect: onToggleCleanUpVisualization,
             },
             {
+              id: "view-wire-states",
+              label: t("menu.items.viewWireStates"),
+              checked: isWireStateVisualizationEnabled,
+              disabled: !onToggleWireStateVisualization,
+              tooltip: t("menu.items.viewWireStatesTooltip"),
+              onSelect: onToggleWireStateVisualization,
+            },
+            {
               id: "view-search",
               label: t("menu.items.viewSearch"),
               shortcut: t("menu.shortcuts.search"),
@@ -639,6 +651,7 @@ const MainMenu = styled(({
       hasSelection,
       hasSymbolSelection,
       isCleanUpVisualizationEnabled,
+      isWireStateVisualizationEnabled,
       isCollabHost,
       isCollabInSession,
       isCollabNonHost,
@@ -684,6 +697,7 @@ const MainMenu = styled(({
       onStepSimulation,
       onStopSimulation,
       onToggleCleanUpVisualization,
+      onToggleWireStateVisualization,
       onToggleCollabParticipantsPanel,
       onToggleSimulation,
       onUndo,

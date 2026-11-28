@@ -408,6 +408,7 @@ const CircuitCanvas = styled(({ className, ...other }: CircuitCanvasProps) => {
     importLibraryCircuit,
     importProjectFromText,
     isCleanUpVisualizationEnabled = false,
+    isWireStateVisualizationEnabled = false,
   } = React.useContext(CircuitContext);
   const libraryContext = React.useContext(LibraryContext);
   const isEditingLibrary = libraryContext?.isEditingLibrary ?? false;
@@ -4617,7 +4618,7 @@ const CircuitCanvas = styled(({ className, ...other }: CircuitCanvasProps) => {
                   ? "var(--color-accent-primary)"
                   : "var(--color-text-primary)";
 
-              if (!isBad && !isSelected && !isCandidate && isSimulating) {
+              if (!isBad && !isSelected && !isCandidate && isSimulating && isWireStateVisualizationEnabled) {
                 const wireState = wireStateMap.get(wire.wireId);
                 if (wireState === STATE_ON1) {
                   strokeColor = "var(--color-logic-high)";
@@ -4732,7 +4733,13 @@ const CircuitCanvas = styled(({ className, ...other }: CircuitCanvasProps) => {
               const junctionConductor = wireValidation.conductorMap.byPointKey.get(gridPointKey(pt));
               let junctionFill = isBadJunction ? "var(--color-logic-error)" : "var(--color-text-primary)";
 
-              if (isSimulating && !isBadJunction && junctionConductor && junctionConductor.wires.length > 0) {
+              if (
+                isSimulating &&
+                isWireStateVisualizationEnabled &&
+                !isBadJunction &&
+                junctionConductor &&
+                junctionConductor.wires.length > 0
+              ) {
                 const wireState = wireStateMap.get(junctionConductor.wires[0].wireId);
                 if (wireState === STATE_ON1) {
                   junctionFill = "var(--color-logic-high)";
@@ -5376,7 +5383,6 @@ const CircuitCanvas = styled(({ className, ...other }: CircuitCanvasProps) => {
   },
 
   "& .circuit-wire": {
-    stroke: "var(--color-text-primary)",
     strokeWidth: 1.5,
     strokeLinecap: "round",
   },
@@ -5384,10 +5390,6 @@ const CircuitCanvas = styled(({ className, ...other }: CircuitCanvasProps) => {
   "& .circuit-wire.circuit-wire-bad": {
     stroke: "var(--color-logic-error)",
     strokeWidth: 2.2,
-  },
-
-  "& .circuit-wire-junction": {
-    fill: "var(--color-text-primary)",
   },
 
   "& .circuit-wire-junction.junction-bad": {

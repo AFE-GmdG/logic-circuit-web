@@ -560,4 +560,94 @@ describe("T-037: Hierarchischer Schaltungs-Instanzbaum (RunningTree) in der Seit
 
     runner.dispose();
   });
+
+  it("verhindert das Durchschlagen des Button-Zustands auf wegoptimierte (nicht verbundene) Display-Subschaltungs-Instanzen", () => {
+    const project = createEmptyCircuitProject("Pruned Display Button Isolation", "Main", "main");
+    const panelLc = createDefaultLogicalCircuit("lc-panel-prune", "Manual Control", "Debug");
+    panelLc.circuitShape = "display";
+    panelLc.isDisplay = true;
+
+    const btn = createCircuitButton("btn-cs", "CS", true, "right", false, 2, 2, false);
+    const btnSym = createCircuitSymbol(btn, panelLc.logicalCircuitId, 2, 2, "up", "sym-btn-cs");
+    const { pin: outPin, pinCircuit: outPinCircuit } = createPinCircuit(
+      "pin-cs-out",
+      panelLc.logicalCircuitId,
+      "output",
+      "CS",
+      1,
+      "right",
+    );
+    const outPinSym = createCircuitSymbol(outPinCircuit, panelLc.logicalCircuitId, 6, 2, "up", "sym-pin-cs");
+
+    panelLc.logicalPins = [outPin];
+    panelLc.circuitSymbols = [btnSym, outPinSym];
+    const btnOut = btnSym.jams.find((j) => j.pin.pinType === "output")!.absolutePoint;
+    const pinIn = outPinSym.jams.find((j) => j.pin.pinType === "input")!.absolutePoint;
+    panelLc.wires = [
+      createWire(panelLc.logicalCircuitId, btnOut, pinIn, "w-panel-cs"),
+    ];
+
+    project.pins.push(outPin);
+    project.logicalCircuits.push(panelLc);
+    project.circuits.set(panelLc.circuitId, panelLc);
+
+    // Instanz 1 ist in Main mit einer LED verbunden (überlebt cleanUp); Instanz 2 bleibt unverbunden (wird wegoptimiert)
+    const instConnected = createCircuitSymbol(panelLc, "main", 2, 2, "up", "sym-inst-connected");
+    const instUnconnected = createCircuitSymbol(panelLc, "main", 10, 2, "up", "sym-inst-unconnected");
+    const led = createGate("led", 1, false, "green");
+    const ledSym = createCircuitSymbol(led, "main", 8, 2, "up", "sym-led-main");
+
+    project.logicalCircuits[0].circuitSymbols.push(instConnected, instUnconnected, ledSym);
+    project.circuitSymbols.push(instConnected, instUnconnected, ledSym);
+
+    const synced = syncProjectLogicalCircuits(project);
+    const mainCircuit = synced.logicalCircuits[0];
+    const symConnected = mainCircuit.circuitSymbols.find((s) => s.circuitSymbolId === "sym-inst-connected")!;
+    const symUnconnected = mainCircuit.circuitSymbols.find((s) => s.circuitSymbolId === "sym-inst-unconnected")!;
+    const jamOut = symConnected.jams[0];
+    const jamLed = mainCircuit.circuitSymbols.find((s) => s.circuitSymbolId === "sym-led-main")!.jams[0];
+    mainCircuit.wires.push(
+      createWire("main", jamOut.absolutePoint, jamLed.absolutePoint, "w-main-led"),
+    );
+
+    const runner = new CircuitRunner(mainCircuit);
+    runner.start();
+
+    expect(runner.toggleButton("sym-inst-connected/btn-cs")).toBe(true);
+    const snap = runner.getSnapshot();
+    expect(snap.buttons["sym-inst-connected/btn-cs"]?.isOn).toBe(true);
+    expect(snap.buttons["sym-inst-unconnected/btn-cs"]).toBeUndefined();
+    expect(snap.buttons["btn-cs"]?.isOn).toBe(true);
+
+    const simCtx: React.ContextType<typeof SimulationContext> = {
+      ...DEFAULT_SIMULATION_STATE,
+      isSimulating: true,
+      snapshot: snap,
+      circuitMap: runner.circuitMap,
+      rootCircuitMap: runner.circuitMap,
+      selectedCircuitMap: runner.circuitMap,
+    };
+
+    const connectedHtml = renderToStaticMarkup(
+      <SimulationContext.Provider value={simCtx}>
+        <svg>
+          <CircuitSymbolView symbol={symConnected} />
+        </svg>
+      </SimulationContext.Provider>,
+    );
+    const unconnectedHtml = renderToStaticMarkup(
+      <SimulationContext.Provider value={simCtx}>
+        <svg>
+          <CircuitSymbolView symbol={symUnconnected} />
+        </svg>
+      </SimulationContext.Provider>,
+    );
+
+    expect(connectedHtml).toContain("class=\"toggle-indicator toggle-on\"");
+    expect(connectedHtml).not.toContain("class=\"toggle-indicator toggle-off\"");
+    expect(unconnectedHtml).toContain("class=\"toggle-indicator toggle-off\"");
+    expect(unconnectedHtml).not.toContain("class=\"toggle-indicator toggle-on\"");
+
+    runner.dispose();
+  });
 });

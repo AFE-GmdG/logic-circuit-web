@@ -215,6 +215,8 @@
       "viewCleanUp": "CleanUp-Visualisierung",
       "viewCleanUpSimTooltip": "Im Simulationsmodus automatisch aktiv; schaltet Analyse auch für den Editiermodus um",
       "viewCleanUpEditTooltip": "Ungenutzte Bauteile und Leitungen bereits im Editiermodus abgeschwächt hervorheben",
+      "viewWireStates": "Leitungszustände anzeigen",
+      "viewWireStatesTooltip": "Signalzustände von 1-Bit-Leitungen in der Simulation farbig darstellen (Bus-Leitungen bleiben weiß)",
       "viewSearch": "Suchen...",
       "viewSearchTooltip": "Durchsucht Schaltungen, Bauteile, Pins, Messsonden und Textnotizen im Projekt (Strg+F)",
       "viewOptions": "Einstellungen / Optionen...",

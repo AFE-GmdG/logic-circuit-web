@@ -61,7 +61,7 @@ const LedMatrixShape = styled(({
             key={`${r}-${c}`}
             cx={cx}
             cy={cy}
-            r={6.5}
+            r={8}
             data-cell={`${r}-${c}`}
             className={`matrix-cell-round color-${colorIndex}`}
           />,
@@ -70,10 +70,10 @@ const LedMatrixShape = styled(({
         cells.push(
           <rect
             key={`${r}-${c}`}
-            x={cx - 7}
-            y={cy - 7}
-            width={14}
-            height={14}
+            x={cx - 8}
+            y={cy - 8}
+            width={16}
+            height={16}
             rx={1.5}
             data-cell={`${r}-${c}`}
             className={`matrix-cell-rect color-${colorIndex}`}
@@ -93,10 +93,10 @@ const LedMatrixShape = styled(({
     >
       {/* Gehäuse der Matrix */}
       <rect
-        x={0}
-        y={0}
-        width={width}
-        height={height}
+        x={2}
+        y={2}
+        width={Math.max(0, width - 4)}
+        height={Math.max(0, height - 4)}
         rx={3}
         ry={3}
         className="matrix-case"

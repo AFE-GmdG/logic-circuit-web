@@ -104,7 +104,9 @@ import {
 import { parseProjectFileText } from "../../utils/storage/projectFileUtils";
 import {
   loadCleanUpVisualizationEnabled,
+  loadWireStateVisualizationEnabled,
   saveCleanUpVisualizationEnabled,
+  saveWireStateVisualizationEnabled,
 } from "../../utils/viewPreferencesStorage";
 import {
   createWire,
@@ -255,6 +257,12 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
   const isCleanUpVisualizationRef = React.useRef<boolean>(isCleanUpVisualizationEnabled);
   isCleanUpVisualizationRef.current = isCleanUpVisualizationEnabled;
 
+  const [isWireStateVisualizationEnabled, setIsWireStateVisualizationState] = React.useState<boolean>(
+    () => loadWireStateVisualizationEnabled(),
+  );
+  const isWireStateVisualizationRef = React.useRef<boolean>(isWireStateVisualizationEnabled);
+  isWireStateVisualizationRef.current = isWireStateVisualizationEnabled;
+
   const [project, setProjectState] = React.useState<CircuitProject>(() => {
     if (initialProject) {
       return initialProject;
@@ -332,6 +340,22 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
       setCleanUpVisualizationEnabled(!isCleanUpVisualizationRef.current);
     },
     [setCleanUpVisualizationEnabled],
+  );
+
+  const setWireStateVisualizationEnabled = React.useCallback(
+    (enabled: boolean) => {
+      isWireStateVisualizationRef.current = enabled;
+      setIsWireStateVisualizationState(enabled);
+      saveWireStateVisualizationEnabled(enabled);
+    },
+    [],
+  );
+
+  const toggleWireStateVisualization = React.useCallback(
+    () => {
+      setWireStateVisualizationEnabled(!isWireStateVisualizationRef.current);
+    },
+    [setWireStateVisualizationEnabled],
   );
 
   // Warnt beim Neuladen oder Schließen des Tabs vor ungespeicherten Projektänderungen
@@ -3654,6 +3678,11 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
         },
         setCleanUpVisualizationEnabled,
         toggleCleanUpVisualization,
+        get isWireStateVisualizationEnabled() {
+          return isWireStateVisualizationRef.current;
+        },
+        setWireStateVisualizationEnabled,
+        toggleWireStateVisualization,
         get activeFileHandle() {
           return activeFileHandleRef.current;
         },

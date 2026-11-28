@@ -309,6 +309,17 @@ describe("T-043: Schwebender Paste-Zustand (Floating Paste) und Bearbeiten-Menü
 
     // Manuelles Schieben zurück auf (8, 8) löst Überlappungswarnung aus, ohne das bestehende Schaltnetz zu verändern
     const collided = translatePastePayload(prepared, 2, 2);
+    const originalSym = prepared.symbols[0].symbol;
+    const translatedSym = collided.symbols[0].symbol;
+    translatedSym.jams.forEach((jam, idx) => {
+      const origJam = originalSym.jams[idx];
+      expect(jam.x).toBe(origJam.x);
+      expect(jam.y).toBe(origJam.y);
+      expect(jam.absolutePoint).toEqual({
+        x: origJam.absolutePoint.x + 2,
+        y: origJam.absolutePoint.y + 2,
+      });
+    });
     const overlapCheck = checkFloatingPasteOverlap(collided, ctx.currentCircuit);
     expect(overlapCheck.hasOverlapWarning).toBe(true);
     expect(overlapCheck.overlappingSymbolIds).toContain(prepared.symbols[0].symbol.circuitSymbolId);

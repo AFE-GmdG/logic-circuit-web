@@ -18,7 +18,7 @@ import type {
 import type SimulationError from "../../types/simulation/simulationError";
 import type SimulationErrorLocation from "../../types/simulation/simulationErrorLocation";
 import type State from "../../types/simulation/state";
-import { STATE_OFF, STATE_ON0, STATE_ON1 } from "../../types/simulation/state";
+import { STATE_OFF } from "../../types/simulation/state";
 
 import AudioEngine, { type AudioPlaybackMode } from "../../audio/audioEngine";
 import i18n from "../../i18n";
@@ -88,26 +88,17 @@ function computeWireStateMap(
 
   for (const wire of wires) {
     const indices = map.stateIndexes(wire);
-    if (indices.length === 0) {
-      result.set(wire.wireId, STATE_OFF);
+    if (indices.length !== 1) {
+      // Unverbundene / wegoptimierte Leitungen (0) und Multi-Bit-Busse (> 1) bleiben neutral
       continue;
     }
 
-    let hasOn1 = false;
-    let hasOn0 = false;
-    for (const idx of indices) {
-      if (idx === null || idx === undefined) {
-        continue;
-      }
-      const s = snap.stateArray[idx] as State;
-      if (s === STATE_ON1) {
-        hasOn1 = true;
-      } else if (s === STATE_ON0) {
-        hasOn0 = true;
-      }
+    const idx = indices[0];
+    if (idx === null || idx === undefined) {
+      continue;
     }
 
-    result.set(wire.wireId, hasOn1 ? STATE_ON1 : hasOn0 ? STATE_ON0 : STATE_OFF);
+    result.set(wire.wireId, snap.stateArray[idx] as State);
   }
 
   return result;

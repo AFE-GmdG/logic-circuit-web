@@ -82,8 +82,6 @@ export function translatePastePayload(
       y: entry.symbol.y + dy,
       jams: entry.symbol.jams.map((jam) => ({
         ...jam,
-        x: jam.x + dx,
-        y: jam.y + dy,
         absolutePoint: {
           x: jam.absolutePoint.x + dx,
           y: jam.absolutePoint.y + dy,

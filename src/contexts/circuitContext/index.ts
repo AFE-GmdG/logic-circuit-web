@@ -211,6 +211,9 @@ type CircuitContextType = {
   isCleanUpVisualizationEnabled?: boolean;
   setCleanUpVisualizationEnabled?: (enabled: boolean) => void;
   toggleCleanUpVisualization?: () => void;
+  isWireStateVisualizationEnabled?: boolean;
+  setWireStateVisualizationEnabled?: (enabled: boolean) => void;
+  toggleWireStateVisualization?: () => void;
   activeFileHandle: FileSystemFileHandleLike | null;
   activeFileName: string | null;
   setActiveFileHandle: (handle: FileSystemFileHandleLike | null, fileName?: string | null) => void;

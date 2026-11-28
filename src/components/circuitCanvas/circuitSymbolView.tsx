@@ -242,10 +242,8 @@ function resolveSymbolRenderState(
       displayValue = String(c.value ?? 0);
     }
   } else if (targetSymbol.circuit.kind === "circuitProbe") {
-    const probe = targetSymbol.circuit as Partial<CircuitProbe>;
-    const rawProbeId = probe.circuitProbeId ?? targetSymbol.circuit.circuitId;
     const instanceKey = probeInstancePath ?? getProbeInstanceId(targetCircuitMap, targetSymbol);
-    const probeSnap = snapshot?.probes[instanceKey] ?? snapshot?.probes[rawProbeId];
+    const probeSnap = snapshot?.probes[instanceKey];
     if (isSimulating && probeSnap) {
       displayValue = probeSnap.text;
     } else {
@@ -269,10 +267,9 @@ function resolveSymbolRenderState(
   let isButtonOn = false;
   if (targetSymbol.circuit.kind === "circuitButton") {
     const btn = targetSymbol.circuit as CircuitButton;
-    const rawButtonId = btn.circuitButtonId ?? btn.circuitId;
     const instanceKey = buttonInstancePath ?? getButtonInstanceId(targetCircuitMap, targetSymbol);
-    const buttonSnap = snapshot?.buttons[instanceKey] ?? snapshot?.buttons[rawButtonId];
-    isButtonOn = isSimulating && buttonSnap ? buttonSnap.isOn : (btn.isOn ?? false);
+    const buttonSnap = snapshot?.buttons[instanceKey];
+    isButtonOn = isSimulating ? (buttonSnap?.isOn ?? false) : (btn.isOn ?? false);
   }
 
   let isLedOn = false;
@@ -757,10 +754,9 @@ const CircuitSymbolView = styled(({
     [symbol.jams],
   );
 
-  const isMatrix = symbol.circuit.kind === "ledMatrix";
   const isSimulatingButton = effectiveIsSimulating && symbol.circuit.kind === "circuitButton";
-  const selectionPadding = isMatrix ? 6 : 3;
-  const selectionRx = isMatrix ? 4 : 2;
+  const selectionPadding = 3;
+  const selectionRx = 2;
   const lockOwnerLabel = foreignLock
     ? (foreignLock.ownerDisplayName.length > 20
       ? `${foreignLock.ownerDisplayName.slice(0, 19)}…`
@@ -998,16 +994,25 @@ const CircuitSymbolView = styled(({
               d={subShapePath}
               className={`chip-body shape-${effectiveSubShape}`}
             />
+          ) : (effectiveSubShape === "display" ? (
+            <rect
+              x={1}
+              y={1}
+              width={pixelWidth - 2}
+              height={pixelHeight - 2}
+              rx={4}
+              className="chip-body shape-display"
+            />
           ) : (
             <rect
               x={0}
               y={0}
               width={pixelWidth}
               height={pixelHeight}
-              rx={effectiveSubShape === "display" ? 3 : 4}
+              rx={4}
               className={`chip-body shape-${effectiveSubShape}`}
             />
-          )}
+          ))}
           {/* Vertikale Trennlinie für Flipflop-Symbolform */}
           {effectiveSubShape === "flipFlop" && (
             <line

@@ -161,6 +161,13 @@ describe("T-040: Hauptmenü, Schaltplanverwaltung & Hilfe-Dialog", () => {
     );
 
     expect(toolsHtml).toContain("CleanUp-Visualisierung");
+    expect(toolsHtml).toContain("Leitungszustände anzeigen");
+    expect(toolsHtml.indexOf("Leitungszustände anzeigen")).toBeGreaterThan(
+      toolsHtml.indexOf("CleanUp-Visualisierung"),
+    );
+    expect(toolsHtml.indexOf("Suchen...")).toBeGreaterThan(
+      toolsHtml.indexOf("Leitungszustände anzeigen"),
+    );
     expect(toolsHtml).toContain("Suchen...");
     expect(toolsHtml).toContain("Einstellungen / Optionen...");
     expect(toolsHtml).toContain("Startverhalten, Standard-Taktfrequenz und Projektverzeichnisse konfigurieren");

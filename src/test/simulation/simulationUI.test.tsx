@@ -1,7 +1,7 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import CanvasContextProvider from "../../contexts/canvasContext/provider";
 import CircuitContext from "../../contexts/circuitContext";
@@ -17,11 +17,16 @@ import {
   createCircuitButton,
   createCircuitProbe,
   createCircuitSymbol,
+  createConstant,
   createDefaultLogicalCircuit,
   createEmptyCircuitProject,
   createGate,
   createSplitter,
 } from "../../utils/circuitLayout";
+import {
+  loadWireStateVisualizationEnabled,
+  saveWireStateVisualizationEnabled,
+} from "../../utils/viewPreferencesStorage";
 import { formatJamTooltip, formatSignalTooltip } from "../../utils/wireUtils";
 
 import CircuitCanvas from "../../components/circuitCanvas";
@@ -129,7 +134,24 @@ describe("US-005 / T-032: Simulations-UI, Einzelschritt-Steuerung und Canvas-Kop
     expect(simCtx.wireStateMap.get("w1")).toBe(STATE_ON1);
   });
 
-  it("färbt Leitungen und Lötpunkte auf dem Canvas synchron zum Simulationszustand ein", async () => {
+  it("färbt 1-Bit-Leitungen synchron zum Simulationszustand nur bei aktivierter Option ein und lässt Bus- sowie unverbundene Leitungen neutral", async () => {
+    const mockStorage = new Map<string, string>();
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: (key: string) => mockStorage.get(key) ?? null,
+        setItem: (key: string, value: string) => mockStorage.set(key, value),
+      },
+    });
+    try {
+      expect(loadWireStateVisualizationEnabled()).toBe(false);
+      saveWireStateVisualizationEnabled(true);
+      expect(loadWireStateVisualizationEnabled()).toBe(true);
+      saveWireStateVisualizationEnabled(false);
+      expect(loadWireStateVisualizationEnabled()).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+
     const project = createEmptyCircuitProject();
     const circuit = createDefaultLogicalCircuit("main", "WireColorTest");
 
@@ -139,19 +161,30 @@ describe("US-005 / T-032: Simulations-UI, Einzelschritt-Steuerung und Canvas-Kop
     const probe = createCircuitProbe("probe-2", "DirectProbe");
     const probeSym = createCircuitSymbol(probe, "main", 10, 1, "up", "sym-probe");
 
-    circuit.circuitSymbols = [btnSym, probeSym];
+    // Mehrbit-Bus-Leitung (4 Bit, Konstante 0xA -> Probe): darf nicht in wireStateMap eingefärbt werden
+    const busConst = createConstant("const-bus", 4, 0xA, "right", true);
+    const busConstSym = createCircuitSymbol(busConst, "main", 0, 8, "up", "sym-bus-const");
+    const busProbe = createCircuitProbe("probe-bus", "BusProbe");
+    const busProbeSym = createCircuitSymbol(busProbe, "main", 10, 8, "up", "sym-bus-probe");
+
+    circuit.circuitSymbols = [btnSym, probeSym, busConstSym, busProbeSym];
 
     const btnOut = btnSym.jams.find((j) => j.pin.pinType === "output")!;
     const probeIn = probeSym.jams.find((j) => j.pin.pinType === "input")!;
+    const busConstOut = busConstSym.jams.find((j) => j.pin.pinType === "output")!;
+    const busProbeIn = busProbeSym.jams.find((j) => j.pin.pinType === "input")!;
 
     circuit.wires = [
       makeWire("wire-test", "main", btnOut.absolutePoint, probeIn.absolutePoint),
+      makeWire("wire-bus", "main", busConstOut.absolutePoint, busProbeIn.absolutePoint),
+      makeWire("wire-unconnected", "main", { x: 20, y: 20 }, { x: 24, y: 20 }),
     ];
 
     project.logicalCircuits = [circuit];
     project.project.logicalCircuitId = "main";
 
     let simCtx!: React.ContextType<typeof SimulationContext>;
+    let circCtx!: React.ContextType<typeof CircuitContext>;
 
     const renderUi = () =>
       renderToStaticMarkup(
@@ -160,7 +193,7 @@ describe("US-005 / T-032: Simulations-UI, Einzelschritt-Steuerung und Canvas-Kop
             <SimulationContextProvider>
               <ContextCapture
                 onSimContext={(s) => { simCtx = s; }}
-                onCircuitContext={() => {}}
+                onCircuitContext={(c) => { circCtx = c; }}
               />
               <CircuitCanvas />
             </SimulationContextProvider>
@@ -172,24 +205,52 @@ describe("US-005 / T-032: Simulations-UI, Einzelschritt-Steuerung und Canvas-Kop
     const html = renderUi();
     expect(html).toContain("data-testid=\"circuit-wire-wire-test\"");
     expect(html).not.toContain("stroke=\"var(--color-logic-high)\"");
+    expect(circCtx.isWireStateVisualizationEnabled).toBe(false);
 
-    // Einzelschritt mit gedrücktem Taster -> Leitung muss Hellgrün sein
+    // Einzelschritt mit gedrücktem Taster -> nur 1-Bit-Leitung liegt in wireStateMap, Bus & unverbunden bleiben außen vor
     await simCtx.step();
     await simCtx.setButtonState("btn-2", true);
     await simCtx.step();
 
     expect(simCtx.wireStateMap.get("wire-test")).toBe(STATE_ON1);
+    expect(simCtx.wireStateMap.has("wire-bus")).toBe(false);
+    expect(simCtx.wireStateMap.has("wire-unconnected")).toBe(false);
 
-    const activeHtml = renderToStaticMarkup(
+    // Standardmäßig (Schalter aus) bleibt auch während der Simulation alles neutral weiß
+    const defaultSimHtml = renderToStaticMarkup(
       <CanvasContextProvider>
-        <CircuitContextProvider initialProject={project} initialCircuitId="main">
+        <CircuitContext.Provider value={circCtx}>
           <SimulationContext.Provider value={simCtx}>
             <CircuitCanvas />
           </SimulationContext.Provider>
-        </CircuitContextProvider>
+        </CircuitContext.Provider>
+      </CanvasContextProvider>,
+    );
+    expect(defaultSimHtml).not.toContain("stroke=\"var(--color-logic-high)\"");
+
+    // Mit aktivierter Option: 1-Bit-Leitung wird hellgrün, Bus- und unverbundene Leitung bleiben weiß
+    const activeHtml = renderToStaticMarkup(
+      <CanvasContextProvider>
+        <CircuitContext.Provider value={{ ...circCtx, isWireStateVisualizationEnabled: true }}>
+          <SimulationContext.Provider value={simCtx}>
+            <CircuitCanvas />
+          </SimulationContext.Provider>
+        </CircuitContext.Provider>
       </CanvasContextProvider>,
     );
     expect(activeHtml).toContain("stroke=\"var(--color-logic-high)\"");
+    const busWireSnippet = activeHtml.slice(
+      activeHtml.indexOf("data-testid=\"circuit-wire-wire-bus\""),
+      activeHtml.indexOf("data-testid=\"circuit-wire-wire-unconnected\""),
+    );
+    expect(busWireSnippet).toContain("stroke=\"var(--color-text-primary)\"");
+    expect(busWireSnippet).not.toContain("var(--color-logic-high)");
+    const unconnectedSnippet = activeHtml.slice(
+      activeHtml.indexOf("data-testid=\"circuit-wire-wire-unconnected\""),
+      activeHtml.indexOf("data-testid=\"circuit-wire-wire-unconnected\"") + 500,
+    );
+    expect(unconnectedSnippet).toContain("stroke=\"var(--color-text-primary)\"");
+    expect(unconnectedSnippet).not.toContain("var(--color-logic-undefined)");
   });
 
   it("unterstützt das Umschalten von Wechselschaltern (ToggleSwitch)", async () => {

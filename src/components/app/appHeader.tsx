@@ -1115,6 +1115,8 @@ const AppHeader = styled(({ ...other }: AppHeaderProps) => {
         }}
         isCleanUpVisualizationEnabled={circuitContext?.isCleanUpVisualizationEnabled ?? false}
         onToggleCleanUpVisualization={() => circuitContext?.toggleCleanUpVisualization?.()}
+        isWireStateVisualizationEnabled={circuitContext?.isWireStateVisualizationEnabled ?? false}
+        onToggleWireStateVisualization={() => circuitContext?.toggleWireStateVisualization?.()}
         onOpenSearch={() => canvasContext?.openFindBar?.()}
         onOpenTruthTable={() => {
           if (canOpenTruthTable) {

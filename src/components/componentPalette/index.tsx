@@ -305,21 +305,36 @@ const ComponentPalette = styled(({
     [],
   );
 
-  // Gruppiert die Subschaltungen dynamisch nach ihrer Kategorie
+  // Gruppiert die Subschaltungen dynamisch nach ihrer Kategorie und sortiert alphabetisch
   const subCircuitsByCategory = React.useMemo(
     () => {
+      const compareNames = (a: string, b: string) =>
+        a.localeCompare(b, undefined, { sensitivity: "base", numeric: true });
+      const compareCircuits = (a: LogicalCircuit, b: LogicalCircuit) =>
+        compareNames(a.name, b.name) || a.logicalCircuitId.localeCompare(b.logicalCircuitId);
+
       const projectCircuits: LogicalCircuit[] = [];
-      const customCategories = new Map<string, LogicalCircuit[]>();
+      const unsortedCategories = new Map<string, LogicalCircuit[]>();
 
       for (const circuit of effectiveSubCircuits) {
         const categoryName = circuit.category?.trim();
         if (!categoryName) {
           projectCircuits.push(circuit);
         } else {
-          const existing = customCategories.get(categoryName) ?? [];
+          const existing = unsortedCategories.get(categoryName) ?? [];
           existing.push(circuit);
-          customCategories.set(categoryName, existing);
+          unsortedCategories.set(categoryName, existing);
         }
+      }
+
+      projectCircuits.sort(compareCircuits);
+
+      const customCategories = new Map<string, LogicalCircuit[]>();
+      const sortedCategoryNames = Array.from(unsortedCategories.keys()).sort(compareNames);
+      for (const categoryName of sortedCategoryNames) {
+        const circuits = unsortedCategories.get(categoryName)!;
+        circuits.sort(compareCircuits);
+        customCategories.set(categoryName, circuits);
       }
 
       return { projectCircuits, customCategories };

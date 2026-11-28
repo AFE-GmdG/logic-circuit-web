@@ -199,4 +199,51 @@ describe("ComponentPalette", () => {
     expect(html).toContain("Projekt");
     expect(html).toContain("Bibliothek");
   });
+
+  it("sorts project circuits, custom categories, and circuits within categories alphabetically", () => {
+    const customCircuits: LogicalCircuit[] = [
+      createDefaultLogicalCircuit("c-main-z", "Zeta"),
+      createDefaultLogicalCircuit("c-main-a", "Alpha"),
+      createDefaultLogicalCircuit("c-reg-8led", "Register 8 Bit LED", "Register"),
+      createDefaultLogicalCircuit("c-reg-4", "Register 4 Bit", "Register"),
+      createDefaultLogicalCircuit("c-reg-16", "Register 16 Bit", "Register"),
+      createDefaultLogicalCircuit("c-reg-8", "Register 8 Bit", "Register"),
+      createDefaultLogicalCircuit("c-reg-4led", "Register 4 Bit LED", "Register"),
+      createDefaultLogicalCircuit("c-dbg-1", "Manual Control", "Debug"),
+      createDefaultLogicalCircuit("c-hlp-1", "Power", "Helpers"),
+      createDefaultLogicalCircuit("c-led-1", "Status LED", "LED"),
+    ];
+
+    const html = renderToStaticMarkup(<ComponentPalette subCircuits={customCircuits} />);
+
+    // Projekt-Schaltkreise erscheinen vor den eigenen Kategorien und sind alphabetisch sortiert
+    const idxProject = html.indexOf("Schaltungs-Projekt");
+    const idxAlpha = html.indexOf("Alpha");
+    const idxZeta = html.indexOf("Zeta");
+    expect(idxProject).toBeGreaterThan(-1);
+    expect(idxAlpha).toBeGreaterThan(idxProject);
+    expect(idxZeta).toBeGreaterThan(idxAlpha);
+
+    // Eigene Kategorien sind alphabetisch sortiert (Debug < Helpers < LED < Register)
+    const idxDebug = html.indexOf("Debug");
+    const idxHelpers = html.indexOf("Helpers");
+    const idxLed = html.indexOf("LED");
+    const idxRegister = html.indexOf("Register");
+    expect(idxDebug).toBeGreaterThan(idxZeta);
+    expect(idxHelpers).toBeGreaterThan(idxDebug);
+    expect(idxLed).toBeGreaterThan(idxHelpers);
+    expect(idxRegister).toBeGreaterThan(idxLed);
+
+    // Schaltkreise innerhalb einer Kategorie sind alphabetisch mit natürlicher Zahlensortierung geordnet
+    const idxReg4 = html.indexOf("Register 4 Bit<");
+    const idxReg4Led = html.indexOf("Register 4 Bit LED");
+    const idxReg8 = html.indexOf("Register 8 Bit<");
+    const idxReg8Led = html.indexOf("Register 8 Bit LED");
+    const idxReg16 = html.indexOf("Register 16 Bit");
+    expect(idxReg4).toBeGreaterThan(idxRegister);
+    expect(idxReg4Led).toBeGreaterThan(idxReg4);
+    expect(idxReg8).toBeGreaterThan(idxReg4Led);
+    expect(idxReg8Led).toBeGreaterThan(idxReg8);
+    expect(idxReg16).toBeGreaterThan(idxReg8Led);
+  });
 });

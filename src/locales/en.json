@@ -215,6 +215,8 @@
       "viewCleanUp": "CleanUp Visualization",
       "viewCleanUpSimTooltip": "Automatically active in simulation mode; toggles analysis in edit mode as well",
       "viewCleanUpEditTooltip": "Highlight unused components and wires dimmed while in edit mode",
+      "viewWireStates": "Show Wire States",
+      "viewWireStatesTooltip": "Color-code 1-bit wire signal states during simulation (bus wires remain white)",
       "viewSearch": "Search...",
       "viewSearchTooltip": "Search circuits, components, pins, probes, and text notes across the project (Ctrl+F)",
       "viewOptions": "Settings / Options...",
