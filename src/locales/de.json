@@ -233,8 +233,12 @@
   "statusBar": {
     "playTitle": "Simulation starten (F5)",
     "playAriaLabel": "Simulation starten",
+    "resumeTitle": "Simulation fortsetzen (F5)",
+    "resumeAriaLabel": "Simulation fortsetzen",
     "stepTitle": "Einzelschritt (F10)",
     "stepAriaLabel": "Einzelschritt",
+    "pauseTitle": "Simulation pausieren (F5)",
+    "pauseAriaLabel": "Simulation pausieren",
     "stopTitle": "Simulation beenden / Editiermodus (Shift+F5)",
     "stopAriaLabel": "Simulation beenden",
     "muteTitle": "Audioausgabe stummschalten",

@@ -103,6 +103,7 @@ describe("StatusBar", () => {
     expect(html).toContain("aria-label=\"Simulation starten\"");
     expect(html).toContain("sim-btn step-btn");
     expect(html).toContain("aria-label=\"Einzelschritt\"");
+    expect(html).toContain("d=\"M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z\"");
     expect(html).toContain("sim-btn stop-btn disabled");
     expect(html).toContain("aria-label=\"Simulation beenden\"");
 
@@ -137,7 +138,10 @@ describe("StatusBar", () => {
     );
 
     // Im Simulationsmodus bleiben Play-Aktiv-Status, Koordinaten und Aktiv-Hinweis sichtbar ohne doppeltes Takt-Dropdown
-    expect(html).toContain("sim-btn play-btn active");
+    expect(html).toContain("sim-btn play-btn disabled");
+    expect(html).toContain("aria-label=\"Simulation pausieren\"");
+    expect(html).toContain("d=\"M6 19h4V5H6v14zm8-14v14h4V5h-4z\"");
+    expect(html).not.toContain("d=\"M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z\"");
     expect(html).toContain("class=\"coordinates-group\"");
     expect(html).toContain("Raster:");
     expect(html).toContain("Pixel:");
@@ -167,6 +171,10 @@ describe("StatusBar", () => {
     );
 
     expect(html).toContain("sim-btn step-btn active");
+    expect(html).toContain("aria-label=\"Simulation fortsetzen\"");
+    expect(html).toContain("aria-label=\"Einzelschritt\"");
+    expect(html).toContain("d=\"M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z\"");
+    expect(html).not.toContain("d=\"M6 19h4V5H6v14zm8-14v14h4V5h-4z\"");
     expect(html).toContain("Simulation pausiert");
     expect(html).toContain("class=\"coordinates-group\"");
   });

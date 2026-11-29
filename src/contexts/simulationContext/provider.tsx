@@ -708,19 +708,67 @@ const SimulationContextProvider: React.FC<SimulationContextProviderProps> = ({ c
     ],
   );
 
-  // Startet den Dauerlauf (optional auf expliziter Root-Schaltung)
+  // Startet den Dauerlauf (oder setzt einen pausierten Zustand auf derselben Schaltung fort)
   const startSimulation = React.useCallback(
     async (targetCircuit?: LogicalCircuit): Promise<SimulationSnapshot | null> => {
-      const rootCircuit = targetCircuit ?? circuitContext?.currentCircuit ?? currentCircuit;
+      const rootCircuit =
+        targetCircuit ??
+        circuitMapRef.current?.circuit ??
+        circuitContext?.currentCircuit ??
+        currentCircuit;
       if (!rootCircuit) {
         return null;
       }
       getAudioEngine().unlock();
-      const initialized = await initializeSimulation(rootCircuit, false);
-      if (!initialized) {
-        return null;
+
+      const switchingRoot =
+        Boolean(targetCircuit) &&
+        isSimulatingRef.current &&
+        circuitMapRef.current !== null &&
+        circuitMapRef.current.circuit.logicalCircuitId !== targetCircuit!.logicalCircuitId;
+
+      if (!isSimulatingRef.current || !circuitMapRef.current || switchingRoot) {
+        const initialized = await initializeSimulation(rootCircuit, false);
+        if (!initialized) {
+          return null;
+        }
+        const { client, map } = initialized;
+        try {
+          client.setSpeed(frameRateLimitRef.current);
+          client.start();
+
+          const snap = await client.pullSnapshot();
+          if (snap && isSimulatingRef.current) {
+            applySnapshotUpdate(snap, map, "continuous");
+          }
+          return snap ?? null;
+        } catch (err) {
+          handleThrownSimulationError(err);
+          return null;
+        }
       }
-      const { client, map } = initialized;
+
+      const client = getClient();
+      const map = circuitMapRef.current;
+
+      if (!isPausedRef.current) {
+        try {
+          if (snapshotRef.current) {
+            return snapshotRef.current;
+          }
+          const snap = await client.pullSnapshot();
+          if (snap && isSimulatingRef.current) {
+            applySnapshotUpdate(snap, map, "continuous");
+          }
+          return snap ?? null;
+        } catch (err) {
+          handleThrownSimulationError(err);
+          return null;
+        }
+      }
+
+      isPausedRef.current = false;
+      setIsPaused(false);
       try {
         client.setSpeed(frameRateLimitRef.current);
         client.start();
@@ -740,6 +788,7 @@ const SimulationContextProvider: React.FC<SimulationContextProviderProps> = ({ c
       circuitContext,
       currentCircuit,
       getAudioEngine,
+      getClient,
       handleThrownSimulationError,
       initializeSimulation,
     ],
@@ -877,26 +926,13 @@ const SimulationContextProvider: React.FC<SimulationContextProviderProps> = ({ c
   // Schaltet zwischen Play und Pause um
   const toggleRunning = React.useCallback(
     () => {
-      if (!isSimulatingRef.current) {
+      if (!isSimulatingRef.current || isPausedRef.current) {
         void startSimulation();
-      } else if (isPausedRef.current) {
-        getAudioEngine().unlock();
-        isPausedRef.current = false;
-        setIsPaused(false);
-        clientRef.current?.start();
-        if (snapshotRef.current && !isOscillatingRef.current) {
-          syncSnapshotAudio(snapshotRef.current, "continuous");
-        }
       } else {
         pauseSimulation();
       }
     },
-    [
-      getAudioEngine,
-      pauseSimulation,
-      startSimulation,
-      syncSnapshotAudio,
-    ],
+    [pauseSimulation, startSimulation],
   );
 
   const reset = React.useCallback(

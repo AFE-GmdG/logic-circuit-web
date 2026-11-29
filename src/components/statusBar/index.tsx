@@ -122,6 +122,7 @@ const StatusBar = styled(({
     isOscillating,
     isCollabSnapshotSimulation,
     startSimulation,
+    pauseSimulation,
     step,
     stopSimulation,
   } = React.useContext(SimulationContext);
@@ -259,12 +260,13 @@ const StatusBar = styled(({
       <div className="simulation-group">
         <button
           type="button"
-          className={`sim-btn play-btn ${isRunning ? "active" : ""}`}
-          title={t("statusBar.playTitle")}
-          aria-label={t("statusBar.playAriaLabel")}
+          className={`sim-btn play-btn ${isRunning ? "disabled" : ""}`}
+          title={isSimulating && isPaused ? t("statusBar.resumeTitle") : t("statusBar.playTitle")}
+          aria-label={isSimulating && isPaused ? t("statusBar.resumeAriaLabel") : t("statusBar.playAriaLabel")}
           onClick={() => {
             void startSimulation();
           }}
+          disabled={isRunning}
         >
           <svg viewBox="0 0 24 24" className="sim-icon" aria-hidden="true">
             <path d="M8 5v14l11-7z" fill="currentColor" />
@@ -274,14 +276,21 @@ const StatusBar = styled(({
         <button
           type="button"
           className={`sim-btn step-btn ${isSimulating && isPaused ? "active" : ""}`}
-          title={t("statusBar.stepTitle")}
-          aria-label={t("statusBar.stepAriaLabel")}
+          title={isRunning ? t("statusBar.pauseTitle") : t("statusBar.stepTitle")}
+          aria-label={isRunning ? t("statusBar.pauseAriaLabel") : t("statusBar.stepAriaLabel")}
           onClick={() => {
-            void step();
+            if (isRunning) {
+              pauseSimulation();
+            } else {
+              void step();
+            }
           }}
         >
           <svg viewBox="0 0 24 24" className="sim-icon" aria-hidden="true">
-            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" fill="currentColor" />
+            <path
+              d={isRunning ? "M6 19h4V5H6v14zm8-14v14h4V5h-4z" : "M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"}
+              fill="currentColor"
+            />
           </svg>
         </button>
 
@@ -612,10 +621,12 @@ const StatusBar = styled(({
           borderColor: "var(--color-status-running)",
         },
 
-        "&.active": {
-          backgroundColor: "var(--color-success-bg-strong)",
-          borderColor: "var(--color-status-running)",
-          boxShadow: "0 0 6px rgba(46, 160, 67, 0.4)",
+        "&.disabled, &:disabled": {
+          opacity: 0.35,
+          color: "var(--color-text-muted)",
+          cursor: "not-allowed",
+          borderColor: "var(--color-border-subtle)",
+          backgroundColor: "transparent",
         },
       },
 

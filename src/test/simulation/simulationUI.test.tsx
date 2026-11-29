@@ -741,4 +741,81 @@ describe("US-005 / T-032: Simulations-UI, Einzelschritt-Steuerung und Canvas-Kop
     expect(html).toContain("segment-a segment-on");
     expect(html).toContain("segment-b segment-on");
   });
+
+  it("setzt im Step-Modus die Simulation über startSimulation nahtlos fort statt neu zu starten", async () => {
+    const project = createEmptyCircuitProject();
+    const circuit = createDefaultLogicalCircuit("main", "ResumeFromStepTest");
+
+    const btn = createCircuitButton("btn-resume", "btn-resume", true, "right");
+    const btnSym = createCircuitSymbol(btn, "main", 0, 1, "up", "sym-btn-resume");
+
+    const notGate = createGate("not", 1, false);
+    const notSym = createCircuitSymbol(notGate, "main", 10, 0, "up", "sym-not-resume");
+
+    const probe = createCircuitProbe("probe-resume", "ResumeProbe");
+    const probeSym = createCircuitSymbol(probe, "main", 20, 1, "up", "sym-probe-resume");
+
+    circuit.circuitSymbols = [btnSym, notSym, probeSym];
+
+    const btnOut = btnSym.jams.find((j) => j.pin.pinType === "output")!;
+    const notIn = notSym.jams.find((j) => j.pin.pinType === "input")!;
+    const notOut = notSym.jams.find((j) => j.pin.pinType === "output")!;
+    const probeIn = probeSym.jams.find((j) => j.pin.pinType === "input")!;
+
+    circuit.wires = [
+      makeWire("w-resume-1", "main", btnOut.absolutePoint, notIn.absolutePoint),
+      makeWire("w-resume-2", "main", notOut.absolutePoint, probeIn.absolutePoint),
+    ];
+
+    project.logicalCircuits = [circuit];
+    project.project.logicalCircuitId = "main";
+
+    let simCtx!: React.ContextType<typeof SimulationContext>;
+
+    renderToStaticMarkup(
+      <CanvasContextProvider>
+        <CircuitContextProvider initialProject={project} initialCircuitId="main">
+          <SimulationContextProvider>
+            <ContextCapture
+              onSimContext={(s) => { simCtx = s; }}
+              onCircuitContext={() => {}}
+            />
+            <StatusBar />
+          </SimulationContextProvider>
+        </CircuitContextProvider>
+      </CanvasContextProvider>,
+    );
+
+    try {
+      await simCtx.step();
+      expect(simCtx.isSimulating).toBe(true);
+      expect(simCtx.isPaused).toBe(true);
+      expect(simCtx.totalSteps).toBe(1);
+      expect(simCtx.snapshot?.probes["probe-resume"].value).toBe(1);
+
+      await simCtx.toggleButton("btn-resume");
+      await simCtx.step();
+      expect(simCtx.totalSteps).toBe(2);
+      expect(simCtx.snapshot?.probes["probe-resume"].value).toBe(0);
+
+      // startSimulation im Step-Modus setzt den Zustand fort, ohne totalSteps oder Schalterstellung zu verwerfen
+      await simCtx.startSimulation();
+      expect(simCtx.isSimulating).toBe(true);
+      expect(simCtx.isPaused).toBe(false);
+      expect(simCtx.isRunning).toBe(true);
+      expect(simCtx.totalSteps).toBeGreaterThanOrEqual(2);
+      expect(simCtx.snapshot?.probes["probe-resume"].value).toBe(0);
+
+      // Erneutes startSimulation im bereits laufenden Betrieb setzt ebenfalls nicht zurück
+      const stepsBeforeSecondStart = simCtx.totalSteps;
+      await simCtx.startSimulation();
+      expect(simCtx.isSimulating).toBe(true);
+      expect(simCtx.isPaused).toBe(false);
+      expect(simCtx.isRunning).toBe(true);
+      expect(simCtx.totalSteps).toBeGreaterThanOrEqual(stepsBeforeSecondStart);
+      expect(simCtx.snapshot?.probes["probe-resume"].value).toBe(0);
+    } finally {
+      await simCtx.stopSimulation();
+    }
+  });
 });
