@@ -19,6 +19,7 @@ import {
   createCircuitProbe,
   createCircuitSymbol,
   createConstant,
+  resolvePinCircuitDirection,
 } from "../../utils/circuitLayout";
 
 import CircuitMap from "../compiler/circuitMap";
@@ -66,7 +67,7 @@ function collectCircuitPins(circuit: LogicalCircuit, project?: CircuitProject): 
   for (const sym of circuit.circuitSymbols) {
     if (sym.circuit.kind === "pin" && !pinMap.has(sym.circuit.circuitId)) {
       const devPin = sym.circuit.pins[0];
-      const pinType: "input" | "output" = devPin?.pinType === "output" ? "input" : "output";
+      const pinType = resolvePinCircuitDirection(sym.circuit);
       pinMap.set(sym.circuit.circuitId, {
         kind: "pin",
         pinId: sym.circuit.circuitId,

@@ -34,6 +34,7 @@ import {
   NATIVE_SNIPPET_FORMAT,
 } from "../../types/storage/nativeProjectFormat";
 
+import { resolvePinCircuitDirection } from "../circuitLayout";
 import { SOUND_WEB_DEFAULTS } from "../xml/logicCircuitXmlConstants";
 
 export type NativeProjectSerializeOptions = {
@@ -81,7 +82,7 @@ export function serializePinSymbol(
 ): NativePinElement {
   const pin = pinById.get(sym.circuit.circuitId) ?? pinById.get(sym.circuitId);
   const internalPin = sym.circuit.pins[0];
-  const fallbackPinType: "input" | "output" = internalPin?.pinType === "input" ? "output" : "input";
+  const fallbackPinType = resolvePinCircuitDirection(sym.circuit);
   const pinType: "input" | "output" = pin
     ? (pin.pinType === "output" ? "output" : "input")
     : fallbackPinType;

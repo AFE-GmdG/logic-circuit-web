@@ -333,7 +333,7 @@ describe("T-037: Hierarchischer Schaltungs-Instanzbaum (RunningTree) in der Seit
     panelLc.circuitSymbols = [btnSym, ledSym, outPinSym];
     const btnOut = btnSym.jams.find((j) => j.pin.pinType === "output")!.absolutePoint;
     const ledIn = ledSym.jams.find((j) => j.pin.pinType === "input")!.absolutePoint;
-    const pinIn = outPinSym.jams.find((j) => j.pin.pinType === "input")!.absolutePoint;
+    const pinIn = outPinSym.jams[0]!.absolutePoint;
     panelLc.wires = [
       createWire("sub-panel", btnOut, ledIn, "w-b-l"),
       createWire("sub-panel", ledIn, pinIn, "w-l-y"),
@@ -582,7 +582,7 @@ describe("T-037: Hierarchischer Schaltungs-Instanzbaum (RunningTree) in der Seit
     panelLc.logicalPins = [outPin];
     panelLc.circuitSymbols = [btnSym, outPinSym];
     const btnOut = btnSym.jams.find((j) => j.pin.pinType === "output")!.absolutePoint;
-    const pinIn = outPinSym.jams.find((j) => j.pin.pinType === "input")!.absolutePoint;
+    const pinIn = outPinSym.jams[0]!.absolutePoint;
     panelLc.wires = [
       createWire(panelLc.logicalCircuitId, btnOut, pinIn, "w-panel-cs"),
     ];

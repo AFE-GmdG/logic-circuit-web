@@ -462,6 +462,31 @@ export function getPinJamDisplayLabel(pin: BasePin): string {
   return explicit.slice(0, Math.max(sideMaxLen, Math.min(4, explicit.length)));
 }
 
+// Ermittelt die deklarierte Richtung eines Pin-Bauteils (unabhängig vom bidirektionalen internen DevicePin)
+export function resolvePinCircuitDirection(
+  circuit: Circuit,
+  logicalPins?: readonly Pin[],
+): "input" | "output" {
+  const matchedPin = logicalPins?.find((entry) => entry.pinId === circuit.circuitId);
+  if (matchedPin?.pinType === "input" || matchedPin?.pinType === "output") {
+    return matchedPin.pinType;
+  }
+  if (circuit.pinType === "input" || circuit.pinType === "output") {
+    return circuit.pinType;
+  }
+  const internalPin = circuit.pins[0];
+  if (internalPin?.pinType === "output") {
+    return "input";
+  }
+  if (internalPin?.pinType === "input") {
+    return "output";
+  }
+  if (internalPin?.pinSide === "left" || circuit.notation.startsWith("Out")) {
+    return "output";
+  }
+  return "input";
+}
+
 // Erzeugt einen Pin-Baustein (Ein- oder Ausgang einer LogicalCircuit) analog zu PinSet.Create in Pin.cs
 export function createPinCircuit(
   pinId: string,
@@ -487,7 +512,7 @@ export function createPinCircuit(
     pinId: `${pinId}-device`,
     circuitId: pinId,
     bitWidth,
-    pinType: pinType === "input" ? "output" : "input",
+    pinType: "none",
     pinSide: internalSide,
     inverted,
     name,
@@ -519,6 +544,7 @@ export function createPinCircuit(
 
   const pinCircuit: Circuit = {
     kind: "pin",
+    pinType,
     circuitId: pinId,
     name,
     notation: pinType === "input" ? `In: ${name}` : `Out: ${name}`,
@@ -2150,7 +2176,7 @@ export function createCircuitSymbol(
 ): CircuitSymbol {
   const jams: Jam[] = circuit.pins.map((pin) => {
     const isSubCircuitPin = (pin as Partial<Pin>).kind === "pin";
-    const effectivePinType: PinType = isSubCircuitPin ? "none" : pin.pinType;
+    const effectivePinType: PinType = isSubCircuitPin || circuit.kind === "pin" ? "none" : pin.pinType;
     const absolutePoint = calculateJamAbsolutePoint(
       x,
       y,

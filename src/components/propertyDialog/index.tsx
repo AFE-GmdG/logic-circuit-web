@@ -60,7 +60,11 @@ import {
   SOUND_MIN_FREQUENCY,
 } from "../../utils/audioPitchTable";
 import { triggerBlobDownload } from "../../utils/circuitCapture";
-import { circuitContainsDisplays, comparePins } from "../../utils/circuitLayout";
+import {
+  circuitContainsDisplays,
+  comparePins,
+  resolvePinCircuitDirection,
+} from "../../utils/circuitLayout";
 import { SOUND_WAVEFORMS, SYNTHESIZER_MODES } from "../../utils/componentCatalog";
 import { GRID_SIZE } from "../../utils/coordinateSystem";
 import {
@@ -256,14 +260,7 @@ function resolvePinFormValues(
   const internalPin = circ.pins[0];
   const fallbackPin = circ as unknown as Partial<Pin>;
   const inferredType: PinType =
-    fallbackPin.pinType ??
-    (internalPin?.pinType === "input"
-      ? "output"
-      : internalPin?.pinType === "output"
-        ? "input"
-        : circ.notation.startsWith("Out:") || circ.name.toLowerCase().includes("out")
-          ? "output"
-          : "input");
+    fallbackPin.pinType ?? resolvePinCircuitDirection(circ);
   return {
     name: fallbackPin.name ?? circ.name ?? "",
     jamNotation: fallbackPin.jamNotation ?? internalPin?.jamNotation ?? "",

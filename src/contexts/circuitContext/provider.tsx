@@ -1581,7 +1581,7 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
       // Automatische Neuberechnung der Jams und Anschlusspunkte für das platzierte Symbol
       const updatedJams: Jam[] = updatedCircuit.pins.map((pin) => {
         const isSubCircuitPin = (pin as Partial<Pin>).kind === "pin";
-        const effectivePinType = isSubCircuitPin ? "none" : pin.pinType;
+        const effectivePinType = isSubCircuitPin || updatedCircuit.kind === "pin" ? "none" : pin.pinType;
         return {
           pin,
           circuitSymbolId: symbol.circuitSymbolId,
@@ -2051,7 +2051,7 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
 
       const updatedJams: Jam[] = updatedCircuit.pins.map((pin) => {
         const isSubCircuitPin = (pin as Partial<Pin>).kind === "pin";
-        const effectivePinType = isSubCircuitPin ? "none" : pin.pinType;
+        const effectivePinType = isSubCircuitPin || updatedCircuit.kind === "pin" ? "none" : pin.pinType;
         return {
           pin,
           circuitSymbolId: symbol.circuitSymbolId,

@@ -35,6 +35,7 @@ import {
   getButtonInstanceId,
   getCircuitMapSymbolChain,
   getGraphicsArrayInstanceId,
+  getLedMatrixInstanceId,
   getProbeInstanceId,
 } from "../../simulation/compiler/circuitMap";
 import { formatSensorValueText, parseHexUint } from "../../simulation/functions/io/functionSensor";
@@ -46,6 +47,7 @@ import {
   getPinJamDisplayLabel,
   getRotationAngle,
   getRotationCenter,
+  resolvePinCircuitDirection,
 } from "../../utils/circuitLayout";
 import { getParticipantContrastTextColor } from "../../utils/collabParticipantColors";
 import { GRID_SIZE } from "../../utils/coordinateSystem";
@@ -193,10 +195,7 @@ function getPaletteGateType(circuit: Circuit): {
     return { type: memory.writable ? "ram" : "rom", inputCount: 1 };
   }
   if (circuit.kind === "pin") {
-    const isOut =
-      circuit.pins[0]?.pinSide === "left" ||
-      circuit.notation.startsWith("Out") ||
-      circuit.name.toLowerCase().includes("out");
+    const isOut = resolvePinCircuitDirection(circuit) === "output";
     return {
       type: isOut ? "pinOut" : "pinIn",
       inputCount: 1,
@@ -230,6 +229,7 @@ function resolveSymbolRenderState(
   buttonInstancePath?: string,
   graphicsInstancePath?: string,
   probeInstancePath?: string,
+  ledMatrixInstancePath?: string,
 ): SymbolRenderState {
   let displayValue: string | undefined;
   if (targetSymbol.circuit.kind === "constant") {
@@ -313,8 +313,7 @@ function resolveSymbolRenderState(
 
   let cellValues: number[][] | undefined;
   if (targetSymbol.circuit.kind === "ledMatrix" && isSimulating && snapshot?.ledMatrices) {
-    const matrix = targetSymbol.circuit as Partial<LedMatrix>;
-    const matrixKey = matrix.ledMatrixId ?? targetSymbol.circuit.circuitId;
+    const matrixKey = ledMatrixInstancePath ?? getLedMatrixInstanceId(targetCircuitMap, targetSymbol);
     cellValues = snapshot.ledMatrices[matrixKey];
   }
 
@@ -495,6 +494,17 @@ function renderEmbeddedDisplayElements(
         ? `${instanceSymbolChain.join("/")}/${rawEmbeddedProbeId}`
         : rawEmbeddedProbeId)
       : undefined;
+    const embeddedLedMatrix = childSym.circuit.kind === "ledMatrix"
+      ? (childSym.circuit as Partial<LedMatrix>)
+      : null;
+    const rawEmbeddedMatrixId = embeddedLedMatrix
+      ? (embeddedLedMatrix.ledMatrixId ?? childSym.circuit.circuitId)
+      : undefined;
+    const embeddedLedMatrixPath = rawEmbeddedMatrixId
+      ? (instanceSymbolChain.length > 0
+        ? `${instanceSymbolChain.join("/")}/${rawEmbeddedMatrixId}`
+        : rawEmbeddedMatrixId)
+      : undefined;
     const childState = resolveSymbolRenderState(
       childSym,
       childGateInfo,
@@ -504,6 +514,7 @@ function renderEmbeddedDisplayElements(
       displayButtonPath,
       embeddedGraphicsPath,
       embeddedProbePath,
+      embeddedLedMatrixPath,
     );
 
     return (

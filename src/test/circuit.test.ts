@@ -161,6 +161,8 @@ describe("Reference Data Model (CircuitProject, Gate, Jam, ConductorMap)", () =>
       new Map([["pin-in-1", innerPinSymbol]]),
     );
 
+    expect(internalDevicePin.pinType).toBe("none");
+    expect(innerPinSymbol.jams[0].effectivePinType).toBe("none");
     expect(subCircuitSymbol.jams).toHaveLength(1);
     expect(subCircuitSymbol.jams[0].effectivePinType).toBe("none");
     expect(subCircuitSymbol.jams[0].innerJam).toBe(innerPinSymbol.jams[0]);

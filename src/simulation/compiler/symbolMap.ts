@@ -28,7 +28,7 @@ export abstract class StateIndex {
 // Repräsentiert das erzeugte Ausgangssignal eines primitiven Bausteins analog zu Result in C#
 export class Result extends StateIndex {
   triStateGroup: Set<Result> | null = null;
-  readonly parameters: Parameter[] = [];
+  parameters: Parameter[] = [];
   stateIndex = 0;
   privateIndex = 0;
 
@@ -61,14 +61,16 @@ export class Result extends StateIndex {
       );
     }
     if (this.triStateGroup !== other.triStateGroup) {
+      const otherGroup = other.triStateGroup!;
       for (const p of other.parameters) {
         this.parameters.push(p);
       }
-      for (const r of other.triStateGroup!) {
+      for (const r of otherGroup) {
         this.triStateGroup!.add(r);
       }
-      for (const r of this.triStateGroup!) {
+      for (const r of otherGroup) {
         r.triStateGroup = this.triStateGroup;
+        r.parameters = this.parameters;
       }
     }
   }

@@ -27,6 +27,7 @@ import {
   comparePins,
   gridPointKey,
   passSplitterBit,
+  resolvePinCircuitDirection,
 } from "../circuitLayout";
 
 export const MAX_HDL_TESTABLE_INPUT_BITS = 16;
@@ -184,14 +185,16 @@ export function canExportCircuitComponent(circuit: Circuit, language: HdlExportL
 
 // Ermittelt für ein Pin-Symbol innerhalb einer LogicalCircuit die externe Richtung ("input" vs "output")
 export function getPinSymbolDirection(symbol: CircuitSymbol): "input" | "output" {
-  const internalPin = symbol.circuit.pins[0];
-  return internalPin?.pinType === "output" ? "input" : "output";
+  return resolvePinCircuitDirection(symbol.circuit);
 }
 
 // Liefert die Signalrichtung eines Jam unter Berücksichtigung eingebetteter Subcircuit-Pins
 export function getHdlJamDirection(jam: Jam, ownerCircuit: Circuit | undefined): PinType {
   if (ownerCircuit?.kind === "logicalCircuit") {
     return jam.pin.pinType;
+  }
+  if (ownerCircuit?.kind === "pin") {
+    return resolvePinCircuitDirection(ownerCircuit) === "input" ? "output" : "input";
   }
   return jam.effectivePinType;
 }

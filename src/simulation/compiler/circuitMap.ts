@@ -26,6 +26,7 @@ import {
   getGraphicsArrayAddressBitWidth,
   gridPointKey,
   passSplitterBit,
+  resolvePinCircuitDirection,
 } from "../../utils/circuitLayout";
 import { SOUND_WEB_DEFAULTS } from "../../utils/xml/logicCircuitXmlConstants";
 
@@ -118,6 +119,17 @@ export function getGraphicsArrayInstanceId(
 ): string {
   const symbolChain = getCircuitMapSymbolChain(map);
   return symbolChain.length > 0 ? `${symbolChain.join("/")}/${symbol.circuitSymbolId}` : symbol.circuitSymbolId;
+}
+
+// Ermittelt eine im Instanzbaum eindeutige LedMatrix-Instanz-ID (auf Root-Ebene identisch zu ledMatrixId)
+export function getLedMatrixInstanceId(
+  map: CircuitMap | null | undefined,
+  symbol: CircuitSymbol,
+): string {
+  const matrix = symbol.circuit as Partial<LedMatrix>;
+  const rawMatrixId = matrix.ledMatrixId ?? symbol.circuit.circuitId;
+  const symbolChain = getCircuitMapSymbolChain(map);
+  return symbolChain.length > 0 ? `${symbolChain.join("/")}/${rawMatrixId}` : rawMatrixId;
 }
 
 // Prüft, ob ein Bauteil ein primitives Funktionselement ist analog zu CircuitMap.IsPrimitive
@@ -386,7 +398,11 @@ export class CircuitMap {
           if (outerJam) {
             this.parent.#connectSignal(connectionSet, list, result, outerJam, bitNumber, visited);
           }
-        } else if (this.isRoot && this.#treatRootPinsAsBoundary && con.inJam.pin.pinType === "input") {
+        } else if (
+          this.isRoot &&
+          this.#treatRootPinsAsBoundary &&
+          resolvePinCircuitDirection(circuit, this.circuit.logicalPins) === "output"
+        ) {
           list.addParameter(result, this, con.inJam, bitNumber);
         }
       } else if (circuit.kind === "logicalCircuit") {
@@ -408,10 +424,13 @@ export class CircuitMap {
   // Sammelt alle primitiven Bauteile analog zu CircuitMap.Collect
   collect(symbolMapList: SymbolMapList): void {
     for (const sym of this.circuit.circuitSymbols) {
-      if (isPrimitive(sym.circuit) || (this.isRoot && this.#treatRootPinsAsBoundary && sym.circuit.kind === "pin")) {
+      const isBoundaryPin = this.isRoot && this.#treatRootPinsAsBoundary && sym.circuit.kind === "pin";
+      if (isPrimitive(sym.circuit) || isBoundaryPin) {
         symbolMapList.addSymbol(this, sym);
+        const isBoundaryInput =
+          isBoundaryPin && resolvePinCircuitDirection(sym.circuit, this.circuit.logicalPins) === "input";
         for (const jam of sym.jams) {
-          if (jam.pin.pinType === "output") {
+          if (isBoundaryPin ? isBoundaryInput : jam.pin.pinType === "output") {
             for (let i = 0; i < jam.pin.bitWidth; i++) {
               symbolMapList.addResult(this, jam, i);
             }
@@ -576,9 +595,22 @@ export class CircuitMap {
             registerFn(new FunctionNot(circuitState, inIndices[0], outIndices[0]));
             break;
           case "triState1":
-          case "triState2":
-            registerFn(new FunctionTriState(circuitState, inIndices[0], inIndices[1], outIndices[0]));
+          case "triState2": {
+            const sortedInJams = [...inJams].sort((a, b) => comparePins(a.pin, b.pin));
+            const dataParam = sortedInJams[0] ? map.getParameter(sortedInJams[0], 0) : undefined;
+            const enableParam = sortedInJams[1] ? map.getParameter(sortedInJams[1], 0) : undefined;
+            if (dataParam && enableParam && outIndices.length > 0) {
+              registerFn(
+                new FunctionTriState(
+                  circuitState,
+                  dataParam.result.stateIndex,
+                  enableParam.result.stateIndex,
+                  outIndices[0],
+                ),
+              );
+            }
             break;
+          }
           case "clock":
             if (outIndices.length > 0) {
               registerFn(new FunctionClock(circuitState, outIndices[0]));
@@ -657,7 +689,7 @@ export class CircuitMap {
         const columns = Math.max(1, matrixCircuit.columns);
         const colors = Math.max(1, Math.min(3, matrixCircuit.colors));
         const persistenceMultiplier = matrixCircuit.persistenceMultiplier ?? 1;
-        const matrixId = matrixCircuit.ledMatrixId ?? matrixCircuit.circuitId;
+        const matrixId = getLedMatrixInstanceId(map.circuitMap, sym);
         const rowJams = sym.jams
           .filter((j) => j.pin.pinType === "input" && j.pin.pinSide === "left")
           .sort((a, b) => a.pin.gridPoint.y - b.pin.gridPoint.y);
@@ -1029,7 +1061,10 @@ export class CircuitMap {
         if (sym && (isPrimitive(sym.circuit) || isBoundaryPin)) {
           const symbolMap = rootResults.getSymbolMap(this, sym);
           if (symbolMap) {
-            if (jam.pin.pinType === "output") {
+            const isOutputJam = isBoundaryPin
+              ? resolvePinCircuitDirection(sym.circuit, this.circuit.logicalPins) === "input"
+              : jam.pin.pinType === "output";
+            if (isOutputJam) {
               const results = symbolMap.allResults(jam).slice(start, start + count);
               if (results.length > 0) {
                 for (const r of results) {
