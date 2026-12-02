@@ -1,0 +1,142 @@
+{
+  "format": "logic-circuit-web-project",
+  "schemaVersion": 1,
+  "appVersion": "1.3.0",
+  "project": {
+    "projectId": "default-project",
+    "name": "Circuit Project",
+    "note": "",
+    "zoom": 1,
+    "frequency": 5,
+    "isMaximumSpeed": false,
+    "logicalCircuitId": "main-circuit",
+    "startupCircuitId": null,
+    "categoryTextNoteCollapsed": false,
+    "categoryInputOutputCollapsed": false,
+    "categoryPrimitivesCollapsed": false
+  },
+  "collapsedCategories": [],
+  "logicalCircuits": [
+    {
+      "logicalCircuitId": "main-circuit",
+      "name": "Simple AND",
+      "notation": "",
+      "note": "",
+      "category": "",
+      "circuitShape": "rectangular",
+      "showLabelAbove": false,
+      "displayMargin": "none",
+      "validators": "",
+      "exportToHDL": false,
+      "pins": [],
+      "elements": [
+        {
+          "symbolId": "e0679e74-a6a6-4421-8f9b-e7fda5873e38",
+          "x": 13,
+          "y": 9,
+          "rotation": "up",
+          "kind": "gate",
+          "gateType": "and",
+          "inputCount": 2,
+          "invertedOutput": false,
+          "color": null,
+          "note": ""
+        },
+        {
+          "symbolId": "49f6d7a9-8d4b-4723-a4e7-acdce7e6d90c",
+          "x": 9,
+          "y": 9,
+          "rotation": "up",
+          "kind": "circuitButton",
+          "componentId": "10508680-103b-4bc1-a988-55f17f407859",
+          "name": "Schalter",
+          "notation": "A",
+          "note": "",
+          "isToggle": true,
+          "pinSide": "right",
+          "inverted": false,
+          "width": 2,
+          "height": 2,
+          "modifiers": 0,
+          "keyCode": 0
+        },
+        {
+          "symbolId": "ff05813c-847c-44b9-9482-70e0cc20cb92",
+          "x": 9,
+          "y": 11,
+          "rotation": "up",
+          "kind": "circuitButton",
+          "componentId": "5c48255d-70dd-4667-ba55-46cda4c96601",
+          "name": "Schalter",
+          "notation": "B",
+          "note": "",
+          "isToggle": true,
+          "pinSide": "right",
+          "inverted": false,
+          "width": 2,
+          "height": 2,
+          "modifiers": 0,
+          "keyCode": 0
+        },
+        {
+          "symbolId": "8c4eaa00-7f7b-4b26-85c1-09a4effe5c36",
+          "x": 18,
+          "y": 10,
+          "rotation": "up",
+          "kind": "gate",
+          "gateType": "led",
+          "inputCount": 1,
+          "invertedOutput": false,
+          "color": "green",
+          "note": ""
+        }
+      ],
+      "wires": [
+        {
+          "wireId": "bdf23040-4ee1-48e0-ac09-1646abae91bf",
+          "x1": 13,
+          "y1": 10,
+          "x2": 11,
+          "y2": 10
+        },
+        {
+          "wireId": "f1e24162-70cc-4493-a8da-9da8271bc1aa",
+          "x1": 13,
+          "y1": 12,
+          "x2": 11,
+          "y2": 12
+        },
+        {
+          "wireId": "dad2e66b-79a2-4af9-a322-1d6575ac7530",
+          "x1": 16,
+          "y1": 11,
+          "x2": 18,
+          "y2": 11
+        }
+      ],
+      "textNotes": [
+        {
+          "textNoteId": "cfed83a5-048b-4319-8c99-080dc2191437",
+          "x": 21,
+          "y": 7,
+          "width": 10,
+          "height": 9,
+          "note": "Truth Table\n\n A | B | Result\n---|---|--------\n 0 | 0 | 0\n 1 | 0 | 0\n 0 | 1 | 0\n 1 | 1 | 1",
+          "rotation": "up",
+          "lineHeight": 18,
+          "fontFamily": "mono",
+          "lineHeights": [
+            36,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
+          ]
+        }
+      ]
+    }
+  ]
+}

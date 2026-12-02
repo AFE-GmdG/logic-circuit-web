@@ -42,6 +42,26 @@ export type HelpUiStrings = {
   searchLoading: string;
   searchNoResults: string;
   searchResultsLabel: string;
+  symbolError: string;
+  sandboxLoading: string;
+  sandboxError: string;
+  sandboxRetry: string;
+  sandboxPlay: string;
+  sandboxPause: string;
+  sandboxStep: string;
+  sandboxStop: string;
+  sandboxReset: string;
+  sandboxMaximize: string;
+  sandboxPaletteLabel: string;
+  sandboxPaletteDisabledHint: string;
+  sandboxPaletteToggle: string;
+  sandboxPaletteTitle: string;
+  sandboxCategoryIo: string;
+  sandboxCategoryDisplays: string;
+  sandboxCategoryGates: string;
+  sandboxStatusRunning: string;
+  sandboxStatusPaused: string;
+  sandboxStatusStopped: string;
 };
 
 const HELP_UI_STRINGS: Record<HelpLanguage, HelpUiStrings> = {
@@ -78,6 +98,26 @@ const HELP_UI_STRINGS: Record<HelpLanguage, HelpUiStrings> = {
     searchLoading: "Suchindex wird geladen...",
     searchNoResults: "Keine passenden Hilfeseiten gefunden.",
     searchResultsLabel: "Suchergebnisse",
+    symbolError: "Bauteilsymbol konnte nicht dargestellt werden",
+    sandboxLoading: "Schaltungs-Sandbox wird geladen...",
+    sandboxError: "Schaltungs-Sandbox konnte nicht geladen werden",
+    sandboxRetry: "Erneut laden",
+    sandboxPlay: "Start",
+    sandboxPause: "Pause",
+    sandboxStep: "Schritt",
+    sandboxStop: "Stopp",
+    sandboxReset: "Zurücksetzen",
+    sandboxMaximize: "Im Editor öffnen",
+    sandboxPaletteLabel: "Bauteile per Drag & Drop platzieren",
+    sandboxPaletteDisabledHint: "Simulation stoppen, um Bauteile hinzuzufügen",
+    sandboxPaletteToggle: "Bauteile ein-/ausblenden",
+    sandboxPaletteTitle: "Bauteile",
+    sandboxCategoryIo: "Ein- & Ausgänge",
+    sandboxCategoryDisplays: "Anzeigen & Speicher",
+    sandboxCategoryGates: "Logikgatter",
+    sandboxStatusRunning: "Läuft",
+    sandboxStatusPaused: "Pausiert",
+    sandboxStatusStopped: "Gestoppt",
   },
   en: {
     documentTitle: "Logic Circuit Web – Help",
@@ -112,6 +152,26 @@ const HELP_UI_STRINGS: Record<HelpLanguage, HelpUiStrings> = {
     searchLoading: "Loading search index...",
     searchNoResults: "No matching help pages found.",
     searchResultsLabel: "Search results",
+    symbolError: "Could not render circuit symbol",
+    sandboxLoading: "Loading circuit sandbox...",
+    sandboxError: "Failed to load circuit sandbox",
+    sandboxRetry: "Retry",
+    sandboxPlay: "Play",
+    sandboxPause: "Pause",
+    sandboxStep: "Step",
+    sandboxStop: "Stop",
+    sandboxReset: "Reset",
+    sandboxMaximize: "Open in Editor",
+    sandboxPaletteLabel: "Drag components onto canvas",
+    sandboxPaletteDisabledHint: "Stop simulation to add components",
+    sandboxPaletteToggle: "Toggle components palette",
+    sandboxPaletteTitle: "Components",
+    sandboxCategoryIo: "Inputs & Outputs",
+    sandboxCategoryDisplays: "Displays & Memory",
+    sandboxCategoryGates: "Logic Gates",
+    sandboxStatusRunning: "Running",
+    sandboxStatusPaused: "Paused",
+    sandboxStatusStopped: "Stopped",
   },
 };
 

@@ -97,6 +97,7 @@ import {
   encodeMemoryData,
   reallocateMemoryData,
 } from "../../utils/memoryDataUtils";
+import { consumeSandboxHandoffFromLocation } from "../../utils/sandboxHandoff";
 import {
   buildNativeProjectFileName,
   serializeLogicalCircuitToNative,
@@ -128,6 +129,9 @@ type CircuitContextProviderProps = {
   children: React.ReactNode;
   initialProject?: CircuitProject;
   initialCircuitId?: string;
+  isSandbox?: boolean;
+  initialCleanUpVisualization?: boolean;
+  initialWireStateVisualization?: boolean;
 };
 
 // Liest einen Eigenschaftswert von einem Symbol bzw. seinem Circuit für das Vorher/Nachher-Delta aus
@@ -246,19 +250,26 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
   children,
   initialProject,
   initialCircuitId,
+  isSandbox = false,
+  initialCleanUpVisualization,
+  initialWireStateVisualization,
 }) => {
   const [appSettings, setAppSettingsState] = React.useState<AppSettings>(() => loadAppSettings());
   const appSettingsRef = React.useRef<AppSettings>(appSettings);
   appSettingsRef.current = appSettings;
 
   const [isCleanUpVisualizationEnabled, setIsCleanUpVisualizationState] = React.useState<boolean>(
-    () => loadCleanUpVisualizationEnabled(),
+    () => (initialCleanUpVisualization !== undefined
+      ? initialCleanUpVisualization
+      : loadCleanUpVisualizationEnabled()),
   );
   const isCleanUpVisualizationRef = React.useRef<boolean>(isCleanUpVisualizationEnabled);
   isCleanUpVisualizationRef.current = isCleanUpVisualizationEnabled;
 
   const [isWireStateVisualizationEnabled, setIsWireStateVisualizationState] = React.useState<boolean>(
-    () => loadWireStateVisualizationEnabled(),
+    () => (initialWireStateVisualization !== undefined
+      ? initialWireStateVisualization
+      : loadWireStateVisualizationEnabled()),
   );
   const isWireStateVisualizationRef = React.useRef<boolean>(isWireStateVisualizationEnabled);
   isWireStateVisualizationRef.current = isWireStateVisualizationEnabled;
@@ -317,22 +328,26 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
       };
       appSettingsRef.current = next;
       setAppSettingsState(next);
-      saveAppSettings(next);
-      if (updates.language !== undefined) {
-        applyLanguagePreference(next.language);
+      if (!isSandbox) {
+        saveAppSettings(next);
+        if (updates.language !== undefined) {
+          applyLanguagePreference(next.language);
+        }
       }
       return next;
     },
-    [],
+    [isSandbox],
   );
 
   const setCleanUpVisualizationEnabled = React.useCallback(
     (enabled: boolean) => {
       isCleanUpVisualizationRef.current = enabled;
       setIsCleanUpVisualizationState(enabled);
-      saveCleanUpVisualizationEnabled(enabled);
+      if (!isSandbox) {
+        saveCleanUpVisualizationEnabled(enabled);
+      }
     },
-    [],
+    [isSandbox],
   );
 
   const toggleCleanUpVisualization = React.useCallback(
@@ -346,9 +361,11 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
     (enabled: boolean) => {
       isWireStateVisualizationRef.current = enabled;
       setIsWireStateVisualizationState(enabled);
-      saveWireStateVisualizationEnabled(enabled);
+      if (!isSandbox) {
+        saveWireStateVisualizationEnabled(enabled);
+      }
     },
-    [],
+    [isSandbox],
   );
 
   const toggleWireStateVisualization = React.useCallback(
@@ -361,7 +378,7 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
   // Warnt beim Neuladen oder Schließen des Tabs vor ungespeicherten Projektänderungen
   React.useEffect(
     () => {
-      if (!hasUnsavedChanges || typeof window === "undefined") {
+      if (isSandbox || !hasUnsavedChanges || typeof window === "undefined") {
         return;
       }
 
@@ -375,18 +392,22 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
         window.removeEventListener("beforeunload", handleBeforeUnload);
       };
     },
-    [hasUnsavedChanges],
+    [hasUnsavedChanges, isSandbox],
   );
 
   // Synchronisiert den Browser-Tab-Titel mit dem aktiven Dateinamen und Dirty-Indikator
   React.useEffect(
     () => {
-      if (typeof document === "undefined") {
+      if (isSandbox || typeof document === "undefined") {
         return;
       }
       document.title = formatDocumentTitle(activeFileName, hasUnsavedChanges);
     },
-    [activeFileName, hasUnsavedChanges],
+    [
+      activeFileName,
+      hasUnsavedChanges,
+      isSandbox,
+    ],
   );
 
   const applyProjectChange = React.useCallback(
@@ -3516,10 +3537,41 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
     [loadProject],
   );
 
-  // Lädt beim Programmstart im Modus "last" das zuletzt verwendete Projekt (mit Fallback auf leeres Projekt)
+  const sandboxHandoffHandledRef = React.useRef(false);
+
+  // Lädt beim Programmstart eine per Sandbox-Handoff übergebene Schaltung oder im Modus "last" das zuletzt verwendete Projekt
   React.useEffect(
     () => {
-      if (initialProject || appSettingsRef.current.startupProjectMode !== "last") {
+      if (initialProject || isSandbox) {
+        return;
+      }
+
+      if (sandboxHandoffHandledRef.current) {
+        return;
+      }
+
+      const handoff = consumeSandboxHandoffFromLocation();
+      if (handoff) {
+        sandboxHandoffHandledRef.current = true;
+        try {
+          const { project: imported } = parseProjectFileText(handoff.projectText);
+          loadProject(imported, {
+            handle: null,
+            fileName: handoff.fileName ?? null,
+          });
+          if (
+            handoff.circuitId &&
+            imported.logicalCircuits.some((circuit) => circuit.logicalCircuitId === handoff.circuitId)
+          ) {
+            setCurrentCircuitId(handoff.circuitId);
+          }
+          return;
+        } catch {
+          // Fehlerhafte Handoff-Daten fallen auf den normalen Projektstart zurück
+        }
+      }
+
+      if (appSettingsRef.current.startupProjectMode !== "last") {
         return;
       }
 
@@ -3547,12 +3599,22 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
         cancelled = true;
       };
     },
-    [initialProject, loadProject],
+    [
+      initialProject,
+      isSandbox,
+      loadProject,
+      setCurrentCircuitId,
+    ],
   );
+
+  const reactSandboxId = React.useId();
+  const sandboxInstanceId = isSandbox ? reactSandboxId : undefined;
 
   return (
     <CircuitContext.Provider
       value={{
+        isSandbox: Boolean(isSandbox),
+        sandboxInstanceId,
         get project() {
           return projectRef.current ?? project;
         },

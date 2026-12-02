@@ -58,6 +58,8 @@ export type CircuitCollabSyncBridge = {
 };
 
 type CircuitContextType = {
+  isSandbox?: boolean;
+  sandboxInstanceId?: string;
   project: CircuitProject;
   setProject: React.Dispatch<React.SetStateAction<CircuitProject>>;
   currentCircuit: LogicalCircuit;

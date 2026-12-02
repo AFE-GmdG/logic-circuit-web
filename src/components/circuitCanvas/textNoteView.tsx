@@ -172,6 +172,7 @@ const TextNoteView = styled(({
             x={6}
             y={centerYPos}
             dominantBaseline="central"
+            xmlSpace="preserve"
             fontFamily={fontFamily}
             fontSize={fontSize}
             fontWeight={isHeader ? 700 : 500}
@@ -398,6 +399,7 @@ const TextNoteView = styled(({
 
   "& .text-line": {
     fill: "var(--color-text-primary)",
+    whiteSpace: "pre",
     pointerEvents: "none",
   },
 

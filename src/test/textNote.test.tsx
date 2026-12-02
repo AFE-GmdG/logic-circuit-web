@@ -254,4 +254,17 @@ describe("CircuitSymbolView Component", () => {
 
     expect(html).toContain("<title>NOT\n\nDas ist ein mehrzeiliger\nKommentar für das NOT Gate</title>");
   });
+
+  it("preserves leading and consecutive spaces in TextNoteView SVG lines", () => {
+    const note = createTextNote("main", 0, 0, " A | B | Result\n 0 |  1 | 0");
+    const html = renderToStaticMarkup(
+      <svg>
+        <TextNoteView textNote={note} />
+      </svg>,
+    );
+
+    expect(html).toContain("xml:space=\"preserve\"");
+    expect(html).toContain(" A | B | Result");
+    expect(html).toContain(" 0 |  1 | 0");
+  });
 });

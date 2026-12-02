@@ -409,6 +409,8 @@ const CircuitCanvas = styled(({ className, ...other }: CircuitCanvasProps) => {
     importProjectFromText,
     isCleanUpVisualizationEnabled = false,
     isWireStateVisualizationEnabled = false,
+    isSandbox = false,
+    sandboxInstanceId,
   } = React.useContext(CircuitContext);
   const libraryContext = React.useContext(LibraryContext);
   const isEditingLibrary = libraryContext?.isEditingLibrary ?? false;
@@ -4116,7 +4118,19 @@ const CircuitCanvas = styled(({ className, ...other }: CircuitCanvasProps) => {
         Array.from(event.dataTransfer?.types ?? []).includes("Files") ||
         (event.dataTransfer?.files?.length ?? 0) > 0;
       if (hasFiles) {
-        event.dataTransfer.dropEffect = isSimulating ? "none" : "copy";
+        event.dataTransfer.dropEffect = isSimulating || isSandbox ? "none" : "copy";
+        setDragGhost(null);
+        return;
+      }
+
+      if (isSandbox && (!activePaletteDrag || activePaletteDrag.sandboxInstanceId !== sandboxInstanceId)) {
+        event.dataTransfer.dropEffect = "none";
+        setDragGhost(null);
+        return;
+      }
+
+      if (!isSandbox && activePaletteDrag?.sandboxInstanceId) {
+        event.dataTransfer.dropEffect = "none";
         setDragGhost(null);
         return;
       }
@@ -4160,8 +4174,10 @@ const CircuitCanvas = styled(({ className, ...other }: CircuitCanvasProps) => {
       activePaletteDrag,
       currentCircuit.logicalCircuitId,
       isEditingLibrary,
+      isSandbox,
       isSimulating,
       project,
+      sandboxInstanceId,
       viewport,
     ],
   );
@@ -4209,6 +4225,9 @@ const CircuitCanvas = styled(({ className, ...other }: CircuitCanvasProps) => {
 
       const droppedFile = event.dataTransfer?.files?.[0];
       if (droppedFile) {
+        if (isSandbox) {
+          return;
+        }
         if (isCollabNonHost) {
           setFileDropError(t("collabSync.hostOnlyProjectActionTooltip"));
           return;
@@ -4247,6 +4266,12 @@ const CircuitCanvas = styled(({ className, ...other }: CircuitCanvasProps) => {
         const rawData = event.dataTransfer.getData("application/json");
         const selection: PaletteSelection | null = rawData ? JSON.parse(rawData) : activePaletteDrag;
         if (selection) {
+          if (isSandbox && (!activePaletteDrag || selection.sandboxInstanceId !== sandboxInstanceId)) {
+            return;
+          }
+          if (!isSandbox && selection.sandboxInstanceId) {
+            return;
+          }
           if (selection.libraryCircuitId && libraryContext && importLibraryCircuit) {
             if (
               isEditingLibrary &&
@@ -4300,9 +4325,11 @@ const CircuitCanvas = styled(({ className, ...other }: CircuitCanvasProps) => {
       isCollabMutationBlocked,
       isCollabNonHost,
       isEditingLibrary,
+      isSandbox,
       isSimulating,
       libraryContext,
       project,
+      sandboxInstanceId,
       selectEntities,
       t,
       viewport,

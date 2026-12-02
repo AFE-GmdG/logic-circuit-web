@@ -8,6 +8,8 @@ import remarkGfm from "remark-gfm";
 import CodeBlock from "./codeBlock";
 import { getHelpUiStrings } from "../helpLocales";
 import { buildHelpHash, resolveRelativeHelpLink } from "../helpRouter";
+import { parseInlineCircuitSymbol } from "../plugins/circuitSymbolParser";
+import { InlineCircuitSymbol } from "../plugins/circuitSymbolPlugin";
 import { getMarkdownPlugin, parsePluginParams } from "../plugins/pluginRegistry";
 import type { HelpLanguage } from "../types";
 
@@ -154,6 +156,22 @@ const MarkdownRenderer = styled(({
               copiedLabel={ui.copiedCode}
             />
           );
+        },
+        code: ({ className, children }) => {
+          const isFenced = typeof className === "string" && className.includes("language-");
+          if (!isFenced) {
+            const rawText = extractTextFromChildren(children);
+            const inlineSymbolParams = parseInlineCircuitSymbol(rawText);
+            if (inlineSymbolParams) {
+              return (
+                <InlineCircuitSymbol
+                  params={inlineSymbolParams}
+                  helpLanguage={helpLanguage}
+                />
+              );
+            }
+          }
+          return <code className={className}>{children}</code>;
         },
         a: ({ href, children }) => {
           const resolved = resolveRelativeHelpLink(href ?? "", currentDocPath, helpLanguage);

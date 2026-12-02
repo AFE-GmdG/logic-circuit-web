@@ -2,7 +2,7 @@
 
 [← Zurück zum Scrum-Board](../scrum-board.md)
 
-**Status:** Backlog  
+**Status:** Abgeschlossen  
 **Ziel-Release:** 1.3.1  
 **Priorität:** Hoch  
 
@@ -26,4 +26,7 @@ Als Anwender möchte ich in den Hilfekapiteln echte Bauteilsymbole sehen und ein
   - Die Sandbox-Props und State-Grenzen werden so gestaltet, dass spätere Erweiterungen wie fixierte Pins und automatische Lösungsprüfungen (`US-039`) ohne Umbau der Plugin-Basis ergänzt werden können.
 
 ## Zugeordnete Tasks
-- *(Werden bei Aufnahme in die aktive Bearbeitung geschnitten)*
+- ✅ T-113: Markdown-Plugin `circuit-symbol` für Live-SVG-Bauteilsymbole
+- ✅ T-114: Markdown-Plugin `circuit-sandbox` – `.lcweb`-Loader & Lazy-Canvas-Wrapper
+- ✅ T-115: Sandbox-Steuerung (StatusBar-Buttons), adaptive Mini-Palette, Reset & Maximieren-Handoff
+- ✅ T-116: Beispiel-Einbindung in Starter-Hilfe, Verifikation & Abschluss Release 1.3.1

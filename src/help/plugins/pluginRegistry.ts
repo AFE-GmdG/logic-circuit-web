@@ -1,6 +1,8 @@
 import type React from "react";
 
 import type { HelpLanguage } from "../types";
+import CircuitSandboxPlugin from "./circuitSandboxPlugin";
+import CircuitSymbolPlugin from "./circuitSymbolPlugin";
 import MermaidPlugin from "./mermaidPlugin";
 
 export type MarkdownPluginProps = {
@@ -82,3 +84,5 @@ export function parsePluginParams(rawContent: string): Record<string, string> {
 
 // Standard-Plugins registrieren
 registerMarkdownPlugin("mermaid", MermaidPlugin);
+registerMarkdownPlugin("circuit-symbol", CircuitSymbolPlugin);
+registerMarkdownPlugin("circuit-sandbox", CircuitSandboxPlugin);

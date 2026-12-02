@@ -55,6 +55,7 @@ type PaletteSelection = {
   frequency?: number;
   waveform?: SoundWaveform;
   synthesizerMode?: SynthesizerMode;
+  sandboxInstanceId?: string;
 };
 
 export default PaletteSelection;

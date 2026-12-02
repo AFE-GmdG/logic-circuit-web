@@ -2,7 +2,24 @@
 
 [← Zurück zur Übersicht](intro.md) • [📋 Zum Scrum-Board](scrum-board.md)
 
-Dieses Dokument fasst die abgeschlossenen User Stories, technischen Arbeitspakete und behobenen Fehlerberichte der Haupt- und Feature-Releases von **Logic Circuit Web** thematisch zusammen (`Release 1.3.0`, `Release 1.2.0`, `Release 1.1.0` sowie `Release 1.0.0`). Die ursprünglichen Einzeldateien der ersten Produktversion wurden im Rahmen von `US-023` (`T-064`) zugunsten einer kompakten, kontextschonenden Projektdokumentation konsolidiert.
+Dieses Dokument fasst die abgeschlossenen User Stories, technischen Arbeitspakete und behobenen Fehlerberichte der Haupt- und Feature-Releases von **Logic Circuit Web** thematisch zusammen (`Release 1.3.1`, `Release 1.3.0`, `Release 1.2.0`, `Release 1.1.0` sowie `Release 1.0.0`). Die ursprünglichen Einzeldateien der ersten Produktversion wurden im Rahmen von `US-023` (`T-064`) zugunsten einer kompakten, kontextschonenden Projektdokumentation konsolidiert.
+
+---
+
+## Release 1.3.1 – Markdown-Plugins für Live-SVG-Symbole & interaktive Sandbox
+
+Im Patch-/Feature-Release **1.3.1** wurde die Online-Hilfe (`help.html`) um interaktive Schaltplan-Plugins auf Basis der bestehenden App-Renderer erweitert (`US-035` inklusive `T-113` bis `T-116`):
+
+- **Live-SVG-Bauteilsymbole (`circuit-symbol`, `T-113`):**
+  - Fenced-Code-Block- und Inline-Syntax (`` `circuit-symbol:switch` ``, `` `circuit-symbol:led color=green state=OFF` ``) über `SymbolRenderer` mit eindeutigen SVG-Gradient-IDs, Rotation, Zuständen (`OFF`/`ON0`/`ON1`), variablen Eingängen und Hover-Captions.
+- **`circuit-sandbox`-Loader & Lazy-Canvas-Wrapper (`T-114`):**
+  - Exklusiv im `help`-Bundle per `React.lazy()` geladenes `CircuitSandboxView` auf Basis von `CircuitContextProvider` (`isSandbox`), `SimulationContextProvider`, `CircuitCanvas` und `SimulationWorker` ohne Hauptbundle-Bloat.
+  - Statisches Laden externer `.lcweb`-Dateien unter `public/help/lcweb/` per `fetch`, automatisches Bounding-Box-Framing aller Elemente samt optionalem `bounds`-Parameter sowie SVG-Whitespace-Erhalt (`xmlSpace="preserve"` / `whiteSpace: "pre"`) in `TextNoteView`.
+- **StatusBar-Steuerung, adaptive Mini-Palette, Reset & Maximieren-Handoff (`T-115`):**
+  - Einheitliche `SandboxStatusBar` im App-`StatusBar`-Design (*Play*, *Step/Pause*, *Stop* | Caption | Status), *Zurücksetzen* auf den Ausgangsstand ohne Speichern und *Im Editor öffnen* per Same-Origin-Einmal-Token (`sandboxHandoff.ts`) nach `./index.html?sandbox=<token>`.
+  - Explizit konfigurierbare `SandboxMiniPalette` (`button` vs. `switch`, `led` + `led-[red|yellow|green|blue]`, `pinIn`/`pinOut` ohne internes `pin`), bei `> 10` Bauteilen bzw. `palette: all` als eingeklappte Kategorie-Seitenleiste mit Mini-AND-Gatter-Toggle, sowie strikte Drag-&-Drop-Isolation je Sandbox-Instanz.
+- **Starter-Einbindung & Verifikation (`T-116`):**
+  - Zweisprachige Integration von `circuit-symbol` und `circuit-sandbox` (`lcweb/getting-started/quickstart-AND.lcweb`) im Schnellstart (`DE` & `EN`).
 
 ---
 

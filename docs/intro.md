@@ -71,3 +71,20 @@ Die Steuerung des Entwicklungsfortschritts erfolgt über das zentrale Kanban-Boa
 
 ### Abschluss von User Stories
 Eine User Story wechselt erst dann in den Status **Abgeschlossen**, wenn alle ihr zugeordneten Tasks auf `Done` stehen und der Nutzer explizit bestätigt, dass die Akzeptanzkriterien vollständig erfüllt sind.
+
+---
+
+## Git-Branching & Release-Workflow
+
+- **Dauerhafte Branches & Tags:**
+  Das Repository führt genau zwei dauerhafte Branches (`develop` für Entwicklung, `stable` für den produktiven Live-Stand) sowie annotierte Release-Tags (`vX.Y.Z`) auf `stable`.
+- **Feature-Branch je User Story:**
+  Für jede User Story wird ein eigener Branch von `develop` abgezweigt (Schema `us-XXX`, z. B. `us-035`).
+- **Freies Committen auf dem US-Branch:**
+  Während der Bearbeitung darf auf dem jeweiligen US-Branch beliebig oft eingecheckt werden.
+- **Abschluss-Commit mit Version-Bump:**
+  Der letzte Commit auf dem US-Branch beinhaltet den Version-Bump (`package.json` inklusive zugehöriger Test-Anpassungen), die Aktualisierung von `docs/history.md`, das Entfernen abgeschlossener, nicht mehr benötigter Task-Dateien unter `docs/tasks/` (damit die Dateiliste kompakt bleibt) sowie eventuelle finale Fixes.
+- **Squash nach `develop` & Endtest:**
+  Nach Abnahme wird der US-Branch per Squash-Merge in `develop` zusammengeführt und dort nochmals vollständig verifiziert (`yarn errorcheck`, `yarn lint`, `yarn lint-docs`, `yarn test`, `yarn build`, `yarn build:pages`, manuelle Tests im Browser).
+- **Fast-Forward nach `stable` & Rollout:**
+  Anschließend erfolgt ein einzelner Fast-Forward-Merge (`--ff-only`) von `develop` nach `stable`, das Setzen und Pushen des Release-Tags (`vX.Y.Z`) sowie der Rollout (GitHub Pages automatisch über `stable`-Push und paralleler Server-Rollout). Der US-Branch wird dabei gelöscht.

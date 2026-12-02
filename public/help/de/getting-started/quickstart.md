@@ -4,11 +4,11 @@ In wenigen Schritten zur ersten funktionierenden Logikschaltung in **Logic Circu
 
 ## Bauteile platzieren
 
-Ziehe aus der linken Komponentenpalette folgende Bausteine auf die Zeichenfläche:
+Ziehe im Editor aus der linken Komponentenpalette – oder in der interaktiven Live-Demo unten direkt aus der oberen Titelzeile (nachdem du die Simulation gestoppt hast) – folgende Bausteine auf die Zeichenfläche:
 
-- Zwei **Taster / Schalter** (`CircuitButton`) als Eingänge
-- Ein **AND-Gatter** (`AND`) in der Mitte
-- Eine **LED** oder **Messsonde** (`CircuitProbe`) als Ausgang
+- Zwei **Schalter** `circuit-symbol:switch caption="Schalter"` als Eingänge
+- Ein **AND-Gatter** `circuit-symbol:and caption="AND-Gatter"` in der Mitte
+- Eine **LED** `circuit-symbol:led color=green state=ON1 caption="Grüne LED (aktiv)"` oder **Messsonde** `circuit-symbol:probe caption="Messsonde"` als Ausgang
 
 ## Leitungen verbinden
 
@@ -18,10 +18,12 @@ Klicke auf einen Ausgangs-Pin (rechter Rand eines Bausteins) und ziehe eine Leit
 
 Klicke in der Statusleiste unten auf **Play** oder nutze **Einzelschritt (`F10`)**, um Signalwechsel Schritt für Schritt zu beobachten.
 
-```text
-Taster A ──┐
-           ├──▶ [ AND ] ──▶ LED
-Taster B ──┘
+```circuit-sandbox
+src: lcweb/getting-started/quickstart-AND.lcweb
+height: 360
+autoStart: true
+palette: switch, led-green, not, and, or, xor, nand, nor, xnor
+caption: Interaktive AND-Schaltung – klicke die Schalter A und B direkt im Schaltplan
 ```
 
 ## Nächste Schritte
