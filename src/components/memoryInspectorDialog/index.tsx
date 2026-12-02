@@ -21,6 +21,7 @@ import {
   setCellValue,
 } from "../../utils/memoryDataUtils";
 
+import DialogHelpButton from "../app/dialogHelpButton";
 import MemoryDataGrid from "../propertyDialog/memoryDataGrid";
 
 export type MemoryInspectorDialogProps = React.ComponentPropsWithoutRef<"div"> & {
@@ -346,6 +347,7 @@ const MemoryInspectorDialog = styled(({
               </span>
             )}
           </div>
+          <DialogHelpButton topicPath="editor/interface" anchor="memory-inspector" />
           <button
             type="button"
             className="modal-close-btn"

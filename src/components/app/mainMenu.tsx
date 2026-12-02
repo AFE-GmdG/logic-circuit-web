@@ -4,6 +4,7 @@ import styled from "@emotion/styled";
 import { useTranslation } from "react-i18next";
 
 import { isCollabDisabledByEnv } from "../../utils/collabIceConfig";
+import { openHelp } from "../../utils/openHelp";
 
 export type MainMenuCategoryId = "file" | "edit" | "circuit" | "view" | "help";
 
@@ -80,6 +81,7 @@ export type MainMenuProps = React.ComponentPropsWithoutRef<"div"> & {
   onOpenOptions: () => void;
   onOpenPrivacy?: () => void;
   onOpenHelp: () => void;
+  onOpenOnlineHelp?: () => void;
   onOpenByoSidecar?: () => void;
   onOpenSidecarDownload?: () => void;
   isCollabDisabled?: boolean;
@@ -151,6 +153,7 @@ const MainMenu = styled(({
   onOpenOptions,
   onOpenPrivacy,
   onOpenHelp,
+  onOpenOnlineHelp,
   onOpenByoSidecar,
   onOpenSidecarDownload,
   isCollabDisabled,
@@ -608,6 +611,13 @@ const MainMenu = styled(({
           label: t("menu.categories.help"),
           items: [
             {
+              id: "help-manual",
+              label: t("menu.items.helpManual"),
+              shortcut: "F1",
+              tooltip: t("menu.items.helpManualTooltip"),
+              onSelect: onOpenOnlineHelp ?? (() => openHelp()),
+            },
+            {
               id: "help-privacy",
               label: t("menu.items.helpPrivacy"),
               tooltip: t("menu.items.helpPrivacyTooltip"),
@@ -677,6 +687,7 @@ const MainMenu = styled(({
       onNewProject,
       onOpenByoSidecar,
       onOpenHelp,
+      onOpenOnlineHelp,
       onOpenOptions,
       onOpenOscilloscope,
       onOpenPrivacy,

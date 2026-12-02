@@ -11,6 +11,8 @@ import type LogicalCircuit from "../../types/circuit/logicalCircuit";
 import { buildCircuitReport, formatCircuitReportMarkdown } from "../../utils/circuitReportBuilder";
 import { writeClipboardText } from "../../utils/clipboardUtils";
 
+import DialogHelpButton from "./dialogHelpButton";
+
 export type ReportDialogProps = React.ComponentPropsWithoutRef<"div"> & {
   isOpen: boolean;
   targetCircuit?: LogicalCircuit | null;
@@ -124,6 +126,7 @@ const ReportDialog = styled(({
           <h2 id="report-dialog-title" className="modal-title">
             {t("dialog.report.title")}
           </h2>
+          <DialogHelpButton topicPath="reference/tools" anchor="circuit-report" />
           <button
             type="button"
             className="close-btn"

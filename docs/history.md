@@ -2,7 +2,25 @@
 
 [← Zurück zur Übersicht](intro.md) • [📋 Zum Scrum-Board](scrum-board.md)
 
-Dieses Dokument fasst die abgeschlossenen User Stories, technischen Arbeitspakete und behobenen Fehlerberichte der Haupt- und Feature-Releases von **Logic Circuit Web** thematisch zusammen (`Release 1.2.0`, `Release 1.1.0` sowie `Release 1.0.0`). Die ursprünglichen Einzeldateien der ersten Produktversion wurden im Rahmen von `US-023` (`T-064`) zugunsten einer kompakten, kontextschonenden Projektdokumentation konsolidiert.
+Dieses Dokument fasst die abgeschlossenen User Stories, technischen Arbeitspakete und behobenen Fehlerberichte der Haupt- und Feature-Releases von **Logic Circuit Web** thematisch zusammen (`Release 1.3.0`, `Release 1.2.0`, `Release 1.1.0` sowie `Release 1.0.0`). Die ursprünglichen Einzeldateien der ersten Produktversion wurden im Rahmen von `US-023` (`T-064`) zugunsten einer kompakten, kontextschonenden Projektdokumentation konsolidiert.
+
+---
+
+## Release 1.3.0 – Integrierte Online-Hilfe & Markdown-Plattform
+
+Im Minor-Release **1.3.0** wurde Logic Circuit Web um eine vollständig statische, zweisprachige (DE/EN) Online-Hilfe-Plattform mit erweiterbarem Markdown-Renderer, Deep-Links und kontextsensitiver `F1`-Integration erweitert (`US-027` inklusive `T-109` bis `T-112`):
+
+- **Multi-Page Vite-Entry-Point, Help-Shell & Hash-Deep-Linking (`T-109`):**
+  - Zweiter Vite-Entry-Point (`help.html` + `src/help/main.tsx`), sodass Hilfetexte und Markdown-/Mermaid-Bibliotheken das Haupt-JavaScript-Bundle nicht vergrößern.
+  - Statische DE/EN-Markdown-Dateien samt hierarchischem Navigations-Manifest unter `public/help/` (ohne JS-Rekompilierung editierbar und vollständig GitHub-Pages-kompatibel), eigenständige UI-Lokalisierung (`helpLocales.ts`), Sprach-Fallback und Hash-Deep-Links (`#pfad`, `#/de/pfad#anker`).
+- **GFM-Markdown-Renderer, Mermaid-Lazy-Plugin & Plugin-Registry (`T-110`):**
+  - Bibliotheksgestütztes Rendering auf Basis von `react-markdown`, `remark-gfm` und `rehype-slug` inklusive Kopier-Code-Blöcken, Überschriften-Ankern, relativer Link-Auflösung und Fließtext-Lesemaß (`74ch`) bei 100 %-Breite für Tabellen und Plugins.
+  - Erweiterbare Fenced-Code-Plugin-Registry (`pluginRegistry.ts`) sowie lazy geladenes `mermaid`-Diagramm-Plugin (`import("mermaid")`).
+- **Mehrstufige Navigation, Volltextsuche & responsives Desktop-Layout (`T-111`):**
+  - Rekursive, einklappbare Seitenleiste (Kategorie → Thema → Kapitel), aktives Seiten-TOC (`h2`–`h4`), Breadcrumbs, Vor-/Zurück-Navigation sowie clientseitige On-Demand-Volltextsuche (`helpSearchIndex.ts`) mit Caching.
+  - Responsives 1-/2-/3-Spalten-Layout (`1280px` / `1920px` / `2560px`) mit Mobil-Drawer und `112.5rem`-Deckelung auf Ultrawide-/4K-Monitoren.
+- **App-Integration, StatusBar-Sprachumschalter & Einstiegs-MVP (`T-112`):**
+  - Minimalinvasive Verknüpfung über `openHelp` (`MainMenu`-Eintrag, kontextsensitives globales `F1` und `?`-Hilfe-Buttons in allen zentralen Dialogen), StatusBar-konformer Sprachumschalter (`HelpLanguageSwitcher`) sowie zweisprachige Einstiegs-Kapitel unter `public/help/`.
 
 ---
 

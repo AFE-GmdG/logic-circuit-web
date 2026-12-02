@@ -1,0 +1,83 @@
+{
+  "defaultPath": "getting-started/overview",
+  "languages": ["de", "en"],
+  "defaultLanguage": "en",
+  "tree": [
+    {
+      "id": "getting-started",
+      "title": {
+        "de": "Erste Schritte",
+        "en": "Getting Started"
+      },
+      "children": [
+        {
+          "id": "overview",
+          "title": {
+            "de": "Überblick",
+            "en": "Overview"
+          },
+          "path": "getting-started/overview"
+        },
+        {
+          "id": "quickstart",
+          "title": {
+            "de": "Schnellstart",
+            "en": "Quick Start"
+          },
+          "path": "getting-started/quickstart"
+        }
+      ]
+    },
+    {
+      "id": "editor",
+      "title": {
+        "de": "Schaltungs-Editor",
+        "en": "Circuit Editor"
+      },
+      "children": [
+        {
+          "id": "editor-interface",
+          "title": {
+            "de": "Oberfläche & Dialoge",
+            "en": "Interface & Dialogs"
+          },
+          "path": "editor/interface"
+        },
+        {
+          "id": "editor-controls",
+          "title": {
+            "de": "Bedienung & Steuerung",
+            "en": "Controls & Navigation"
+          },
+          "children": [
+            {
+              "id": "shortcuts",
+              "title": {
+                "de": "Tastaturkürzel",
+                "en": "Keyboard Shortcuts"
+              },
+              "path": "editor/shortcuts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": {
+        "de": "Referenz & Werkzeuge",
+        "en": "Reference & Tools"
+      },
+      "children": [
+        {
+          "id": "tools",
+          "title": {
+            "de": "Analyse & Export",
+            "en": "Analysis & Export"
+          },
+          "path": "reference/tools"
+        }
+      ]
+    }
+  ]
+}

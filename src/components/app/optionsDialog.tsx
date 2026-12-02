@@ -76,6 +76,8 @@ import {
 } from "../../utils/sidecarVersion";
 import { CLOCK_FREQUENCY_STEPS } from "../../utils/simulationSpeed";
 
+import DialogHelpButton from "./dialogHelpButton";
+
 export const OPEN_OPTIONS_DIALOG_EVENT = "logic-circuit:open-options-dialog";
 
 export type OptionsDialogTab = "general" | "directories" | "collab" | "sidecar";
@@ -524,6 +526,7 @@ const OptionsDialog = styled(({
       <form className="modal-card" onSubmit={handleSubmit}>
         <div className="modal-header">
           <h2 id="options-dialog-title" className="modal-title">{t("dialog.options.title")}</h2>
+          <DialogHelpButton topicPath="editor/interface" anchor="options" />
           <button
             type="button"
             className="close-btn"

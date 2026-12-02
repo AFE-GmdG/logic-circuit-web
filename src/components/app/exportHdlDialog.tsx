@@ -20,6 +20,8 @@ import {
 } from "../../utils/fileSystemStorage";
 import { exportHdl } from "../../utils/hdl/exportHdl";
 
+import DialogHelpButton from "./dialogHelpButton";
+
 export type ExportHdlDialogProps = React.ComponentPropsWithoutRef<"div"> & {
   isOpen: boolean;
   onClose: () => void;
@@ -332,6 +334,7 @@ const ExportHdlDialog = styled(({
             </h2>
             <p className="modal-subtitle">{t("dialog.exportHdl.subtitle")}</p>
           </div>
+          <DialogHelpButton topicPath="reference/tools" anchor="hdl-export" />
           <button
             type="button"
             className="close-btn"

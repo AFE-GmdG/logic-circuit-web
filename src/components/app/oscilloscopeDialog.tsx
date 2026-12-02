@@ -15,6 +15,7 @@ import type {
 import type State from "../../types/simulation/state";
 import { STATE_OFF, STATE_ON0, STATE_ON1 } from "../../types/simulation/state";
 
+import DialogHelpButton from "./dialogHelpButton";
 import {
   clampFloatingDialogPosition,
   type FloatingDialogPosition,
@@ -565,6 +566,7 @@ const OscilloscopeDialog = styled(({
         <h2 id="oscilloscope-dialog-title" className="modal-title">
           {t("dialog.oscilloscope.title")}
         </h2>
+        <DialogHelpButton topicPath="reference/tools" anchor="oscilloscope" />
         <button
           type="button"
           className="close-btn"

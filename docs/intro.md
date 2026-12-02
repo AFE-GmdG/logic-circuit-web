@@ -21,6 +21,8 @@
   Bidirektionale Streamable-HTTP-Bridge (`/mcp`) für KI-Assistenten – lokal über den Vite-Dev-Server oder remote über einen zustandslosen Node-22-Sidecar (`BYO SideCar`).
 - **WebRTC-Echtzeit-Kollaboration:**
   Peer-to-Peer-Sessions mit 5-Minuten-Einladungslinks (*Host*, *Kollaborateur*, *Gast*), host-autoritativer Synchronisation, Soft-Locks, benutzerbezogenem Undo/Redo, Live-Präsenz und seiteneffektfreier lokaler Snapshot-Simulation mit Delta-Nachzug.
+- **Integrierte Online-Hilfe (`F1`):**
+  Eigenständiger Multi-Page-Entry-Point (`help.html`) mit statischen DE/EN-Markdown-Inhalten unter `public/help/`, erweiterbarem GFM-/Mermaid-Renderer, Hash-Deep-Links, Volltextsuche und kontextsensitiver Dialog-Hilfe (`?` / `F1`).
 
 ---
 

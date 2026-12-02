@@ -41,6 +41,8 @@
   - Scale-accurate `PNG (1:1)` and `SVG` schematic export (dark grid or transparent background, including live simulation state).
 - **Internationalization (i18n):**
   - Full English and German UI localization (`i18next` / `react-i18next`) with automatic browser locale detection and instant status bar language switcher.
+- **Integrated Online Help (`F1`):**
+  - Dedicated static multi-page entry point (`help.html`) with zero main-bundle bloat, bilingual DE/EN Markdown files under `public/help/` editable without recompilation, GFM tables & lazy Mermaid diagrams, collapsible multi-level sidebar, page TOC, client-side full-text search, hash deep links, and contextual `F1` / `?` dialog help.
 - **Model Context Protocol (MCP) for AI Assistants & BYO SideCar:**
   - Built-in bidirectional **Streamable-HTTP MCP (`/mcp`)** bridge allowing AI agents (such as Antigravity or Claude Desktop) to inspect, build, validate, and simulate circuits in real time — locally via Vite HMR (`http://localhost:5173/mcp`) or remotely via a stateless, GDPR-compliant Node 22 Sidecar with Auth-First protection, in-memory rate limiting, and multi-tab `SharedWorker`.
   - **Bring Your Own SideCar (`BYO SideCar`):** On static GitHub Pages builds, MCP and WebRTC Collaboration remain completely silent until explicitly enabled with a custom Sidecar URL (`http://localhost:3001` or `https://...`); a standalone Sidecar package (`.zip`) can be downloaded directly via **Help → Download SideCar...** with automatic SemVer compatibility checks.
@@ -91,6 +93,7 @@ yarn install
 | `F5` / `Shift+F5` | Start or pause simulation / Stop simulation |
 | `Ctrl+O` | Open oscilloscope during simulation |
 | `F10` | Single-step simulation |
+| `F1` | Open contextual online help |
 
 ---
 

@@ -7,7 +7,7 @@
 
 ## 🚀 Aktive User Story
 
-*(Aktuell keine User Story in Bearbeitung — zuletzt abgeschlossen: **[Release 1.2.0](history.md)**.)*
+*(Aktuell keine User Story in Bearbeitung — zuletzt abgeschlossen: **[Release 1.3.0](history.md)**.)*
 
 ```mermaid
 kanban
@@ -22,7 +22,7 @@ kanban
 
 ## ✅ Abgeschlossene User Stories & Releases
 
-Sämtliche für **Version 1.0.0**, **Version 1.1.0** und **Version 1.2.0** abgeschlossenen User Stories (`US-001` bis `US-026`, `US-028` bis `US-032` sowie `US-034`), Tasks (`T-001` bis `T-108`) und behobenen Bugs (`B-001` bis `B-008`) sind in der Release-Chronik (`docs/history.md`) erfasst:
+Sämtliche für **Version 1.0.0**, **Version 1.1.0**, **Version 1.2.0** und **Version 1.3.0** abgeschlossenen User Stories (`US-001` bis `US-032` sowie `US-034`), Tasks (`T-001` bis `T-112`) und behobenen Bugs (`B-001` bis `B-008`) sind in der Release-Chronik (`docs/history.md`) erfasst:
 
 👉 **[📜 Was bisher geschah – Release-Chronik (`docs/history.md`)](history.md)**
 
@@ -34,7 +34,6 @@ Sämtliche für **Version 1.0.0**, **Version 1.1.0** und **Version 1.2.0** abges
 
 | Story | Titel | Ziel-Release | Priorität | Geplante Tasks | Kurzbeschreibung |
 | :--- | :--- | :---: | :--- | :--- | :--- |
-| **[US-027](user_stories/US-027-integrierte-dokumentation-und-interaktive-hilfe.md)** | Online-Hilfe-Plattform, Markdown-Renderer, Deep-Links & `F1`-Integration | `1.3.0` | Hoch | *(offen)* | Separater Vite-Entry-Point (`help.html`), statische DE/EN-Markdown-Dateien unter `public/help/` ohne Bundle-Bloat, Live-Sprachumschaltung, mehrstufige Sidebar, Hash-Deep-Links (GH-Pages-kompatibel), Volltextsuche, Bibliotheks-MD-Renderer mit Plugin-Registry sowie `F1`/`?`-Integration. |
 | **[US-035](user_stories/US-035-markdown-plugins-svg-symbole-und-mini-schaltungen.md)** | Markdown-Plugins für Live-SVG-Symbole & interaktive Mini-Schaltungen (Sandbox) | `1.3.1` | Hoch | *(offen)* | `circuit-symbol`- und `circuit-sandbox`-Plugins (per externer `.lcweb`-Dateireferenz ohne Inline-JSON) auf Basis von `CircuitCanvas` + `SimulationWorker` mit floatender Play/Step/Stop-Steuerung, Reset, Markdown-Parametern und Maximieren-Button in die Haupt-App. |
 | **[US-036](user_stories/US-036-handbuch-editor-bauteile-und-interaktive-tutorials.md)** | Handbuch: Editor-Workflows, Bauteil-Enzyklopädie & interaktive Tutorials | `1.3+ (fortlaufend)` | Mittel | *(offen)* | Zweisprachige Markdown-Kapitel für Bedienung, Leitungsführung/Rubberbanding/Schwebemodus, Dateiformate, vollständige Bauteil-Referenz (`circuit-symbol`) sowie aufbauende Tutorials mit `circuit-sandbox`. |
 | **[US-037](user_stories/US-037-handbuch-analyse-simulation-export-und-filter-playground.md)** | Handbuch: Analyse, Simulation, Export & Wahrheitstabellen-Playground | `1.3+ (fortlaufend)` | Mittel | *(offen)* | `truth-table-playground`-Plugin (`ExpressionParser` + `CircuitTestSocket`) sowie Kapitel zu Wahrheitstabellen/`validators`, Simulation, Oszilloskop, Berichten, HDL-Export und Schaltungs-Bibliothek. |

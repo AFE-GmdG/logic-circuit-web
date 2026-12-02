@@ -108,6 +108,7 @@ import {
 } from "../../utils/memoryDataUtils";
 
 import MemoryDataGrid from "./memoryDataGrid";
+import DialogHelpButton from "../app/dialogHelpButton";
 
 export type PropertyDialogProps = React.ComponentPropsWithoutRef<"div"> & {
   isOpen: boolean;
@@ -1692,6 +1693,7 @@ const PropertyDialog = styled(({
           <h3 id="property-dialog-title" className="modal-title">
             {customTitle ?? title}
           </h3>
+          <DialogHelpButton topicPath="editor/interface" anchor="properties-dialog" />
           <button
             type="button"
             className="modal-close-btn"

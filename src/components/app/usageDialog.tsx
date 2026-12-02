@@ -16,6 +16,8 @@ import {
   navigateToCircuitUsage,
 } from "../../utils/circuitReportBuilder";
 
+import DialogHelpButton from "./dialogHelpButton";
+
 export type UsageDialogProps = React.ComponentPropsWithoutRef<"div"> & {
   isOpen: boolean;
   targetCircuit?: LogicalCircuit | null;
@@ -109,6 +111,7 @@ const UsageDialog = styled(({
           <h2 id="usage-dialog-title" className="modal-title">
             {t("dialog.usage.title", { name: circuitName })}
           </h2>
+          <DialogHelpButton topicPath="reference/tools" anchor="usage-analysis" />
           <button
             type="button"
             className="close-btn"

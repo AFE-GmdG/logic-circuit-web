@@ -2,9 +2,8 @@
 
 [← Zurück zum Scrum-Board](../scrum-board.md)
 
-**Status:** Backlog  
+**Status:** Abgeschlossen  
 **Ziel-Release:** 1.3.0  
-**Priorität:** Hoch  
 
 ## Beschreibung
 Als Anwender möchte ich direkt aus Logic Circuit Web jederzeit (über Menüeintrag, `F1`-Shortcut oder kontextsensitive `?`-Dialog-Hilfe) eine zweisprachige, lokal und auf GitHub Pages statisch auslieferbare Online-Hilfe öffnen können, ohne dass Hilfetexte oder Markdown-Bibliotheken das Haupt-JavaScript-Bundle vergrößern.
@@ -28,4 +27,7 @@ Als Anwender möchte ich direkt aus Logic Circuit Web jederzeit (über Menüeint
   - Zweisprachige Startseite / Übersicht, Schnellstart-Kapitel und Tastaturkürzel-Referenz als erste Inhalte, sodass `1.3.0` direkt produktiv nutzbar ist.
 
 ## Zugeordnete Tasks
-- *(Werden bei Aufnahme in die aktive Bearbeitung geschnitten)*
+- ✅ [T-109: Multi-Page Vite-Entry-Point, Help-Shell, Manifest-Loader & Hash-Deep-Linking](../tasks/T-109-help-entry-point-shell-manifest-und-routing.md)
+- ✅ [T-110: Markdown-Renderer mit GFM, Mermaid-Lazy-Plugin & erweiterbarer Plugin-Registry](../tasks/T-110-markdown-renderer-gfm-mermaid-und-plugin-registry.md)
+- ✅ [T-111: Mehrstufige Seitenleiste, Seiten-TOC, Breadcrumbs & clientseitige Volltextsuche](../tasks/T-111-mehrstufige-sidebar-seiten-toc-breadcrumbs-und-suche.md)
+- ✅ [T-112: App-Integration (MainMenu, F1, ?-Dialog-Links) & zweisprachiges Einstiegs-MVP](../tasks/T-112-app-integration-f1-dialog-links-und-einstiegs-mvp.md)

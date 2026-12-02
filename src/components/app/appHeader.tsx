@@ -18,6 +18,7 @@ import {
   openProjectFileWithPicker,
   saveProjectFileWithFileSystem,
 } from "../../utils/fileSystemStorage";
+import { openContextualHelp, type HelpContextId } from "../../utils/openHelp";
 import {
   buildNativeProjectFileName,
   downloadNativeProject,
@@ -732,6 +733,56 @@ const AppHeader = styled(({ ...other }: AppHeaderProps) => {
     [canOpenOscilloscope, isMenuOpen],
   );
 
+  // Globales Tastenkürzel F1 öffnet kontextsensitiv die passende Seite der Online-Hilfe
+  React.useEffect(
+    () => {
+      const handleHelpKeyDown = (event: KeyboardEvent) => {
+        if (event.key !== "F1" || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) {
+          return;
+        }
+        event.preventDefault();
+
+        let context: HelpContextId = "default";
+        if (isTruthTableOpen) {
+          context = "truthTable";
+        } else if (isReportOpen) {
+          context = "report";
+        } else if (isUsageOpen) {
+          context = "usage";
+        } else if (optionsTab !== null) {
+          context = "options";
+        } else if (isExportHdlOpen) {
+          context = "exportHdl";
+        } else if (isOscilloscopeOpen) {
+          context = "oscilloscope";
+        } else if (isEditingCircuit || isCreatingCircuit) {
+          context = "property";
+        } else if (typeof document !== "undefined") {
+          if (document.querySelector("[data-component='MemoryInspectorDialog']")) {
+            context = "memoryInspector";
+          } else if (document.querySelector("[data-component='PropertyDialog']")) {
+            context = "property";
+          }
+        }
+
+        openContextualHelp(context);
+      };
+
+      window.addEventListener("keydown", handleHelpKeyDown);
+      return () => window.removeEventListener("keydown", handleHelpKeyDown);
+    },
+    [
+      isCreatingCircuit,
+      isEditingCircuit,
+      isExportHdlOpen,
+      isOscilloscopeOpen,
+      isReportOpen,
+      isTruthTableOpen,
+      isUsageOpen,
+      optionsTab,
+    ],
+  );
+
   const handleCircuitDoubleClick = React.useCallback(
     () => {
       if (!isSimulating && currentCircuit) {
@@ -1133,6 +1184,7 @@ const AppHeader = styled(({ ...other }: AppHeaderProps) => {
         onOpenOptions={() => setOptionsTab("general")}
         onOpenPrivacy={() => setIsPrivacyOpen(true)}
         onOpenHelp={() => setIsHelpOpen(true)}
+        onOpenOnlineHelp={() => openContextualHelp("default")}
         onOpenByoSidecar={() => setOptionsTab("sidecar")}
         onOpenSidecarDownload={() => setIsSidecarDownloadOpen(true)}
         isCollabDisabled={collabContext?.isDisabled}

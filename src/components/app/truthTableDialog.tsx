@@ -20,6 +20,8 @@ import CircuitTestSocket, {
 import ExpressionParser from "../../simulation/truthTable/expressionParser";
 import { writeClipboardText } from "../../utils/clipboardUtils";
 
+import DialogHelpButton from "./dialogHelpButton";
+
 export const MAX_TRUTH_TABLE_FILTERS = 15;
 const ASYNC_CHUNK_BATCH_SIZE = 256;
 
@@ -665,6 +667,7 @@ const TruthTableDialog = styled(({
           <h2 id="truth-table-dialog-title" className="modal-title">
             {t("dialog.truthTable.title", { name: resolvedCircuit.name })}
           </h2>
+          <DialogHelpButton topicPath="reference/tools" anchor="truth-table" />
           <button
             type="button"
             className="close-btn"

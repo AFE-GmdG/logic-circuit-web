@@ -41,6 +41,8 @@
   - Maßstabsgetreuer `PNG (1:1)`- und `SVG`-Bildexport (dunkles Raster oder transparenter Hintergrund, auch live während der Simulation).
 - **Mehrsprachigkeit (i18n):**
   - Vollständige Lokalisierung auf Deutsch und Englisch (`i18next` / `react-i18next`) mit automatischer Browser-Spracherkennung und Direktumschalter in der Statusleiste.
+- **Integrierte Online-Hilfe (`F1`):**
+  - Eigenständiger statischer Multi-Page-Entry-Point (`help.html`) ohne Vergrößerung des Haupt-Bundles, zweisprachige DE/EN-Markdown-Dateien unter `public/help/` (ohne Rekompilierung editierbar), GFM-Tabellen & lazy geladene Mermaid-Diagramme, einklappbare mehrstufige Seitenleiste, Seiten-TOC, clientseitige Volltextsuche, Hash-Deep-Links sowie kontextsensitive `F1`-/`?`-Dialog-Hilfe.
 - **Model Context Protocol (MCP) für KI-Assistenten & BYO SideCar:**
   - Integrierte bidirektionale **Streamable-HTTP-MCP-Bridge (`/mcp`)**, über die KI-Assistenten (wie Antigravity oder Claude Desktop) Schaltungen in Echtzeit analysieren, aufbauen, validieren und simulieren können – lokal über Vite HMR (`http://localhost:5173/mcp`) oder remote über einen zustandslosen, DSGVO-konformen Node-22-Sidecar mit Auth-First-Schutz, In-Memory-Rate-Limiting und Multi-Tab-`SharedWorker`.
   - **Bring Your Own SideCar (`BYO SideCar`):** Im statischen GitHub-Pages-Build bleiben MCP und WebRTC-Kollaboration ohne ausdrückliche Konfiguration einer eigenen Sidecar-URL (`http://localhost:3001` oder `https://...`) komplett stumm; ein eigenständiges Sidecar-Paket (`.zip`) lässt sich direkt über **Hilfe → Download SideCar...** inklusive SemVer-Versionsabgleich herunterladen.
@@ -91,6 +93,7 @@ yarn install
 | `F5` / `Shift+F5` | Simulation starten oder pausieren / Simulation stoppen |
 | `Strg+O` | Oszilloskop während der Simulation öffnen |
 | `F10` | Einzelschritt-Simulation (Step) |
+| `F1` | Kontextsensitive Online-Hilfe öffnen |
 
 ---
 
