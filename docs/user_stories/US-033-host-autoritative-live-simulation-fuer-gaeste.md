@@ -3,7 +3,7 @@
 [← Zurück zum Scrum-Board](../scrum-board.md)
 
 **Status:** Backlog  
-**Ziel-Release:** Post 1.2.0  
+**Ziel-Release:** Post 1.3  
 **Priorität:** Niedrig  
 
 ## Beschreibung
