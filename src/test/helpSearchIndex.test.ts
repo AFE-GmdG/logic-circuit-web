@@ -118,4 +118,20 @@ describe("helpSearchIndex", () => {
 
     expect(searchIndexedPages(pages, "unbekannteswort")).toEqual([]);
   });
+
+  it("extracts custom {#id} anchors cleanly from headings and strips them from search text", () => {
+    const markdown = [
+      "## Eigenschaften-Dialog {#properties-dialog}",
+      "### Optionen {#options}",
+      "#### Speicherinspektor {#memory-inspector}",
+    ].join("\n");
+
+    expect(extractMarkdownHeadings(markdown)).toEqual([
+      { level: 2, text: "Eigenschaften-Dialog", id: "properties-dialog" },
+      { level: 3, text: "Optionen", id: "options" },
+      { level: 4, text: "Speicherinspektor", id: "memory-inspector" },
+    ]);
+
+    expect(stripMarkdownForSearch(markdown)).toBe("Eigenschaften-Dialog Optionen Speicherinspektor");
+  });
 });

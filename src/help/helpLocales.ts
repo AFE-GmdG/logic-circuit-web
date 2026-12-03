@@ -62,6 +62,7 @@ export type HelpUiStrings = {
   sandboxStatusRunning: string;
   sandboxStatusPaused: string;
   sandboxStatusStopped: string;
+  sandboxCircuitSelect: string;
 };
 
 const HELP_UI_STRINGS: Record<HelpLanguage, HelpUiStrings> = {
@@ -118,6 +119,7 @@ const HELP_UI_STRINGS: Record<HelpLanguage, HelpUiStrings> = {
     sandboxStatusRunning: "Läuft",
     sandboxStatusPaused: "Pausiert",
     sandboxStatusStopped: "Gestoppt",
+    sandboxCircuitSelect: "Aktive Schaltung wählen",
   },
   en: {
     documentTitle: "Logic Circuit Web – Help",
@@ -172,6 +174,7 @@ const HELP_UI_STRINGS: Record<HelpLanguage, HelpUiStrings> = {
     sandboxStatusRunning: "Running",
     sandboxStatusPaused: "Paused",
     sandboxStatusStopped: "Stopped",
+    sandboxCircuitSelect: "Select active circuit",
   },
 };
 

@@ -1442,7 +1442,7 @@
         "note": "Aktiviert bei EN=1 genau einen der vier Ausgänge Y0 bis Y3 entsprechend (A1, A0)."
       },
       "srLatch": {
-        "name": "SR-Latch",
+        "name": "RS-Latch",
         "note": "Basis-Speicherelement mit aktiv-hohem Setzen (S) und Rücksetzen (R)."
       },
       "dFlipFlop": {

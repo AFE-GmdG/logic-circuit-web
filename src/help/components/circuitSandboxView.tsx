@@ -65,6 +65,7 @@ type SandboxStageContentProps = {
   items: readonly CircuitSandboxConfig["palette"][number][];
   helpLanguage: HelpLanguage;
   showSidebar: boolean;
+  zoom?: number;
 };
 
 type SandboxStatusBarProps = {
@@ -337,13 +338,66 @@ const SandboxStageContent: React.FC<SandboxStageContentProps> = ({
   items,
   helpLanguage,
   showSidebar,
+  zoom,
 }) => {
+  const circuitContext = React.useContext(CircuitContext);
+  const canvasContext = React.useContext(CanvasContext);
   const simulationContext = React.useContext(SimulationContext);
+  const strings = getHelpUiStrings(helpLanguage);
   const isSimulating = simulationContext?.isSimulating ?? false;
+  const circuits = circuitContext?.project.logicalCircuits ?? [];
+  const currentCircuit = circuitContext?.currentCircuit ?? null;
+  const prevCircuitIdRef = React.useRef<string | null>(currentCircuit?.logicalCircuitId ?? null);
+
+  React.useEffect(
+    () => {
+      const nextId = currentCircuit?.logicalCircuitId ?? null;
+      const prevId = prevCircuitIdRef.current;
+      prevCircuitIdRef.current = nextId;
+      if (!nextId || !prevId || nextId === prevId || !currentCircuit || !canvasContext) {
+        return;
+      }
+
+      const stage = stageRef.current;
+      const nextBounds = computeCircuitGridBounds(currentCircuit, 2);
+      if (stage && nextBounds && stage.clientWidth > 0 && stage.clientHeight > 0) {
+        canvasContext.setViewport(
+          computeSandboxViewport(nextBounds, stage.clientWidth, stage.clientHeight, zoom),
+        );
+      }
+    },
+    [
+      canvasContext,
+      currentCircuit,
+      stageRef,
+      zoom,
+    ],
+  );
 
   return (
     <div ref={stageRef} className="sandbox-stage" style={{ height }}>
       <CircuitCanvas />
+      {circuits.length > 1 && currentCircuit && (
+        <div
+          className={`sandbox-circuit-switcher ${showSidebar ? "sidebar-open" : ""}`}
+          onMouseDown={(event) => event.stopPropagation()}
+          onPointerDown={(event) => event.stopPropagation()}
+        >
+          <select
+            className="sandbox-circuit-select"
+            value={currentCircuit.logicalCircuitId}
+            onChange={(event) => circuitContext?.setCurrentCircuitId(event.target.value)}
+            aria-label={strings.sandboxCircuitSelect}
+            title={strings.sandboxCircuitSelect}
+          >
+            {circuits.map((circuit) => (
+              <option key={circuit.logicalCircuitId} value={circuit.logicalCircuitId}>
+                {circuit.name || circuit.logicalCircuitId}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
       {showSidebar && (
         <SandboxMiniPalette
           className="sandbox-palette-drawer"
@@ -544,6 +598,7 @@ const CircuitSandboxView = styled(({
               items={config.palette}
               helpLanguage={helpLanguage}
               showSidebar={isSidebarPalette && isSidebarOpen}
+              zoom={config.zoom}
             />
             <SandboxStatusBar helpLanguage={helpLanguage} caption={config.caption} />
             {footerSlot}
@@ -638,6 +693,35 @@ const CircuitSandboxView = styled(({
     borderRight: "1px solid var(--color-border-subtle)",
     backgroundColor: "var(--color-bg-surface)",
     boxShadow: "4px 0 16px rgba(0, 0, 0, 0.28)",
+  },
+
+  "& .sandbox-circuit-switcher": {
+    position: "absolute",
+    top: "0.6rem",
+    left: "0.6rem",
+    zIndex: 6,
+    transition: "left 0.15s ease",
+
+    "&.sidebar-open": {
+      left: "13.1rem",
+    },
+
+    "& > .sandbox-circuit-select": {
+      padding: "0.28rem 0.6rem",
+      borderRadius: "0.375rem",
+      border: "1px solid var(--color-border-strong)",
+      backgroundColor: "var(--color-bg-elevated)",
+      color: "var(--color-text-primary)",
+      fontSize: "0.8rem",
+      fontWeight: 500,
+      cursor: "pointer",
+      boxShadow: "0 2px 8px rgba(0, 0, 0, 0.35)",
+
+      "&:hover, &:focus-visible": {
+        borderColor: "var(--color-accent-primary)",
+        outline: "none",
+      },
+    },
   },
 
   "& .sandbox-statusbar": {

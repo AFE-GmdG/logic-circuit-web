@@ -22,7 +22,7 @@ kanban
 
 ## ✅ Abgeschlossene User Stories & Releases
 
-Sämtliche für **Version 1.0.0**, **Version 1.1.0**, **Version 1.2.0**, **Version 1.3.0** und **Version 1.3.1** abgeschlossenen User Stories (`US-001` bis `US-032`, `US-034` sowie `US-035`), Tasks (`T-001` bis `T-116`) und behobenen Bugs (`B-001` bis `B-008`) sind in der Release-Chronik (`docs/history.md`) erfasst:
+Sämtliche für **Version 1.0.0**, **Version 1.1.0**, **Version 1.2.0**, **Version 1.3.0**, **Version 1.3.1** und **Version 1.3.2** abgeschlossenen User Stories (`US-001` bis `US-032`, `US-034`, `US-035` sowie `US-036`), Tasks (`T-001` bis `T-120`) und behobenen Bugs (`B-001` bis `B-008`) sind in der Release-Chronik (`docs/history.md`) erfasst:
 
 👉 **[📜 Was bisher geschah – Release-Chronik (`docs/history.md`)](history.md)**
 
@@ -34,7 +34,6 @@ Sämtliche für **Version 1.0.0**, **Version 1.1.0**, **Version 1.2.0**, **Versi
 
 | Story | Titel | Ziel-Release | Priorität | Geplante Tasks | Kurzbeschreibung |
 | :--- | :--- | :---: | :--- | :--- | :--- |
-| **[US-036](user_stories/US-036-handbuch-editor-bauteile-und-interaktive-tutorials.md)** | Handbuch: Editor-Workflows, Bauteil-Enzyklopädie & interaktive Tutorials | `1.3+ (fortlaufend)` | Mittel | *(offen)* | Zweisprachige Markdown-Kapitel für Bedienung, Leitungsführung/Rubberbanding/Schwebemodus, Dateiformate, vollständige Bauteil-Referenz (`circuit-symbol`) sowie aufbauende Tutorials mit `circuit-sandbox`. |
 | **[US-037](user_stories/US-037-handbuch-analyse-simulation-export-und-filter-playground.md)** | Handbuch: Analyse, Simulation, Export & Wahrheitstabellen-Playground | `1.3+ (fortlaufend)` | Mittel | *(offen)* | `truth-table-playground`-Plugin (`ExpressionParser` + `CircuitTestSocket`) sowie Kapitel zu Wahrheitstabellen/`validators`, Simulation, Oszilloskop, Berichten, HDL-Export und Schaltungs-Bibliothek. |
 | **[US-038](user_stories/US-038-handbuch-kollaboration-mcp-und-ki-workflows.md)** | Handbuch: WebRTC-Kollaboration, Streamable-HTTP-MCP & KI-Workflows | `1.3+ (fortlaufend)` | Mittel | *(offen)* | Zweisprachige Kapitel auf Stand `1.2.2` zu WebRTC-Kollaboration, Streamable HTTP (`/mcp`), BYO-Sidecar-Self-Hosting, Client-Snippets, Tool-Referenz und Prompt-Beispielen. |
 

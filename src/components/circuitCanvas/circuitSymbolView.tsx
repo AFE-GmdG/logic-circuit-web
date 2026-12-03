@@ -244,10 +244,11 @@ function resolveSymbolRenderState(
   } else if (targetSymbol.circuit.kind === "circuitProbe") {
     const instanceKey = probeInstancePath ?? getProbeInstanceId(targetCircuitMap, targetSymbol);
     const probeSnap = snapshot?.probes[instanceKey];
+    const probeName = targetSymbol.circuit.name?.trim();
     if (isSimulating && probeSnap) {
-      displayValue = probeSnap.text;
+      displayValue = probeName ? `${probeSnap.text}\n${probeName}` : probeSnap.text;
     } else {
-      displayValue = targetSymbol.circuit.notation || "?";
+      displayValue = targetSymbol.circuit.notation || (probeName ? `?\n${probeName}` : "?");
     }
   } else if (targetSymbol.circuit.kind === "sensor") {
     const sensor = targetSymbol.circuit as Sensor;

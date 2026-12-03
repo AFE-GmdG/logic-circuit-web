@@ -1,0 +1,323 @@
+{
+  "format": "logic-circuit-web-project",
+  "schemaVersion": 1,
+  "appVersion": "1.3.1",
+  "project": {
+    "projectId": "default-project",
+    "name": "Circuit Project",
+    "note": "",
+    "zoom": 1,
+    "frequency": 5,
+    "isMaximumSpeed": false,
+    "logicalCircuitId": "main-circuit",
+    "startupCircuitId": null,
+    "categoryTextNoteCollapsed": false,
+    "categoryInputOutputCollapsed": false,
+    "categoryPrimitivesCollapsed": false
+  },
+  "collapsedCategories": [],
+  "logicalCircuits": [
+    {
+      "logicalCircuitId": "main-circuit",
+      "name": "Full Adder",
+      "notation": "",
+      "note": "",
+      "category": "",
+      "circuitShape": "rectangular",
+      "showLabelAbove": false,
+      "displayMargin": "none",
+      "validators": "",
+      "exportToHDL": false,
+      "pins": [],
+      "elements": [
+        {
+          "symbolId": "f624d7a1-fccf-4388-8301-09be8e6391f0",
+          "x": 11,
+          "y": 4,
+          "rotation": "up",
+          "kind": "gate",
+          "gateType": "xor",
+          "inputCount": 2,
+          "invertedOutput": false,
+          "color": null,
+          "note": ""
+        },
+        {
+          "symbolId": "d28f1a9a-3a96-4d6b-9151-42e3405068d0",
+          "x": 11,
+          "y": 8,
+          "rotation": "up",
+          "kind": "gate",
+          "gateType": "and",
+          "inputCount": 2,
+          "invertedOutput": false,
+          "color": null,
+          "note": ""
+        },
+        {
+          "symbolId": "d22d8f96-e4b9-474c-a157-1888ad318738",
+          "x": 2,
+          "y": 4,
+          "rotation": "up",
+          "kind": "circuitButton",
+          "componentId": "0834c21b-9016-4430-9db4-d34aece0323d",
+          "name": "A",
+          "notation": "A",
+          "note": "",
+          "isToggle": true,
+          "pinSide": "right",
+          "inverted": false,
+          "width": 2,
+          "height": 2,
+          "modifiers": 0,
+          "keyCode": 0
+        },
+        {
+          "symbolId": "09c17aa1-c2fc-4ed0-b75c-9ead46b5f47e",
+          "x": 2,
+          "y": 8,
+          "rotation": "up",
+          "kind": "circuitButton",
+          "componentId": "93e441e3-0bcc-4cbd-ad1c-69eb24cdfc01",
+          "name": "B",
+          "notation": "B",
+          "note": "",
+          "isToggle": true,
+          "pinSide": "right",
+          "inverted": false,
+          "width": 2,
+          "height": 2,
+          "modifiers": 0,
+          "keyCode": 0
+        },
+        {
+          "symbolId": "3ea09268-eca3-4318-8a2a-4b2dd7093e45",
+          "x": 28,
+          "y": 6,
+          "rotation": "up",
+          "kind": "circuitProbe",
+          "componentId": "a9f5c03b-afff-4b49-810e-a9b3ad9d766b",
+          "name": "Sum",
+          "pinSide": "left",
+          "displayFormat": "bin",
+          "isHex": false,
+          "width": 3,
+          "height": 2,
+          "note": ""
+        },
+        {
+          "symbolId": "dc349e73-0fb2-4d0c-8073-71d6931b8b58",
+          "x": 28,
+          "y": 10,
+          "rotation": "up",
+          "kind": "circuitProbe",
+          "componentId": "72d3d4ef-092e-4d82-93a3-b866a5ee8e4c",
+          "name": "Carry",
+          "pinSide": "left",
+          "displayFormat": "bin",
+          "isHex": false,
+          "width": 3,
+          "height": 2,
+          "note": ""
+        },
+        {
+          "symbolId": "cd8eef5a-9489-4089-b762-91ce8dfcdef0",
+          "x": 18,
+          "y": 5,
+          "rotation": "up",
+          "kind": "gate",
+          "gateType": "xor",
+          "inputCount": 2,
+          "invertedOutput": false,
+          "color": null,
+          "note": ""
+        },
+        {
+          "symbolId": "30719be0-baee-4bf2-80e6-f4a16a66c1a4",
+          "x": 18,
+          "y": 10,
+          "rotation": "up",
+          "kind": "gate",
+          "gateType": "and",
+          "inputCount": 2,
+          "invertedOutput": false,
+          "color": null,
+          "note": ""
+        },
+        {
+          "symbolId": "3fc3ed17-893c-4066-b2ed-0124eb1d15bb",
+          "x": 23,
+          "y": 9,
+          "rotation": "up",
+          "kind": "gate",
+          "gateType": "or",
+          "inputCount": 2,
+          "invertedOutput": false,
+          "color": null,
+          "note": ""
+        },
+        {
+          "symbolId": "b256bcf1-77ef-4212-acf7-082ce6dca962",
+          "x": 2,
+          "y": 12,
+          "rotation": "up",
+          "kind": "circuitButton",
+          "componentId": "605d410c-1cae-4b26-90c7-d9cb73616efb",
+          "name": "B",
+          "notation": "C In",
+          "note": "",
+          "isToggle": true,
+          "pinSide": "right",
+          "inverted": false,
+          "width": 2,
+          "height": 2,
+          "modifiers": 0,
+          "keyCode": 0
+        }
+      ],
+      "wires": [
+        {
+          "wireId": "d11f564a-8099-4ee6-a5b5-99f068604ef5",
+          "x1": 4,
+          "y1": 5,
+          "x2": 7,
+          "y2": 5
+        },
+        {
+          "wireId": "c3590af5-c557-4067-9532-9a4fc6057bfa",
+          "x1": 7,
+          "y1": 5,
+          "x2": 7,
+          "y2": 11
+        },
+        {
+          "wireId": "c1aef834-fd1a-409c-84c8-87f755c16e67",
+          "x1": 7,
+          "y1": 5,
+          "x2": 11,
+          "y2": 5
+        },
+        {
+          "wireId": "33cc4b55-16fd-49e7-b8eb-244af2d66041",
+          "x1": 7,
+          "y1": 11,
+          "x2": 11,
+          "y2": 11
+        },
+        {
+          "wireId": "c5bdfd99-9148-4f12-b201-b6c1ec266141",
+          "x1": 4,
+          "y1": 9,
+          "x2": 9,
+          "y2": 9
+        },
+        {
+          "wireId": "2fb85ec9-b000-4923-b158-f37693b45ced",
+          "x1": 9,
+          "y1": 7,
+          "x2": 9,
+          "y2": 9
+        },
+        {
+          "wireId": "3eec9bee-b8b0-4e6b-bbc6-2bca76c9ca8c",
+          "x1": 9,
+          "y1": 7,
+          "x2": 11,
+          "y2": 7
+        },
+        {
+          "wireId": "9473ddf2-43b7-466a-a9a3-54b3816c687d",
+          "x1": 9,
+          "y1": 9,
+          "x2": 11,
+          "y2": 9
+        },
+        {
+          "wireId": "b24e71e0-5c0c-4383-aa40-bc170b77dae7",
+          "x1": 14,
+          "y1": 6,
+          "x2": 16,
+          "y2": 6
+        },
+        {
+          "wireId": "b223be56-1511-42ce-bb93-3b9433652bb9",
+          "x1": 16,
+          "y1": 6,
+          "x2": 16,
+          "y2": 11
+        },
+        {
+          "wireId": "03dbb3c4-65e2-43fb-b783-e13ca183e823",
+          "x1": 16,
+          "y1": 6,
+          "x2": 18,
+          "y2": 6
+        },
+        {
+          "wireId": "66604734-aef6-4c53-82f6-604fed023c6d",
+          "x1": 16,
+          "y1": 11,
+          "x2": 18,
+          "y2": 11
+        },
+        {
+          "wireId": "89e36bd2-b986-4070-a4bc-3d5eaa5d6e86",
+          "x1": 4,
+          "y1": 13,
+          "x2": 17,
+          "y2": 13
+        },
+        {
+          "wireId": "c9e5b552-accc-49be-b310-af82a6739a31",
+          "x1": 17,
+          "y1": 8,
+          "x2": 17,
+          "y2": 13
+        },
+        {
+          "wireId": "3e4411f2-165c-4c2c-9a5c-65a6b75d2c21",
+          "x1": 17,
+          "y1": 8,
+          "x2": 18,
+          "y2": 8
+        },
+        {
+          "wireId": "b1e96120-a735-49e0-8acd-3b0c0969495a",
+          "x1": 17,
+          "y1": 13,
+          "x2": 18,
+          "y2": 13
+        },
+        {
+          "wireId": "df0c5406-0324-422c-bc40-43e0ada8f29f",
+          "x1": 14,
+          "y1": 10,
+          "x2": 23,
+          "y2": 10
+        },
+        {
+          "wireId": "bee807de-4175-4853-b920-4af9cba7bf0a",
+          "x1": 21,
+          "y1": 12,
+          "x2": 23,
+          "y2": 12
+        },
+        {
+          "wireId": "673b5a00-f168-45ee-a61f-f1c65f334a42",
+          "x1": 26,
+          "y1": 11,
+          "x2": 28,
+          "y2": 11
+        },
+        {
+          "wireId": "9112fbcb-6f17-4c96-a1c3-7afb906a355e",
+          "x1": 21,
+          "y1": 7,
+          "x2": 28,
+          "y2": 7
+        }
+      ],
+      "textNotes": []
+    }
+  ]
+}

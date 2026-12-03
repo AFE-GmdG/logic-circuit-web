@@ -20,7 +20,81 @@ export type MarkdownRendererProps = Omit<React.ComponentPropsWithoutRef<"div">, 
   anchor?: string;
 };
 
+export function resolveHelpImageSrc(rawSrc: string | undefined): string {
+  const trimmed = rawSrc?.trim() ?? "";
+  if (!trimmed) {
+    return "";
+  }
+  if (/^(?:https?:|data:|blob:|\/|\.\.?\/)/i.test(trimmed)) {
+    return trimmed;
+  }
+
+  const normalized = trimmed.replace(/\\/g, "/").replace(/^help\//i, "");
+  const sanitized = normalized
+    .split("/")
+    .map((segment) => segment.trim())
+    .filter((segment) => segment.length > 0 && segment !== "." && segment !== "..")
+    .join("/");
+
+  return sanitized ? `./help/${sanitized}` : "";
+}
+
 type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+
+const HEADING_TAGS = new Set(["h1", "h2", "h3", "h4", "h5", "h6"]);
+const CUSTOM_HEADING_ID_REGEX = /\s*\{#([a-zA-Z0-9_-]+)\}\s*$/;
+
+type HastText = {
+  type: "text";
+  value: string;
+};
+
+type HastElement = {
+  type: "element";
+  tagName: string;
+  properties?: Record<string, unknown>;
+  children: HastNode[];
+};
+
+type HastParent = {
+  type: string;
+  children?: HastNode[];
+};
+
+type HastNode = HastText | HastElement | HastParent;
+
+function isHastElement(node: HastNode): node is HastElement {
+  return node.type === "element" && typeof (node as HastElement).tagName === "string" && Array.isArray((node as HastElement).children);
+}
+
+function visitHastNodes(node: HastNode): void {
+  if (isHastElement(node) && HEADING_TAGS.has(node.tagName) && node.children.length > 0) {
+    const lastChild = node.children[node.children.length - 1];
+    if (lastChild.type === "text" && typeof (lastChild as HastText).value === "string") {
+      const textChild = lastChild as HastText;
+      const match = textChild.value.match(CUSTOM_HEADING_ID_REGEX);
+      if (match && match.index !== undefined) {
+        node.properties = { ...node.properties, id: match[1] };
+        textChild.value = textChild.value.slice(0, match.index).trimEnd();
+        if (textChild.value.length === 0) {
+          node.children.pop();
+        }
+      }
+    }
+  }
+
+  if ("children" in node && Array.isArray(node.children)) {
+    for (const child of node.children) {
+      visitHastNodes(child);
+    }
+  }
+}
+
+function rehypeCustomHeadingIds() {
+  return (tree: HastNode) => {
+    visitHastNodes(tree);
+  };
+}
 
 function extractTextFromChildren(children: React.ReactNode): string {
   if (typeof children === "string" || typeof children === "number") {
@@ -184,6 +258,14 @@ const MarkdownRenderer = styled(({
           }
           return <a href={resolved.href}>{children}</a>;
         },
+        img: ({ src, alt }) => (
+          <img
+            className="md-image"
+            src={resolveHelpImageSrc(src)}
+            alt={alt ?? ""}
+            loading="lazy"
+          />
+        ),
         table: ({ children }) => (
           <div className="md-table-wrapper">
             <table>{children}</table>
@@ -204,7 +286,7 @@ const MarkdownRenderer = styled(({
     <div ref={rootRef} data-component="MarkdownRenderer" {...other}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeSlug]}
+        rehypePlugins={[rehypeCustomHeadingIds, rehypeSlug]}
         components={components}
       >
         {markdown}
@@ -358,6 +440,15 @@ const MarkdownRenderer = styled(({
 
   "& tr:last-child td": {
     borderBottom: "none",
+  },
+
+  "& .md-image": {
+    display: "block",
+    maxWidth: "100%",
+    height: "auto",
+    margin: "1rem 0",
+    borderRadius: "0.5rem",
+    border: "1px solid var(--color-border-subtle)",
   },
 });
 

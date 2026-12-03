@@ -24,6 +24,19 @@ export type HelpSearchHit = {
 
 const searchIndexCache = new Map<string, readonly IndexedHelpPage[]>();
 
+const CUSTOM_HEADING_ID_REGEX = /\s*\{#([a-zA-Z0-9_-]+)\}\s*$/;
+
+export function parseHeadingCustomId(rawHeading: string): { text: string; customId?: string } {
+  const match = rawHeading.match(CUSTOM_HEADING_ID_REGEX);
+  if (!match) {
+    return { text: rawHeading.trim() };
+  }
+  return {
+    text: rawHeading.slice(0, match.index).trim(),
+    customId: match[1],
+  };
+}
+
 function stripInlineMarkdown(text: string): string {
   return text
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
@@ -69,12 +82,13 @@ export function extractMarkdownHeadings(markdown: string): readonly HelpHeading[
     }
 
     const level = headingMatch[1].length as 2 | 3 | 4;
-    const text = stripInlineMarkdown(headingMatch[2]);
+    const parsed = parseHeadingCustomId(headingMatch[2]);
+    const text = stripInlineMarkdown(parsed.text);
     if (!text) {
       continue;
     }
 
-    const baseSlug = slugifyHeading(text) || "section";
+    const baseSlug = parsed.customId ?? (slugifyHeading(text) || "section");
     const count = slugCounts.get(baseSlug) ?? 0;
     slugCounts.set(baseSlug, count + 1);
     const id = count === 0 ? baseSlug : `${baseSlug}-${count}`;
@@ -137,6 +151,7 @@ export function stripMarkdownForSearch(markdown: string): string {
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, " $1 ")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, " $1 ")
     .replace(/^#{1,6}\s+/gm, "")
+    .replace(/\s*\{#[a-zA-Z0-9_-]+\}/g, "")
     .replace(/[`*_~>|]/g, " ")
     .replace(/\s+/g, " ")
     .trim();

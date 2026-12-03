@@ -1,0 +1,35 @@
+# Glossar & Fachbegriffe
+
+Kurze Einordnung der zentralen Web-Technologien und Protokolle, auf denen **Logic Circuit Web** aufbaut.
+
+## File System Access API {#file-system-access-api}
+
+Eine Browser-Schnittstelle, mit der Webanwendungen nach ausdrücklicher Freigabe durch den Nutzer direkt auf lokale Dateien und Verzeichnisse lesen und schreiben können – ohne Cloud-Upload. Logic Circuit Web nutzt sie für das direkte Öffnen und Speichern von Schaltungsprojekten auf dem eigenen Rechner.
+
+- [MDN Web Docs: File System Access API](https://developer.mozilla.org/en-US/docs/Web/API/File_System_Access_API)
+
+## Model Context Protocol (MCP) {#mcp}
+
+Ein offenes Protokoll zur standardisierten Anbindung externer Werkzeuge, Datenquellen und Anwendungen an KI-Modelle und Entwicklungs-Clients. Über den integrierten Streamable-HTTP-Endpunkt (`/mcp`) können externe Clients direkt mit Schaltungen und Simulationen interagieren.
+
+- [Offizielle MCP-Dokumentation & Spezifikation](https://modelcontextprotocol.io/)
+
+## Web Worker {#web-worker}
+
+Ein separater Hintergrund-Thread im Browser, der JavaScript- oder WebAssembly-Code entkoppelt von der Benutzeroberfläche ausführt. Die gesamte Simulations-Engine sowie die Auswertung der Wahrheitstabelle laufen in einem Web Worker, damit der Editor auch bei hohen Taktraten flüssig bedienbar bleibt.
+
+- [MDN Web Docs: Web Workers API](https://developer.mozilla.org/de/docs/Web/API/Web_Workers_API)
+- [Wikipedia: Web Worker](https://de.wikipedia.org/wiki/Web_Worker)
+
+### Shared Web Worker {#shared-worker}
+
+Eine Variante des Web Workers, auf die mehrere Browser-Tabs, Iframes oder Fenster desselben Ursprungs (`Origin`) gemeinsam zugreifen können. Damit lassen sich Zustand oder Hintergrundaufgaben über mehrere geöffnete Ansichten hinweg teilen.
+
+- [MDN Web Docs: SharedWorker](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker)
+
+## WebRTC {#webrtc}
+
+Ein offener Standard für die direkte Echtzeit-Kommunikation (Peer-to-Peer) zwischen Webbrowsern. **Logic Circuit Web** nutzt WebRTC-Datenkanäle, um Schaltungsänderungen in gemeinsamen Live-Sitzungen direkt zwischen den Teilnehmern zu synchronisieren.
+
+- [MDN Web Docs: WebRTC API](https://developer.mozilla.org/de/docs/Web/API/WebRTC_API)
+- [Wikipedia: WebRTC](https://de.wikipedia.org/wiki/WebRTC)

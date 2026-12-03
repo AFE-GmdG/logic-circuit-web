@@ -1,6 +1,6 @@
 # Logic Circuit Web – Online-Hilfe
 
-Willkommen im Benutzerhandbuch von **Logic Circuit Web**.
+Willkommen im Benutzerhandbuch von [**Logic Circuit Web**](https://github.com/AFE-GmdG/logic-circuit-web).
 
 Diese Online-Hilfe wird vollständig statisch aus Markdown-Dateien geladen und unterstützt direktes Deep-Linking, clientseitige Volltextsuche sowie Live-Umschaltung zwischen Deutsch und Englisch.
 
@@ -9,9 +9,9 @@ Diese Online-Hilfe wird vollständig statisch aus Markdown-Dateien geladen und u
 | Bereich | Beschreibung | Einstieg |
 | :--- | :--- | :--- |
 | **Schematics-Editor** | Zoom- und panbares Raster, Auto-Routing, Rubberbanding, Subschaltungen | [Schnellstart](./quickstart.md) |
-| **WebWorker-Simulation** | Ereignisgesteuerte Dreiwert-Logik (`0`, `1`, `Z`), Einzelschritt & Max-FPS | `F10` / Statusleiste |
+| **[WebWorker](../reference/glossary.md#web-worker)-Simulation** | Ereignisgesteuerte Dreiwert-Logik (`0`, `1`, `Z`), Einzelschritt & Max-FPS | `F10` / Statusleiste |
 | **Analyse & Export** | Wahrheitstabelle (`Strg+T`), Oszilloskop (`Strg+O`), Verilog/VHDL/N2T | Hauptmenü |
-| **Kollaboration & MCP** | WebRTC-Sessions mit 5-Minuten-Links & Streamable HTTP (`/mcp`) | Statusleiste |
+| **Kollaboration & [MCP](../reference/glossary.md#mcp)** | [WebRTC](../reference/glossary.md#webrtc)-Sessions mit 5-Minuten-Links & Streamable HTTP (`/mcp`) | Statusleiste |
 
 ## Architektur-Ablauf (Online-Hilfe)
 
@@ -27,3 +27,4 @@ flowchart LR
 
 - Direkt weiter mit dem [Schnellstart](./quickstart.md) für deine erste Schaltung.
 - Alle Bedienkürzel findest du in der [Tastaturkürzel-Referenz](../editor/shortcuts.md).
+- Technische Hintergründe zu Browser-APIs und Schnittstellen sind in [Glossar & Fachbegriffe](../reference/glossary.md) zusammengefasst.

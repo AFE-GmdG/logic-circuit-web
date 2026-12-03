@@ -44,6 +44,22 @@
           "path": "editor/interface"
         },
         {
+          "id": "editor-workflows",
+          "title": {
+            "de": "Workflows & Leitungsführung",
+            "en": "Workflows & Wiring"
+          },
+          "path": "editor/workflows"
+        },
+        {
+          "id": "editor-files-and-formats",
+          "title": {
+            "de": "Dateiformate & Zwischenablage",
+            "en": "File Formats & Clipboard"
+          },
+          "path": "editor/files-and-formats"
+        },
+        {
           "id": "editor-controls",
           "title": {
             "de": "Bedienung & Steuerung",
@@ -63,6 +79,80 @@
       ]
     },
     {
+      "id": "components",
+      "title": {
+        "de": "Bauteil-Enzyklopädie",
+        "en": "Component Encyclopedia"
+      },
+      "children": [
+        {
+          "id": "components-inputs",
+          "title": {
+            "de": "Ein-/Ausgabe & Steuerung",
+            "en": "Inputs & Controls"
+          },
+          "path": "components/inputs-and-controls"
+        },
+        {
+          "id": "components-gates",
+          "title": {
+            "de": "Logikgatter, Tri-State & Busse",
+            "en": "Logic Gates, Tri-State & Buses"
+          },
+          "path": "components/gates-and-buses"
+        },
+        {
+          "id": "components-displays",
+          "title": {
+            "de": "Anzeigen & Audio",
+            "en": "Displays & Audio"
+          },
+          "path": "components/displays-and-audio"
+        },
+        {
+          "id": "components-memory",
+          "title": {
+            "de": "Speicher (ROM & RAM)",
+            "en": "Memory (ROM & RAM)"
+          },
+          "path": "components/memory"
+        }
+      ]
+    },
+    {
+      "id": "tutorials",
+      "title": {
+        "de": "Interaktive Tutorials",
+        "en": "Interactive Tutorials"
+      },
+      "children": [
+        {
+          "id": "tutorials-combinational",
+          "title": {
+            "de": "Kombinatorische Grundlagen",
+            "en": "Combinational Basics"
+          },
+          "path": "tutorials/combinational-basics"
+        },
+        {
+          "id": "tutorials-subcircuits",
+          "title": {
+            "de": "Modulare Subschaltungen",
+            "en": "Modular Subcircuits"
+          },
+          "path": "tutorials/subcircuits"
+        },
+        {
+          "id": "tutorials-sequential",
+          "title": {
+            "de": "Sequenzielle Logik & Zähler",
+            "en": "Sequential Logic & Counters"
+          },
+          "path": "tutorials/sequential-logic"
+        }
+      ]
+    },
+    {
       "id": "reference",
       "title": {
         "de": "Referenz & Werkzeuge",
@@ -76,6 +166,14 @@
             "en": "Analysis & Export"
           },
           "path": "reference/tools"
+        },
+        {
+          "id": "glossary",
+          "title": {
+            "de": "Glossar & Fachbegriffe",
+            "en": "Glossary & Technical Terms"
+          },
+          "path": "reference/glossary"
         }
       ]
     }

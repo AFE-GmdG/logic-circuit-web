@@ -2,7 +2,23 @@
 
 [← Zurück zur Übersicht](intro.md) • [📋 Zum Scrum-Board](scrum-board.md)
 
-Dieses Dokument fasst die abgeschlossenen User Stories, technischen Arbeitspakete und behobenen Fehlerberichte der Haupt- und Feature-Releases von **Logic Circuit Web** thematisch zusammen (`Release 1.3.1`, `Release 1.3.0`, `Release 1.2.0`, `Release 1.1.0` sowie `Release 1.0.0`). Die ursprünglichen Einzeldateien der ersten Produktversion wurden im Rahmen von `US-023` (`T-064`) zugunsten einer kompakten, kontextschonenden Projektdokumentation konsolidiert.
+Dieses Dokument fasst die abgeschlossenen User Stories, technischen Arbeitspakete und behobenen Fehlerberichte der Haupt- und Feature-Releases von **Logic Circuit Web** thematisch zusammen (`Release 1.3.2`, `Release 1.3.1`, `Release 1.3.0`, `Release 1.2.0`, `Release 1.1.0` sowie `Release 1.0.0`). Die ursprünglichen Einzeldateien der ersten Produktversion wurden im Rahmen von `US-023` (`T-064`) zugunsten einer kompakten, kontextschonenden Projektdokumentation konsolidiert.
+
+---
+
+## Release 1.3.2 – Benutzerhandbuch: Editor-Workflows, Bauteil-Enzyklopädie & interaktive Tutorials
+
+Im Patch-/Feature-Release **1.3.2** wurde das zweisprachige Benutzerhandbuch (`help.html`) um alle Editor-Workflows, eine vollständige Bauteil-Enzyklopädie sowie aufbauende interaktive Tutorials erweitert (`US-036` inklusive `T-117` bis `T-120`):
+
+- **Editor-Workflows, Dateiformate & Bild-Support (`T-117`):**
+  - Ausbau von `editor/interface.md` (Header, Palette `Projekt` ↔ `Bibliothek`, Canvas, StatusBar, Suche `Strg+F`, CleanUp-Visualisierung inkl. `cleanup-demo.lcweb`) sowie neue Kapitel zu `editor/workflows.md` und `editor/files-and-formats.md` (`.lcweb` vs. `.CircuitProject`, Dual-Format-Zwischenablage, File System Access API).
+  - Bereinigung expliziter `{#id}`-Überschriftenanker in `MarkdownRenderer` (`rehypeCustomHeadingIds`) und `helpSearchIndex`, responsive `img`-Auflösung (`png/...` → `./help/png/...`) sowie alphabetisch sortiertes Glossar (`reference/glossary.md`).
+- **Illustrierte Bauteil-Enzyklopädie (`T-118`):**
+  - Vier zweisprachige Kapitel (`components/inputs-and-controls.md`, `components/gates-and-buses.md`, `components/displays-and-audio.md`, `components/memory.md`) mit durchgehenden Live-SVG-Symbolen via `circuit-symbol` sowie ergänzte `--color-button-toggle-*`-CSS-Variablen in `help.html`.
+- **Interaktive Tutorials – Kombinatorik & Subschaltungen (`T-119`):**
+  - Aufbauender Lernpfad (`tutorials/combinational-basics.md`, `tutorials/subcircuits.md`) mit eingebetteten `circuit-sandbox`-Instanzen (`led-switch`, `half-adder`, `full-adder`, `decoder-2to4`, `subcircuit-adder`), sichtbaren Probe-Namen während der laufenden Simulation (`CircuitSymbolView`) und schwebendem Schaltungs-Dropdown in Multi-Circuit-Sandboxes (`CircuitSandboxView`).
+- **Sequenzielle Logik, Standard-IC-Feinschliff & Integritätstests (`T-120`):**
+  - Kapitel `tutorials/sequential-logic.md` (`rs-latch`, `d-flip-flop`, `4-bit-counter` aus `Half Adder` & `D-Flip-Flop`), Umbenennung und Pin-Reihenfolge des Standard-ICs `RS-Latch` (`R` oben, `S` unten) sowie automatisierte Integritätstests (`helpContentIntegrity.test.ts`) für Manifest, Symbole, `.lcweb`-Dateien und Kontext-Anker.
 
 ---
 

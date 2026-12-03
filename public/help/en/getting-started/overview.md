@@ -1,6 +1,6 @@
 # Logic Circuit Web – Online Help
 
-Welcome to the **Logic Circuit Web** user manual.
+Welcome to the [**Logic Circuit Web**](https://github.com/AFE-GmdG/logic-circuit-web) user manual.
 
 This online help is loaded statically from Markdown files and supports direct deep-linking, client-side full-text search, and live switching between German and English.
 
@@ -9,9 +9,9 @@ This online help is loaded statically from Markdown files and supports direct de
 | Area | Description | Entry Point |
 | :--- | :--- | :--- |
 | **Schematics Editor** | Zoomable & pannable grid, auto-routing, rubberbanding, subcircuits | [Quick Start](./quickstart.md) |
-| **WebWorker Simulation** | Event-driven 3-state logic (`0`, `1`, `Z`), single-step & max-FPS | `F10` / Status Bar |
+| **[WebWorker](../reference/glossary.md#web-worker) Simulation** | Event-driven 3-state logic (`0`, `1`, `Z`), single-step & max-FPS | `F10` / Status Bar |
 | **Analysis & Export** | Truth Table (`Ctrl+T`), Oscilloscope (`Ctrl+O`), Verilog/VHDL/N2T | Main Menu |
-| **Collaboration & MCP** | WebRTC sessions with 5-minute links & Streamable HTTP (`/mcp`) | Status Bar |
+| **Collaboration & [MCP](../reference/glossary.md#mcp)** | [WebRTC](../reference/glossary.md#webrtc) sessions with 5-minute links & Streamable HTTP (`/mcp`) | Status Bar |
 
 ## Help Architecture Flow
 
@@ -27,3 +27,4 @@ flowchart LR
 
 - Continue with the [Quick Start](./quickstart.md) to build your first circuit.
 - See all controls in the [Keyboard Shortcuts](../editor/shortcuts.md) reference.
+- Technical background information regarding browser APIs and interfaces is summarized in [Glossary & Technical Terms](../reference/glossary.md).

@@ -1442,7 +1442,7 @@
         "note": "When EN=1, drives the single output Y0..Y3 matching binary address (A1, A0)."
       },
       "srLatch": {
-        "name": "SR Latch",
+        "name": "RS Latch",
         "note": "Bistable NOR latch with active-high Set (S) and Reset (R) inputs."
       },
       "dFlipFlop": {

@@ -76,7 +76,7 @@ const BUILT_IN_SPECS: readonly CircuitSpec[] = [
   { key: "mux2to1", categoryKey: "multiplexers", notation: "MUX 2:1", circuitShape: "mux" },
   { key: "mux4to1", categoryKey: "multiplexers", notation: "MUX 4:1", circuitShape: "mux" },
   { key: "decoder2to4", categoryKey: "decoders", notation: "DEC 2:4", circuitShape: "demux" },
-  { key: "srLatch", categoryKey: "memory", notation: "SR", circuitShape: "flipFlop" },
+  { key: "srLatch", categoryKey: "memory", notation: "RS", circuitShape: "flipFlop" },
   { key: "dFlipFlop", categoryKey: "memory", notation: "DFF", circuitShape: "flipFlop" },
   { key: "jkFlipFlop", categoryKey: "memory", notation: "JKFF", circuitShape: "flipFlop" },
   { key: "register4Bit", categoryKey: "memory", notation: "REG 4", circuitShape: "rectangular" },
@@ -464,8 +464,8 @@ function buildDecoder2to4(project: CircuitProject, translate: TranslateFn): Logi
 
 function buildSrLatch(project: CircuitProject, translate: TranslateFn): LogicalCircuit {
   const b = new StandardCircuitBuilder(project, 6, BUILT_IN_SPECS[5], translate);
-  const pinS = b.addPin("input", "S", 2, 12, 0);
-  const pinR = b.addPin("input", "R", 2, 4, 1);
+  const pinR = b.addPin("input", "R", 2, 4, 0);
+  const pinS = b.addPin("input", "S", 2, 12, 1);
 
   const norTop = b.addGate("or", 2, true, 8, 4);
   const norBot = b.addGate("or", 2, true, 8, 10);
