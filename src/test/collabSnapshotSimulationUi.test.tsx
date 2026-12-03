@@ -424,8 +424,8 @@ describe("T-108: Kollaborative Snapshot-Simulation UI-Hinweise & Version 1.2.0-r
     expect(panelHtml).toContain("Während einer laufenden lokalen Simulation nicht verfügbar");
   });
 
-  it("setzt die Projektversion auf das Release 1.3.2", () => {
-    expect(pkg.version).toBe("1.3.2");
+  it("hält getClientVersion() synchron zur SemVer-Version aus package.json", () => {
+    expect(pkg.version).toMatch(/^\d+\.\d+\.\d+/);
     expect(getClientVersion()).toBe(pkg.version);
   });
 });

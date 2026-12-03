@@ -2,7 +2,24 @@
 
 [← Zurück zur Übersicht](intro.md) • [📋 Zum Scrum-Board](scrum-board.md)
 
-Dieses Dokument fasst die abgeschlossenen User Stories, technischen Arbeitspakete und behobenen Fehlerberichte der Haupt- und Feature-Releases von **Logic Circuit Web** thematisch zusammen (`Release 1.3.2`, `Release 1.3.1`, `Release 1.3.0`, `Release 1.2.0`, `Release 1.1.0` sowie `Release 1.0.0`). Die ursprünglichen Einzeldateien der ersten Produktversion wurden im Rahmen von `US-023` (`T-064`) zugunsten einer kompakten, kontextschonenden Projektdokumentation konsolidiert.
+Dieses Dokument fasst die abgeschlossenen User Stories, technischen Arbeitspakete und behobenen Fehlerberichte der Haupt- und Feature-Releases von **Logic Circuit Web** thematisch zusammen (`Release 1.3.3`, `Release 1.3.2`, `Release 1.3.1`, `Release 1.3.0`, `Release 1.2.0`, `Release 1.1.0` sowie `Release 1.0.0`). Die ursprünglichen Einzeldateien der ersten Produktversion wurden im Rahmen von `US-023` (`T-064`) zugunsten einer kompakten, kontextschonenden Projektdokumentation konsolidiert.
+
+---
+
+## Release 1.3.3 – Benutzerhandbuch: Analyse, Simulation, Export & Wahrheitstabellen-Playground
+
+Im Patch-/Feature-Release **1.3.3** wurde das zweisprachige Benutzerhandbuch (`help.html`) um alle Analyse-, Simulations-, Diagnose- und Export-Werkzeuge, die Schaltungs-Bibliothek sowie ein interaktives Filter-Playground-Plugin erweitert (`US-037` inklusive `T-121` bis `T-124`):
+
+- **`truth-table-playground`-Plugin & Analyse-Schaltungen (`T-121`):**
+  - Exklusiv im Help-Bundle per `React.lazy()` geladenes `TruthTablePlaygroundView` auf Basis des echten `ExpressionParser`, `CircuitTestSocket` und `truthTableSort` (Einzel-/Mehrfachsortierung per `Shift+Klick`, umschaltbare Mehrzeilen-Eingabe für Hilfsfunktionen, Preset-Chips, „Filter invertieren“-Toggle, Live-Fehlermeldungen und Kombinatorik-Warnung via `analyzeCombinationalPurity()`).
+  - Vier aus den Tutorials abgeleitete pin-basierte Beispielschaltungen unter `public/help/lcweb/analysis/` (`half-adder.lcweb`, `full-adder.lcweb`, `decoder-2to4.lcweb` sowie `d-flip-flop.lcweb` als Negativbeispiel).
+- **Wahrheitstabellen & `validators`-Referenz (`T-122`):**
+  - Zweisprachiges Handbuchkapitel (`analysis/truth-table.md`) zu WebWorker-Auswertung (`4096` Zeilen), Kombinatorik-Warnung, Umkehrlogik von *Filter invertieren*, vollständiger `validators`-Syntax- und Präzedenz-Referenz (inkl. Hinweis auf Desktop-kompatible Bitwise-Präzedenz und browser-reserviertes `Strg+T`) sowie vier eingebetteten Playgrounds.
+- **Simulation, Diagnose, Oszilloskop, Berichte & Sonden-Kontextmenü (`T-123`):**
+  - Zweisprachige Kapitel (`analysis/simulation-and-diagnostics.md`, `analysis/oscilloscope.md`, `analysis/reports-and-usage.md`) zu `F5`/`Shift+F5`/`F10`, ereignisgesteuerter Ruhephase ohne Taktgeber/Sensoren, optionalen Leitungszuständen & CleanUp-Visualisierung, Oszilloskop (`Strg+O`), `ProbeHistoryDialog`, Verwendungsnachweis und Schaltungsbericht.
+  - Zusätzliches Sonden-Kontextmenü im Simulationsmodus (`canvasContextMenu.tsx`) zum direkten Öffnen von *Sonden-Verlauf* und *Oszilloskop*.
+- **HDL-Export, Schaltungs-Bibliothek, Glossar & Integritätstests (`T-124`):**
+  - Zweisprachige Kapitel (`analysis/hdl-export.md`, `editor/library.md`), Verweis-Übersicht (`reference/tools.md`), Glossar-Erweiterung (`HDL`, `Tri-State (Z)`), vollständige `F1`/`?`-Kontextverknüpfungen sowie Erweiterung von `helpContentIntegrity.test.ts` zur automatisierten Prüfung aller `truth-table-playground`-Blöcke und `validators`-Presets.
 
 ---
 

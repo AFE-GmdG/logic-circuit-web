@@ -63,6 +63,31 @@ export type HelpUiStrings = {
   sandboxStatusPaused: string;
   sandboxStatusStopped: string;
   sandboxCircuitSelect: string;
+  playgroundLoading: string;
+  playgroundError: string;
+  playgroundRetry: string;
+  playgroundTitle: string;
+  playgroundInputs: string;
+  playgroundOutputs: string;
+  playgroundFilterLabel: string;
+  playgroundFilterPlaceholder: string;
+  playgroundInvertFilter: string;
+  playgroundReset: string;
+  playgroundPresetsLabel: string;
+  playgroundAllRowsPreset: string;
+  playgroundMatchesLabel: string;
+  playgroundOfLabel: string;
+  playgroundTruncatedNotice: string;
+  playgroundNoMatches: string;
+  playgroundNoPins: string;
+  playgroundOscillationError: string;
+  playgroundNonCombinationalTitle: string;
+  playgroundNonCombinationalBody: string;
+  playgroundReasonFeedback: string;
+  playgroundReasonStateful: string;
+  playgroundSortHint: string;
+  playgroundMultilineToggle: string;
+  playgroundSingleLineToggle: string;
 };
 
 const HELP_UI_STRINGS: Record<HelpLanguage, HelpUiStrings> = {
@@ -120,6 +145,33 @@ const HELP_UI_STRINGS: Record<HelpLanguage, HelpUiStrings> = {
     sandboxStatusPaused: "Pausiert",
     sandboxStatusStopped: "Gestoppt",
     sandboxCircuitSelect: "Aktive Schaltung wählen",
+    playgroundLoading: "Wahrheitstabellen-Playground wird geladen...",
+    playgroundError: "Wahrheitstabellen-Playground konnte nicht geladen werden",
+    playgroundRetry: "Erneut laden",
+    playgroundTitle: "Wahrheitstabellen-Filter-Playground",
+    playgroundInputs: "Eingänge",
+    playgroundOutputs: "Ausgänge",
+    playgroundFilterLabel: "validators-Filterausdruck",
+    playgroundFilterPlaceholder: "z. B. Sum == (A ^ B) && Carry == (A & B)",
+    playgroundInvertFilter: "Filter invertieren",
+    playgroundReset: "Zurücksetzen",
+    playgroundPresetsLabel: "Beispiel-Filter",
+    playgroundAllRowsPreset: "Alle Zeilen",
+    playgroundMatchesLabel: "Treffer",
+    playgroundOfLabel: "von",
+    playgroundTruncatedNotice: "Ausgabe auf das Anzeigelimit gekürzt.",
+    playgroundNoMatches: "Keine Zeilen erfüllen den aktuellen Filterausdruck.",
+    playgroundNoPins: "Diese Schaltung besitzt keine benannten Eingangs- und Ausgangs-Pins.",
+    playgroundOscillationError: "Die Schaltung schwingt (Oszillation erkannt) und konnte nicht stabil ausgewertet werden.",
+    playgroundNonCombinationalTitle: "Warnung: Schaltung ist nicht rein kombinatorisch",
+    playgroundNonCombinationalBody:
+      "Eine Wahrheitstabelle setzt rein kombinatorisches Verhalten voraus. " +
+      "Folgende zustandsbehaftete Elemente oder Rückkopplungen wurden erkannt:",
+    playgroundReasonFeedback: "Rückkopplungsschleife",
+    playgroundReasonStateful: "Zustandsbehaftetes Bauteil",
+    playgroundSortHint: "Klicken zum Sortieren, Shift+Klick für Mehrfachsortierung",
+    playgroundMultilineToggle: "Mehrzeilig",
+    playgroundSingleLineToggle: "Einzeilig",
   },
   en: {
     documentTitle: "Logic Circuit Web – Help",
@@ -175,6 +227,31 @@ const HELP_UI_STRINGS: Record<HelpLanguage, HelpUiStrings> = {
     sandboxStatusPaused: "Paused",
     sandboxStatusStopped: "Stopped",
     sandboxCircuitSelect: "Select active circuit",
+    playgroundLoading: "Loading truth table playground...",
+    playgroundError: "Failed to load truth table playground",
+    playgroundRetry: "Retry",
+    playgroundTitle: "Truth Table Filter Playground",
+    playgroundInputs: "Inputs",
+    playgroundOutputs: "Outputs",
+    playgroundFilterLabel: "validators filter expression",
+    playgroundFilterPlaceholder: "e.g. Sum == (A ^ B) && Carry == (A & B)",
+    playgroundInvertFilter: "Invert filter",
+    playgroundReset: "Reset",
+    playgroundPresetsLabel: "Preset filters",
+    playgroundAllRowsPreset: "All rows",
+    playgroundMatchesLabel: "Matches",
+    playgroundOfLabel: "of",
+    playgroundTruncatedNotice: "Output truncated to display limit.",
+    playgroundNoMatches: "No rows match the current filter expression.",
+    playgroundNoPins: "This circuit has no named input and output pins.",
+    playgroundOscillationError: "The circuit oscillates and could not settle to a stable truth table.",
+    playgroundNonCombinationalTitle: "Warning: Circuit is not purely combinational",
+    playgroundNonCombinationalBody: "Truth tables require purely combinational logic. The following stateful elements or feedback loops were detected:",
+    playgroundReasonFeedback: "Feedback loop",
+    playgroundReasonStateful: "Stateful component",
+    playgroundSortHint: "Click to sort column, Shift+Click for multi-column sort",
+    playgroundMultilineToggle: "Multiline",
+    playgroundSingleLineToggle: "Single line",
   },
 };
 

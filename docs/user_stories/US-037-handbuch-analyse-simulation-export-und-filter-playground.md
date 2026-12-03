@@ -2,8 +2,8 @@
 
 [← Zurück zum Scrum-Board](../scrum-board.md)
 
-**Status:** Backlog  
-**Ziel-Release:** 1.3+ (fortlaufend)  
+**Status:** Abgeschlossen  
+**Ziel-Release:** 1.3.3  
 **Priorität:** Mittel  
 
 ## Beschreibung
@@ -20,4 +20,7 @@ Als Anwender möchte ich die Analyse-, Simulations-, Diagnose- und Export-Werkze
   - Dokumentation des HDL-Exports (Verilog/SystemVerilog, VHDL, Nand2Tetris HDL inkl. Testbenches und Export-Umfängen) sowie der Schaltungs-Bibliothek (`*.lclib`, Standard-ICs, Seitenleisten-Umschaltung und Bibliotheks-Bearbeitungsmodus).
 
 ## Zugeordnete Tasks
-- *(Werden bei Aufnahme in die aktive Bearbeitung geschnitten)*
+- ✅ T-121: `truth-table-playground`-Plugin & Parser-/Socket-Integration
+- ✅ T-122: Handbuchkapitel – Wahrheitstabellen & `validators`-Referenz (DE/EN)
+- ✅ T-123: Handbuchkapitel – Simulation, Diagnose, Oszilloskop & Berichte (DE/EN)
+- ✅ T-124: Handbuchkapitel – HDL-Export, Schaltungs-Bibliothek & Integritätstests (DE/EN)

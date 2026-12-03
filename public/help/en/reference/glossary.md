@@ -8,11 +8,19 @@ A browser interface that allows web applications, once explicitly granted permis
 
 - [MDN Web Docs: File System Access API](https://developer.mozilla.org/en-US/docs/Web/API/File_System_Access_API)
 
+## HDL (Hardware Description Language) {#hdl}
+
+Hardware description languages such as **Verilog/SystemVerilog**, **VHDL**, and **Nand2Tetris HDL** describe digital circuits as text rather than schematics. Logic Circuit Web can export circuits together with testbenches directly to these formats.
+
 ## Model Context Protocol (MCP) {#mcp}
 
 An open protocol for connecting external tools, data sources, and applications to AI models and development clients in a standardized way. Through the built-in Streamable HTTP endpoint (`/mcp`), external clients can inspect and interact with circuits and simulations.
 
 - [Official MCP Documentation & Specification](https://modelcontextprotocol.io/)
+
+## Tri-State (`Z`) {#tri-state}
+
+A third signal state alongside `0` (Low) and `1` (High): a high-impedance output (`Z` or *Off*) does not actively drive the wire, allowing multiple tri-state drivers to share a common bus as long as at most one driver is enabled at a time.
 
 ## Web Worker {#web-worker}
 

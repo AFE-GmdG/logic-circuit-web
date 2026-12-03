@@ -116,7 +116,9 @@ import MemoryInspectorDialog from "../memoryInspectorDialog";
 import PropertyDialog from "../propertyDialog";
 import SymbolRenderer from "../symbols/symbolRenderer";
 
-type CircuitCanvasProps = React.ComponentPropsWithoutRef<"main">;
+type CircuitCanvasProps = React.ComponentPropsWithoutRef<"main"> & {
+  onOpenOscilloscope?: () => void;
+};
 
 type PanDragState = {
   startX: number;
@@ -353,7 +355,7 @@ export function dispatchSimulationSymbolDoubleClick(params: {
   return false;
 }
 
-const CircuitCanvas = styled(({ className, ...other }: CircuitCanvasProps) => {
+const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: CircuitCanvasProps) => {
   const { t, i18n: i18nInstance } = useTranslation();
   const {
     viewport,
@@ -4344,7 +4346,7 @@ const CircuitCanvas = styled(({ className, ...other }: CircuitCanvasProps) => {
       event.preventDefault();
       event.stopPropagation();
 
-      if (isSimulating || floatingPasteRef.current !== null || wirePledge !== null) {
+      if (floatingPasteRef.current !== null || wirePledge !== null) {
         return;
       }
 
@@ -4360,6 +4362,14 @@ const CircuitCanvas = styled(({ className, ...other }: CircuitCanvasProps) => {
       }
 
       const target = buildTarget(gridPoint);
+      if (isSimulating) {
+        if (target.kind !== "symbol" || target.symbol.circuit.kind !== "circuitProbe") {
+          return;
+        }
+        setContextTarget(target);
+        return;
+      }
+
       if (target.kind === "symbol" && !selectedSymbolIds.includes(target.symbol.circuitSymbolId)) {
         selectEntities([target.symbol.circuitSymbolId], [], false, []);
       } else if (target.kind === "textNote" && !selectedTextNoteIds.includes(target.textNote.textNoteId)) {
@@ -5316,6 +5326,7 @@ const CircuitCanvas = styled(({ className, ...other }: CircuitCanvasProps) => {
           currentCircuit.textNotes.length > 0
         }
         canRotateSelection={selectedSymbolIds.length > 0 || selectedTextNoteIds.length > 0}
+        isSimulating={isSimulating}
         isReadOnly={isCollabMutationBlocked}
         lockedByDisplayName={
           contextTarget?.kind === "symbol"
@@ -5380,6 +5391,8 @@ const CircuitCanvas = styled(({ className, ...other }: CircuitCanvasProps) => {
         onOpenSubCircuit={(circuitId) => {
           setCurrentCircuitId(circuitId);
         }}
+        onOpenProbeHistory={(symbol) => handleOpenProbeHistory(symbol, activeSimulationMap)}
+        onOpenOscilloscope={onOpenOscilloscope}
         onEditSymbol={handleOpenSymbolProperties}
         onEditTextNote={handleOpenTextNoteEditor}
         onEditCurrentCircuit={() => handleOpenCircuitProperties(currentCircuit)}

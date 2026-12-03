@@ -18,11 +18,11 @@ export const HELP_WINDOW_NAME = "logic-circuit-web-help";
 
 export const HELP_CONTEXT_TARGETS: Record<HelpContextId, HelpTarget> = {
   default: { path: "getting-started/overview" },
-  truthTable: { path: "reference/tools", anchor: "truth-table" },
-  report: { path: "reference/tools", anchor: "circuit-report" },
-  usage: { path: "reference/tools", anchor: "usage-analysis" },
-  exportHdl: { path: "reference/tools", anchor: "hdl-export" },
-  oscilloscope: { path: "reference/tools", anchor: "oscilloscope" },
+  truthTable: { path: "analysis/truth-table" },
+  report: { path: "analysis/reports-and-usage", anchor: "circuit-report" },
+  usage: { path: "analysis/reports-and-usage", anchor: "usage-analysis" },
+  exportHdl: { path: "analysis/hdl-export" },
+  oscilloscope: { path: "analysis/oscilloscope" },
   options: { path: "editor/interface", anchor: "options" },
   property: { path: "editor/interface", anchor: "properties-dialog" },
   memoryInspector: { path: "editor/interface", anchor: "memory-inspector" },

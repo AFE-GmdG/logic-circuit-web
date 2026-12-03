@@ -1155,6 +1155,8 @@
       "rotateRight": "Rotate Right",
       "rotateLeft": "Rotate Left",
       "openSubCircuit": "Open Circuit",
+      "openProbeHistory": "Open Probe History...",
+      "openOscilloscope": "Open Oscilloscope...",
       "selectConductor": "Select entire wire / net",
       "splitWire": "Split wire here",
       "splitWireTooltip": "Only available on the interior of a wire segment",

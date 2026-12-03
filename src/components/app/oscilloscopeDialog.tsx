@@ -566,7 +566,7 @@ const OscilloscopeDialog = styled(({
         <h2 id="oscilloscope-dialog-title" className="modal-title">
           {t("dialog.oscilloscope.title")}
         </h2>
-        <DialogHelpButton topicPath="reference/tools" anchor="oscilloscope" />
+        <DialogHelpButton topicPath="analysis/oscilloscope" />
         <button
           type="button"
           className="close-btn"

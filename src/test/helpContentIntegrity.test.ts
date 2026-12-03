@@ -3,6 +3,8 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import CircuitTestSocket from "../simulation/truthTable/circuitTestSocket";
+import ExpressionParser from "../simulation/truthTable/expressionParser";
 import { HELP_CONTEXT_TARGETS } from "../utils/openHelp";
 import { parseProjectFileText } from "../utils/storage/projectFileUtils";
 
@@ -11,6 +13,7 @@ import { flattenManifestNodes } from "../help/helpLoader";
 import { extractMarkdownHeadings } from "../help/helpSearchIndex";
 import { parseInlineCircuitSymbol, resolveCircuitSymbolSpec } from "../help/plugins/circuitSymbolParser";
 import { parsePluginParams } from "../help/plugins/pluginRegistry";
+import { parseTruthTablePlaygroundConfig } from "../help/plugins/truthTablePlaygroundPlugin";
 import type { HelpManifest } from "../help/types";
 
 const HELP_ROOT = path.resolve(process.cwd(), "public/help");
@@ -177,6 +180,60 @@ describe("Online Help Content Integrity (US-036 / T-120)", () => {
     }
 
     expect(sandboxCount).toBeGreaterThanOrEqual(9);
+  });
+
+  it("validates all truth-table-playground blocks, referenced .lcweb files, and validator presets across DE and EN docs", () => {
+    const mdFiles = [
+      ...collectMarkdownFiles(path.join(HELP_ROOT, "de")),
+      ...collectMarkdownFiles(path.join(HELP_ROOT, "en")),
+    ];
+
+    let playgroundCount = 0;
+
+    for (const filePath of mdFiles) {
+      const content = fs.readFileSync(filePath, "utf-8");
+
+      for (const block of extractFencedBlocks(content, "truth-table-playground")) {
+        const params = parsePluginParams(block);
+        const configResult = parseTruthTablePlaygroundConfig(params, block);
+        expect(configResult.ok, `Invalid truth-table-playground config in ${filePath}`).toBe(true);
+        if (!configResult.ok) {
+          continue;
+        }
+
+        const lcwebPath = path.join(HELP_ROOT, configResult.config.src);
+        expect(fs.existsSync(lcwebPath), `Missing .lcweb file ${lcwebPath} referenced in ${filePath}`).toBe(true);
+
+        const rawProject = fs.readFileSync(lcwebPath, "utf-8");
+        const { project } = parseProjectFileText(rawProject);
+        const targetId = resolveInitialCircuitId(project, configResult.config.circuit);
+        const targetCircuit = project.logicalCircuits.find((c) => c.logicalCircuitId === targetId) ?? project.logicalCircuits[0];
+        expect(targetCircuit, `Missing circuit in ${configResult.config.src}`).toBeDefined();
+
+        const socket = new CircuitTestSocket(targetCircuit!, project);
+        expect(socket.inputs.length).toBeGreaterThan(0);
+        expect(socket.outputs.length).toBeGreaterThan(0);
+
+        const expressionsToValidate = [
+          ...(configResult.config.filter.trim() ? [configResult.config.filter] : []),
+          ...configResult.config.presets.map((preset) => preset.expression),
+        ];
+
+        for (const expr of expressionsToValidate) {
+          const parser = new ExpressionParser(socket);
+          const pred = parser.parsePredicate(expr, false);
+          expect(
+            parser.errorCount,
+            `Invalid validator expression "${expr}" in ${filePath}: ${parser.errorText}`,
+          ).toBe(0);
+          expect(pred).not.toBeNull();
+        }
+
+        playgroundCount += 1;
+      }
+    }
+
+    expect(playgroundCount).toBeGreaterThanOrEqual(8);
   });
 
   it("verifies all HELP_CONTEXT_TARGETS paths and anchors exist in DE and EN docs", () => {

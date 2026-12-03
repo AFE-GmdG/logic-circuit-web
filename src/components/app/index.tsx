@@ -32,37 +32,41 @@ function isNativeContextMenuTarget(target: EventTarget | null): boolean {
   );
 }
 
-const App = styled(({ ...other }: AppProps) => (
-  <CircuitContextProvider>
-    <SimulationContextProvider>
-      <LibraryContextProvider>
-        <CanvasContextProvider>
-          <CollabContextProvider>
-            <div
-              {...other}
-              data-component="App"
-              onContextMenu={(event) => {
-                if (!isNativeContextMenuTarget(event.target)) {
-                  event.preventDefault();
-                }
-              }}
-            >
-              <AppHeader />
-              <div className="workspace-container">
-                <ComponentPalette />
-                <CircuitCanvas />
-                <CollabWorkspaceOverlay />
+const App = styled(({ ...other }: AppProps) => {
+  const [oscilloscopeOpenRequest, setOscilloscopeOpenRequest] = React.useState(0);
+
+  return (
+    <CircuitContextProvider>
+      <SimulationContextProvider>
+        <LibraryContextProvider>
+          <CanvasContextProvider>
+            <CollabContextProvider>
+              <div
+                {...other}
+                data-component="App"
+                onContextMenu={(event) => {
+                  if (!isNativeContextMenuTarget(event.target)) {
+                    event.preventDefault();
+                  }
+                }}
+              >
+                <AppHeader oscilloscopeOpenRequest={oscilloscopeOpenRequest} />
+                <div className="workspace-container">
+                  <ComponentPalette />
+                  <CircuitCanvas onOpenOscilloscope={() => setOscilloscopeOpenRequest((prev) => prev + 1)} />
+                  <CollabWorkspaceOverlay />
+                </div>
+                <StatusBar />
+                <SimulationErrorDialog />
+                <SessionEndedDialog />
               </div>
-              <StatusBar />
-              <SimulationErrorDialog />
-              <SessionEndedDialog />
-            </div>
-          </CollabContextProvider>
-        </CanvasContextProvider>
-      </LibraryContextProvider>
-    </SimulationContextProvider>
-  </CircuitContextProvider>
-))({
+            </CollabContextProvider>
+          </CanvasContextProvider>
+        </LibraryContextProvider>
+      </SimulationContextProvider>
+    </CircuitContextProvider>
+  );
+})({
   display: "flex",
   flexDirection: "column",
   width: "100vw",

@@ -36,7 +36,7 @@ describe("openHelp", () => {
     expect(openMock).toHaveBeenCalledWith("./help.html#getting-started/quickstart#simulation", HELP_WINDOW_NAME);
 
     openContextualHelp("truthTable");
-    expect(openMock).toHaveBeenCalledWith("./help.html#reference/tools#truth-table", HELP_WINDOW_NAME);
+    expect(openMock).toHaveBeenCalledWith("./help.html#analysis/truth-table", HELP_WINDOW_NAME);
   });
 
   it("maps every contextual help target to an existing manifest entry and DE/EN markdown file", () => {

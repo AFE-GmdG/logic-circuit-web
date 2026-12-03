@@ -4,6 +4,7 @@ import type { HelpLanguage } from "../types";
 import CircuitSandboxPlugin from "./circuitSandboxPlugin";
 import CircuitSymbolPlugin from "./circuitSymbolPlugin";
 import MermaidPlugin from "./mermaidPlugin";
+import TruthTablePlaygroundPlugin from "./truthTablePlaygroundPlugin";
 
 export type MarkdownPluginProps = {
   language: string;
@@ -86,3 +87,4 @@ export function parsePluginParams(rawContent: string): Record<string, string> {
 registerMarkdownPlugin("mermaid", MermaidPlugin);
 registerMarkdownPlugin("circuit-symbol", CircuitSymbolPlugin);
 registerMarkdownPlugin("circuit-sandbox", CircuitSandboxPlugin);
+registerMarkdownPlugin("truth-table-playground", TruthTablePlaygroundPlugin);

@@ -58,9 +58,11 @@ import SidecarDownloadDialog, { OPEN_SIDECAR_DOWNLOAD_EVENT } from "./sidecarDow
 import TruthTableDialog from "./truthTableDialog";
 import UsageDialog from "./usageDialog";
 
-type AppHeaderProps = React.ComponentPropsWithoutRef<"header">;
+type AppHeaderProps = React.ComponentPropsWithoutRef<"header"> & {
+  oscilloscopeOpenRequest?: number;
+};
 
-const AppHeader = styled(({ ...other }: AppHeaderProps) => {
+const AppHeader = styled(({ oscilloscopeOpenRequest = 0, ...other }: AppHeaderProps) => {
   const { t } = useTranslation();
   const appVersion = `v${process.env.VERSION}`;
 
@@ -731,6 +733,15 @@ const AppHeader = styled(({ ...other }: AppHeaderProps) => {
       return () => window.removeEventListener("keydown", handleOscilloscopeKeyDown);
     },
     [canOpenOscilloscope, isMenuOpen],
+  );
+
+  React.useEffect(
+    () => {
+      if (oscilloscopeOpenRequest > 0 && canOpenOscilloscope) {
+        setIsOscilloscopeOpen(true);
+      }
+    },
+    [oscilloscopeOpenRequest, canOpenOscilloscope],
   );
 
   // Globales Tastenkürzel F1 öffnet kontextsensitiv die passende Seite der Online-Hilfe

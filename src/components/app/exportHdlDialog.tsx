@@ -334,7 +334,7 @@ const ExportHdlDialog = styled(({
             </h2>
             <p className="modal-subtitle">{t("dialog.exportHdl.subtitle")}</p>
           </div>
-          <DialogHelpButton topicPath="reference/tools" anchor="hdl-export" />
+          <DialogHelpButton topicPath="analysis/hdl-export" />
           <button
             type="button"
             className="close-btn"

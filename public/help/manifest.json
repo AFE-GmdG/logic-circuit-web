@@ -60,6 +60,14 @@
           "path": "editor/files-and-formats"
         },
         {
+          "id": "editor-library",
+          "title": {
+            "de": "Schaltungs-Bibliothek",
+            "en": "Circuit Library"
+          },
+          "path": "editor/library"
+        },
+        {
           "id": "editor-controls",
           "title": {
             "de": "Bedienung & Steuerung",
@@ -149,6 +157,55 @@
             "en": "Sequential Logic & Counters"
           },
           "path": "tutorials/sequential-logic"
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": {
+        "de": "Analyse, Simulation & Export",
+        "en": "Analysis, Simulation & Export"
+      },
+      "children": [
+        {
+          "id": "analysis-simulation",
+          "title": {
+            "de": "Simulation & Diagnose",
+            "en": "Simulation & Diagnostics"
+          },
+          "path": "analysis/simulation-and-diagnostics"
+        },
+        {
+          "id": "analysis-oscilloscope",
+          "title": {
+            "de": "Oszilloskop & Sonden-Verlauf",
+            "en": "Oscilloscope & Probe History"
+          },
+          "path": "analysis/oscilloscope"
+        },
+        {
+          "id": "analysis-truth-table",
+          "title": {
+            "de": "Wahrheitstabellen & Filter",
+            "en": "Truth Tables & Filters"
+          },
+          "path": "analysis/truth-table"
+        },
+        {
+          "id": "analysis-reports-usage",
+          "title": {
+            "de": "Verwendungsnachweis & Berichte",
+            "en": "Usage & Circuit Reports"
+          },
+          "path": "analysis/reports-and-usage"
+        },
+        {
+          "id": "analysis-hdl-export",
+          "title": {
+            "de": "HDL-Export",
+            "en": "HDL Export"
+          },
+          "path": "analysis/hdl-export"
         }
       ]
     },

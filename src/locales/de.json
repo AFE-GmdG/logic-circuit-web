@@ -1155,6 +1155,8 @@
       "rotateRight": "Rechts drehen",
       "rotateLeft": "Links drehen",
       "openSubCircuit": "Schaltung öffnen",
+      "openProbeHistory": "Sonden-Verlauf öffnen...",
+      "openOscilloscope": "Oszilloskop öffnen...",
       "selectConductor": "Gesamte Leitung / Netz auswählen",
       "splitWire": "Leitung hier auftrennen",
       "splitWireTooltip": "Nur innerhalb eines Leitungssegments verfügbar",

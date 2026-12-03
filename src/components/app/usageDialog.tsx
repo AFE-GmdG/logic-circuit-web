@@ -111,7 +111,7 @@ const UsageDialog = styled(({
           <h2 id="usage-dialog-title" className="modal-title">
             {t("dialog.usage.title", { name: circuitName })}
           </h2>
-          <DialogHelpButton topicPath="reference/tools" anchor="usage-analysis" />
+          <DialogHelpButton topicPath="analysis/reports-and-usage" anchor="usage-analysis" />
           <button
             type="button"
             className="close-btn"

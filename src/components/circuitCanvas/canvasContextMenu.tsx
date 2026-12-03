@@ -24,6 +24,7 @@ export type CanvasContextMenuProps = Omit<React.ComponentPropsWithoutRef<"div">,
   canPaste: boolean;
   hasCircuitElements: boolean;
   canRotateSelection: boolean;
+  isSimulating?: boolean;
   isReadOnly?: boolean;
   lockedByDisplayName?: string | null;
   onClose: () => void;
@@ -36,6 +37,8 @@ export type CanvasContextMenuProps = Omit<React.ComponentPropsWithoutRef<"div">,
   onRotateRight: () => void;
   onRotateLeft: () => void;
   onOpenSubCircuit: (circuitId: string) => void;
+  onOpenProbeHistory?: (symbol: CircuitSymbol) => void;
+  onOpenOscilloscope?: () => void;
   onEditSymbol: (symbol: CircuitSymbol) => void;
   onEditTextNote: (textNote: TextNote) => void;
   onEditCurrentCircuit: () => void;
@@ -92,6 +95,7 @@ export function buildCanvasContextMenuItems({
   canPaste,
   hasCircuitElements,
   canRotateSelection,
+  isSimulating = false,
   isReadOnly = false,
   lockedByDisplayName = null,
   onCut,
@@ -103,6 +107,8 @@ export function buildCanvasContextMenuItems({
   onRotateRight,
   onRotateLeft,
   onOpenSubCircuit,
+  onOpenProbeHistory,
+  onOpenOscilloscope,
   onEditSymbol,
   onEditTextNote,
   onEditCurrentCircuit,
@@ -116,6 +122,28 @@ export function buildCanvasContextMenuItems({
     String(options ? i18n.t(key, options) : i18n.t(key)));
 
   if (!target) {
+    return [];
+  }
+
+  if (isSimulating) {
+    if (target.kind === "symbol" && target.symbol.circuit.kind === "circuitProbe") {
+      const probeItems: ContextMenuItem[] = [];
+      if (onOpenProbeHistory) {
+        probeItems.push({
+          id: "open-probe-history",
+          label: t("canvas.contextMenu.openProbeHistory"),
+          onSelect: () => onOpenProbeHistory(target.symbol),
+        });
+      }
+      if (onOpenOscilloscope) {
+        probeItems.push({
+          id: "open-oscilloscope",
+          label: t("canvas.contextMenu.openOscilloscope"),
+          onSelect: onOpenOscilloscope,
+        });
+      }
+      return probeItems;
+    }
     return [];
   }
 
@@ -287,6 +315,7 @@ const CanvasContextMenu = ({
   canPaste,
   hasCircuitElements,
   canRotateSelection,
+  isSimulating = false,
   isReadOnly = false,
   lockedByDisplayName = null,
   onClose,
@@ -299,6 +328,8 @@ const CanvasContextMenu = ({
   onRotateRight,
   onRotateLeft,
   onOpenSubCircuit,
+  onOpenProbeHistory,
+  onOpenOscilloscope,
   onEditSymbol,
   onEditTextNote,
   onEditCurrentCircuit,
@@ -313,6 +344,7 @@ const CanvasContextMenu = ({
     canPaste,
     hasCircuitElements,
     canRotateSelection,
+    isSimulating,
     isReadOnly,
     lockedByDisplayName,
     onCut,
@@ -324,6 +356,8 @@ const CanvasContextMenu = ({
     onRotateRight,
     onRotateLeft,
     onOpenSubCircuit,
+    onOpenProbeHistory,
+    onOpenOscilloscope,
     onEditSymbol,
     onEditTextNote,
     onEditCurrentCircuit,

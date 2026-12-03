@@ -1,7 +1,7 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import SimulationContext, { DEFAULT_SIMULATION_STATE } from "../contexts/simulationContext";
 
@@ -12,6 +12,7 @@ import type {
 import { STATE_OFF, STATE_ON0, STATE_ON1 } from "../types/simulation/state";
 
 import i18n from "../i18n";
+import { createCircuitProbe, createCircuitSymbol, createGate } from "../utils/circuitLayout";
 
 import HelpDialog from "../components/app/helpDialog";
 import MainMenu from "../components/app/mainMenu";
@@ -19,6 +20,7 @@ import OscilloscopeDialog, {
   buildBusSegments,
   buildSingleBitPolylinePoints,
 } from "../components/app/oscilloscopeDialog";
+import { buildCanvasContextMenuItems } from "../components/circuitCanvas/canvasContextMenu";
 
 const noop = () => undefined;
 
@@ -269,5 +271,66 @@ describe("T-075: Interaktiver Oszilloskop-Dialog (OscilloscopeDialog) & Timing-D
     expect(helpHtml).toContain("Strg + O");
     expect(helpHtml).toContain("Oszilloskop &amp; Timing-Diagramm öffnen");
     expect(helpHtml).toContain("Doppelklick (Sonde)");
+  });
+
+  it("bietet im Simulationsmodus für Messsonden das Kontextmenü mit Sonden-Verlauf und Oszilloskop an", async () => {
+    await i18n.changeLanguage("de");
+    const probe = createCircuitProbe("probe-1", "OUT");
+    const probeSymbol = createCircuitSymbol(probe, "c1", 4, 4, "up", "sym-probe");
+    const gateSymbol = createCircuitSymbol(createGate("and", 2, false), "c1", 8, 4, "up", "sym-gate");
+
+    const onOpenProbeHistory = vi.fn();
+    const onOpenOscilloscope = vi.fn();
+
+    const commonArgs = {
+      selectedCount: 0,
+      canPaste: false,
+      hasCircuitElements: true,
+      canRotateSelection: false,
+      isSimulating: true,
+      onCut: noop,
+      onCopy: noop,
+      onPasteAt: noop,
+      onDeleteSelected: noop,
+      onSelectAll: noop,
+      onRotateRight: noop,
+      onRotateLeft: noop,
+      onOpenSubCircuit: noop,
+      onOpenProbeHistory,
+      onOpenOscilloscope,
+      onEditSymbol: noop,
+      onEditTextNote: noop,
+      onEditCurrentCircuit: noop,
+      onSelectConductor: noop,
+      onSplitWire: noop,
+    };
+
+    const probeItems = buildCanvasContextMenuItems({
+      ...commonArgs,
+      target: {
+        kind: "symbol",
+        symbol: probeSymbol,
+        gridPoint: { x: 4, y: 4 },
+        screenX: 100,
+        screenY: 100,
+      },
+    });
+    expect(probeItems.map((item) => item.id)).toEqual(["open-probe-history", "open-oscilloscope"]);
+    probeItems[0]!.onSelect?.();
+    probeItems[1]!.onSelect?.();
+    expect(onOpenProbeHistory).toHaveBeenCalledWith(probeSymbol);
+    expect(onOpenOscilloscope).toHaveBeenCalledTimes(1);
+
+    const gateItems = buildCanvasContextMenuItems({
+      ...commonArgs,
+      target: {
+        kind: "symbol",
+        symbol: gateSymbol,
+        gridPoint: { x: 8, y: 4 },
+        screenX: 120,
+        screenY: 120,
+      },
+    });
+    expect(gateItems).toEqual([]);
   });
 });

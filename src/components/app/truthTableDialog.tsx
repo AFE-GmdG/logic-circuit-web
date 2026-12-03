@@ -18,6 +18,11 @@ import CircuitTestSocket, {
   type OutputPinSocket,
 } from "../../simulation/truthTable/circuitTestSocket";
 import ExpressionParser from "../../simulation/truthTable/expressionParser";
+import {
+  sortTruthTableRows,
+  toggleTruthTableSortColumn,
+  type TruthStateSortDescriptor,
+} from "../../simulation/truthTable/truthTableSort";
 import { writeClipboardText } from "../../utils/clipboardUtils";
 
 import DialogHelpButton from "./dialogHelpButton";
@@ -25,11 +30,10 @@ import DialogHelpButton from "./dialogHelpButton";
 export const MAX_TRUTH_TABLE_FILTERS = 15;
 const ASYNC_CHUNK_BATCH_SIZE = 256;
 
-export type TruthStateSortDescriptor = {
-  key: string;
-  kind: "input" | "output";
-  index: number;
-  direction: 1 | -1;
+export {
+  sortTruthTableRows,
+  toggleTruthTableSortColumn,
+  type TruthStateSortDescriptor,
 };
 
 export type TruthTableDialogProps = React.ComponentPropsWithoutRef<"div"> & {
@@ -76,90 +80,6 @@ export function removeValidatorFilter(history: readonly string[], target: string
 
 export function normalizePastedFilterText(text: string): string {
   return text.trim().replace(/\s+/g, " ");
-}
-
-export function toggleTruthTableSortColumn(
-  current: readonly TruthStateSortDescriptor[],
-  column: { kind: "input" | "output"; index: number },
-  extendWithShift: boolean,
-): TruthStateSortDescriptor[] {
-  const key = `${column.kind}:${column.index}`;
-  if (extendWithShift) {
-    const existingIndex = current.findIndex((item) => item.key === key);
-    if (existingIndex === -1) {
-      return [
-        ...current,
-        {
-          key,
-          kind: column.kind,
-          index: column.index,
-          direction: 1,
-        },
-      ];
-    }
-    const existing = current[existingIndex]!;
-    if (existing.direction === 1) {
-      return current.map((item, idx) =>
-        idx === existingIndex ? { ...item, direction: -1 } : item,
-      );
-    }
-    return current.filter((_, idx) => idx !== existingIndex);
-  }
-
-  const existing = current.find((item) => item.key === key);
-  if (!existing) {
-    return [
-      {
-        key,
-        kind: column.kind,
-        index: column.index,
-        direction: 1,
-      },
-    ];
-  }
-  if (existing.direction === 1) {
-    return [
-      {
-        key,
-        kind: column.kind,
-        index: column.index,
-        direction: -1,
-      },
-    ];
-  }
-  return [];
-}
-
-function readSortFieldValue(row: TruthState, descriptor: TruthStateSortDescriptor): number {
-  if (descriptor.kind === "input") {
-    return (row.input[descriptor.index] ?? 0) | 0;
-  }
-  if (row.output === null) {
-    return 0;
-  }
-  return (row.output[descriptor.index] ?? 0) | 0;
-}
-
-export function sortTruthTableRows(
-  rows: readonly TruthState[],
-  sortList: readonly TruthStateSortDescriptor[],
-): TruthState[] {
-  if (sortList.length === 0) {
-    return [...rows];
-  }
-
-  const copy = [...rows];
-  copy.sort((a, b) => {
-    for (const descriptor of sortList) {
-      const valA = readSortFieldValue(a, descriptor);
-      const valB = readSortFieldValue(b, descriptor);
-      if (valA !== valB) {
-        return (valA < valB ? -1 : 1) * descriptor.direction;
-      }
-    }
-    return 0;
-  });
-  return copy;
 }
 
 export function formatTruthTableTsv(
@@ -667,7 +587,7 @@ const TruthTableDialog = styled(({
           <h2 id="truth-table-dialog-title" className="modal-title">
             {t("dialog.truthTable.title", { name: resolvedCircuit.name })}
           </h2>
-          <DialogHelpButton topicPath="reference/tools" anchor="truth-table" />
+          <DialogHelpButton topicPath="analysis/truth-table" />
           <button
             type="button"
             className="close-btn"

@@ -126,7 +126,7 @@ const ReportDialog = styled(({
           <h2 id="report-dialog-title" className="modal-title">
             {t("dialog.report.title")}
           </h2>
-          <DialogHelpButton topicPath="reference/tools" anchor="circuit-report" />
+          <DialogHelpButton topicPath="analysis/reports-and-usage" anchor="circuit-report" />
           <button
             type="button"
             className="close-btn"
