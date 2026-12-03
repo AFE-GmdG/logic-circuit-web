@@ -253,4 +253,23 @@ describe("Online Help Content Integrity (US-036 / T-120)", () => {
       }
     }
   });
+
+  it("documents every MCP tool from toolDefinitions.json plus set_remote_session in DE and EN", () => {
+    const toolDefsPath = path.resolve(process.cwd(), "src/mcp/toolDefinitions.json");
+    const toolDefs = JSON.parse(fs.readFileSync(toolDefsPath, "utf-8")) as Array<{ name: string }>;
+    const expectedTools = ["set_remote_session", ...toolDefs.map((tool) => tool.name)];
+
+    expect(expectedTools.length).toBeGreaterThanOrEqual(18);
+
+    for (const lang of ["de", "en"] as const) {
+      const mdPath = path.join(HELP_ROOT, lang, "collaboration/mcp-tools-and-prompts.md");
+      const content = fs.readFileSync(mdPath, "utf-8");
+      for (const toolName of expectedTools) {
+        expect(
+          content.includes(`\`${toolName}\``),
+          `Missing MCP tool \`${toolName}\` in ${mdPath}`,
+        ).toBe(true);
+      }
+    }
+  });
 });

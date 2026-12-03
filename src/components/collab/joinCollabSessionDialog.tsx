@@ -14,6 +14,7 @@ import type { CollabSessionError } from "../../utils/collabIceConfig";
 import { parseCollabInviteLink } from "../../utils/collabInviteLink";
 import { loadCollabDisplayName } from "../../utils/collabStorage";
 
+import DialogHelpButton from "../app/dialogHelpButton";
 import { OPEN_PRIVACY_DIALOG_EVENT } from "../app/privacyDialog";
 
 export type JoinCollabSessionDialogProps = Omit<React.ComponentPropsWithoutRef<"div">, "children"> & {
@@ -274,6 +275,7 @@ const JoinCollabSessionDialog = styled(({
           <h2 id="collab-join-dialog-title" className="dialog-title">
             {t("collabJoinDialog.title")}
           </h2>
+          <DialogHelpButton topicPath="collaboration/webrtc-collaboration" />
           <button
             type="button"
             className="close-btn"

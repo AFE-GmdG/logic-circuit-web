@@ -11,7 +11,7 @@ Diese Online-Hilfe wird vollständig statisch aus Markdown-Dateien geladen und u
 | **Schematics-Editor** | Zoom- und panbares Raster, Auto-Routing, Rubberbanding, Subschaltungen | [Schnellstart](./quickstart.md) |
 | **[WebWorker](../reference/glossary.md#web-worker)-Simulation** | Ereignisgesteuerte Dreiwert-Logik (`0`, `1`, `Z`), Einzelschritt & Max-FPS | `F10` / Statusleiste |
 | **Analyse & Export** | Wahrheitstabelle (`Strg+T`), Oszilloskop (`Strg+O`), Verilog/VHDL/N2T | Hauptmenü |
-| **Kollaboration & [MCP](../reference/glossary.md#mcp)** | [WebRTC](../reference/glossary.md#webrtc)-Sessions mit 5-Minuten-Links & Streamable HTTP (`/mcp`) | Statusleiste |
+| **Kollaboration & [MCP](../reference/glossary.md#mcp)** | [WebRTC](../reference/glossary.md#webrtc)-Sessions mit 5-Minuten-Links & Streamable HTTP (`/mcp`) | [Kollaboration](../collaboration/webrtc-collaboration.md) · [MCP & SideCar](../collaboration/mcp-and-sidecar.md) |
 
 ## Architektur-Ablauf (Online-Hilfe)
 

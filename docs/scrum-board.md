@@ -22,19 +22,13 @@ kanban
 
 ## ✅ Abgeschlossene User Stories & Releases
 
-Sämtliche für **Version 1.0.0**, **Version 1.1.0**, **Version 1.2.0**, **Version 1.3.0**, **Version 1.3.1**, **Version 1.3.2** und **Version 1.3.3** abgeschlossenen User Stories (`US-001` bis `US-032`, `US-034`, `US-035`, `US-036` sowie `US-037`), Tasks (`T-001` bis `T-124`) und behobenen Bugs (`B-001` bis `B-008`) sind in der Release-Chronik (`docs/history.md`) erfasst:
+Sämtliche für **Version 1.0.0**, **Version 1.1.0**, **Version 1.2.0**, **Version 1.3.0**, **Version 1.3.1**, **Version 1.3.2**, **Version 1.3.3** und **Version 1.3.4** abgeschlossenen User Stories (`US-001` bis `US-032`, `US-034`, `US-035`, `US-036`, `US-037` sowie `US-038`), Tasks (`T-001` bis `T-127`) und behobenen Bugs (`B-001` bis `B-008`) sind in der Release-Chronik (`docs/history.md`) erfasst:
 
 👉 **[📜 Was bisher geschah – Release-Chronik (`docs/history.md`)](history.md)**
 
 ---
 
 ## 📖 Backlog
-
-### Release 1.3 – Integrierte Online-Hilfe & interaktives Benutzerhandbuch
-
-| Story | Titel | Ziel-Release | Priorität | Geplante Tasks | Kurzbeschreibung |
-| :--- | :--- | :---: | :--- | :--- | :--- |
-| **[US-038](user_stories/US-038-handbuch-kollaboration-mcp-und-ki-workflows.md)** | Handbuch: WebRTC-Kollaboration, Streamable-HTTP-MCP & KI-Workflows | `1.3+ (fortlaufend)` | Mittel | *(offen)* | Zweisprachige Kapitel auf Stand `1.2.2` zu WebRTC-Kollaboration, Streamable HTTP (`/mcp`), BYO-Sidecar-Self-Hosting, Client-Snippets, Tool-Referenz und Prompt-Beispielen. |
 
 ### Post 1.3
 

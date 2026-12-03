@@ -31,3 +31,6 @@ Der Schaltungsbericht fasst Projektstatistik, Bauteilanzahl, Pins und Subschaltu
 
 - [Simulation & Diagnose](../analysis/simulation-and-diagnostics.md) (`F5`, `Shift+F5`, `F10`, Oszillations-Diagnose, laufende Subschaltungen)
 - [Schaltungs-Bibliothek & Standard-ICs](../editor/library.md) (`*.lclib`, File System Access API, Bibliotheks-Bearbeitungsmodus)
+- [WebRTC-Echtzeit-Kollaboration](../collaboration/webrtc-collaboration.md) (5-Minuten-Einladungslinks, Rollenmodell, Soft-Locks, Snapshot-Simulation)
+- [Streamable-HTTP-MCP & BYO SideCar](../collaboration/mcp-and-sidecar.md) (lokaler Dev-Modus, Sidecar-ZIP, Client-Konfigurationen)
+- [MCP-Tool-Referenz & KI-Workflows](../collaboration/mcp-tools-and-prompts.md) (vollständiger Werkzeugkatalog & Prompt-Beispiele)

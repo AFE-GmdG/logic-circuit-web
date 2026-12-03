@@ -761,7 +761,13 @@ const AppHeader = styled(({ oscilloscopeOpenRequest = 0, ...other }: AppHeaderPr
         } else if (isUsageOpen) {
           context = "usage";
         } else if (optionsTab !== null) {
-          context = "options";
+          if (optionsTab === "collab") {
+            context = "collab";
+          } else if (optionsTab === "sidecar") {
+            context = "sidecar";
+          } else {
+            context = "options";
+          }
         } else if (isExportHdlOpen) {
           context = "exportHdl";
         } else if (isOscilloscopeOpen) {
@@ -769,7 +775,14 @@ const AppHeader = styled(({ oscilloscopeOpenRequest = 0, ...other }: AppHeaderPr
         } else if (isEditingCircuit || isCreatingCircuit) {
           context = "property";
         } else if (typeof document !== "undefined") {
-          if (document.querySelector("[data-component='MemoryInspectorDialog']")) {
+          if (document.querySelector("[data-component='SidecarDownloadDialog']")) {
+            context = "sidecar";
+          } else if (
+            document.querySelector("[data-component='StartCollabSessionDialog']") ||
+            document.querySelector("[data-component='JoinCollabSessionDialog']")
+          ) {
+            context = "collab";
+          } else if (document.querySelector("[data-component='MemoryInspectorDialog']")) {
             context = "memoryInspector";
           } else if (document.querySelector("[data-component='PropertyDialog']")) {
             context = "property";

@@ -210,6 +210,39 @@
       ]
     },
     {
+      "id": "collaboration",
+      "title": {
+        "de": "Kollaboration & KI (MCP)",
+        "en": "Collaboration & AI (MCP)"
+      },
+      "children": [
+        {
+          "id": "collaboration-webrtc",
+          "title": {
+            "de": "WebRTC-Echtzeit-Kollaboration",
+            "en": "WebRTC Real-Time Collaboration"
+          },
+          "path": "collaboration/webrtc-collaboration"
+        },
+        {
+          "id": "collaboration-mcp-sidecar",
+          "title": {
+            "de": "Streamable-HTTP-MCP & BYO SideCar",
+            "en": "Streamable HTTP MCP & BYO SideCar"
+          },
+          "path": "collaboration/mcp-and-sidecar"
+        },
+        {
+          "id": "collaboration-mcp-tools",
+          "title": {
+            "de": "MCP-Tool-Referenz & KI-Workflows",
+            "en": "MCP Tool Reference & AI Workflows"
+          },
+          "path": "collaboration/mcp-tools-and-prompts"
+        }
+      ]
+    },
+    {
       "id": "reference",
       "title": {
         "de": "Referenz & Werkzeuge",

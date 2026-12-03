@@ -31,3 +31,6 @@ Via *File / Project → Export to HDL...*, you can generate synthesizable code a
 
 - [Simulation & Diagnostics](../analysis/simulation-and-diagnostics.md) (`F5`, `Shift+F5`, `F10`, oscillation diagnostics, running subcircuits)
 - [Circuit Library & Standard ICs](../editor/library.md) (`*.lclib`, File System Access API, Library Edit Mode)
+- [WebRTC Real-Time Collaboration](../collaboration/webrtc-collaboration.md) (5-minute invite links, roles, soft locks, snapshot simulation)
+- [Streamable HTTP MCP & BYO SideCar](../collaboration/mcp-and-sidecar.md) (local dev mode, sidecar ZIP, client configurations)
+- [MCP Tool Reference & AI Workflows](../collaboration/mcp-tools-and-prompts.md) (complete tool catalog & prompt examples)

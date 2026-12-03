@@ -6,6 +6,8 @@ import { useTranslation } from "react-i18next";
 
 import { getClientVersion } from "../../utils/sidecarVersion";
 
+import DialogHelpButton from "./dialogHelpButton";
+
 export const OPEN_SIDECAR_DOWNLOAD_EVENT = "logic-circuit:open-sidecar-download";
 
 export type SidecarDownloadDialogProps = React.ComponentPropsWithoutRef<"div"> & {
@@ -109,6 +111,7 @@ const SidecarDownloadDialog = styled(({
           <h2 id="sidecar-download-dialog-title" className="modal-title">
             {t("dialog.sidecarDownload.title")}
           </h2>
+          <DialogHelpButton topicPath="collaboration/mcp-and-sidecar" />
           <button
             type="button"
             className="close-btn"

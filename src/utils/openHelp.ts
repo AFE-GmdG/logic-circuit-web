@@ -7,7 +7,9 @@ export type HelpContextId =
   | "exportHdl"
   | "oscilloscope"
   | "property"
-  | "memoryInspector";
+  | "memoryInspector"
+  | "collab"
+  | "sidecar";
 
 export type HelpTarget = {
   path: string;
@@ -26,6 +28,8 @@ export const HELP_CONTEXT_TARGETS: Record<HelpContextId, HelpTarget> = {
   options: { path: "editor/interface", anchor: "options" },
   property: { path: "editor/interface", anchor: "properties-dialog" },
   memoryInspector: { path: "editor/interface", anchor: "memory-inspector" },
+  collab: { path: "collaboration/webrtc-collaboration" },
+  sidecar: { path: "collaboration/mcp-and-sidecar" },
 };
 
 function sanitizePath(rawPath: string): string {

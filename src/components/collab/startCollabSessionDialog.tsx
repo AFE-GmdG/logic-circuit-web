@@ -12,6 +12,7 @@ import type { CollabSessionError } from "../../utils/collabIceConfig";
 import { loadCollabDisplayName } from "../../utils/collabStorage";
 import { loadSidecarBaseUrl } from "../../utils/sidecarStorage";
 
+import DialogHelpButton from "../app/dialogHelpButton";
 import { OPEN_OPTIONS_DIALOG_EVENT } from "../app/optionsDialog";
 import { OPEN_PRIVACY_DIALOG_EVENT } from "../app/privacyDialog";
 
@@ -193,6 +194,7 @@ const StartCollabSessionDialog = styled(({
           <h2 id="collab-start-dialog-title" className="dialog-title">
             {t("collabStartDialog.title")}
           </h2>
+          <DialogHelpButton topicPath="collaboration/webrtc-collaboration" />
           <button
             type="button"
             className="close-btn"

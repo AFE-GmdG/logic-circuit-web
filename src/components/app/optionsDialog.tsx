@@ -526,7 +526,16 @@ const OptionsDialog = styled(({
       <form className="modal-card" onSubmit={handleSubmit}>
         <div className="modal-header">
           <h2 id="options-dialog-title" className="modal-title">{t("dialog.options.title")}</h2>
-          <DialogHelpButton topicPath="editor/interface" anchor="options" />
+          <DialogHelpButton
+            topicPath={
+              activeTab === "collab"
+                ? "collaboration/webrtc-collaboration"
+                : activeTab === "sidecar"
+                  ? "collaboration/mcp-and-sidecar"
+                  : "editor/interface"
+            }
+            anchor={activeTab === "collab" || activeTab === "sidecar" ? undefined : "options"}
+          />
           <button
             type="button"
             className="close-btn"

@@ -2,7 +2,21 @@
 
 [← Zurück zur Übersicht](intro.md) • [📋 Zum Scrum-Board](scrum-board.md)
 
-Dieses Dokument fasst die abgeschlossenen User Stories, technischen Arbeitspakete und behobenen Fehlerberichte der Haupt- und Feature-Releases von **Logic Circuit Web** thematisch zusammen (`Release 1.3.3`, `Release 1.3.2`, `Release 1.3.1`, `Release 1.3.0`, `Release 1.2.0`, `Release 1.1.0` sowie `Release 1.0.0`). Die ursprünglichen Einzeldateien der ersten Produktversion wurden im Rahmen von `US-023` (`T-064`) zugunsten einer kompakten, kontextschonenden Projektdokumentation konsolidiert.
+Dieses Dokument fasst die abgeschlossenen User Stories, technischen Arbeitspakete und behobenen Fehlerberichte der Haupt- und Feature-Releases von **Logic Circuit Web** thematisch zusammen (`Release 1.3.4`, `Release 1.3.3`, `Release 1.3.2`, `Release 1.3.1`, `Release 1.3.0`, `Release 1.2.0`, `Release 1.1.0` sowie `Release 1.0.0`). Die ursprünglichen Einzeldateien der ersten Produktversion wurden im Rahmen von `US-023` (`T-064`) zugunsten einer kompakten, kontextschonenden Projektdokumentation konsolidiert.
+
+---
+
+## Release 1.3.4 – Benutzerhandbuch: WebRTC-Kollaboration, Streamable-HTTP-MCP & KI-Workflows
+
+Im Patch-/Feature-Release **1.3.4** wurde das zweisprachige Benutzerhandbuch (`help.html`) um die neue Kategorie **Kollaboration & KI (MCP)** inklusive kontextsensitiver Dialoghilfe erweitert (`US-038` inklusive `T-125` bis `T-127`):
+
+- **WebRTC-Echtzeit-Kollaboration (`T-125`):**
+  - Zweisprachiges Handbuchkapitel (`collaboration/webrtc-collaboration.md`) zu P2P-Architektur und In-Memory-Signaling-Relay, 5-Minuten-Hash-Einladungslinks, Rollenmodell (*Host*, *Kollaborateur*, *Gast* inkl. lokaler Bibliothek), Teilnehmer-Panel, Namensmoderation/Namenssperre, „Hand heben“, Host-Handover, Soft-Locks, benutzerbezogenem Undo/Redo, Live-Präsenz/Cursor/Folgen, seiteneffektfreier lokaler Snapshot-Simulation mit Delta-Nachzug, DSGVO-/STUN-/Sidecar-Hinweisen sowie explizitem Hinweis auf externe Kommunikation (ohne Webcam/Mikro/Chat).
+- **Streamable-HTTP-MCP & BYO SideCar (`T-126`):**
+  - Zweisprachiges Handbuchkapitel (`collaboration/mcp-and-sidecar.md`) zum lokalen Vite-Dev-Vorrang (`/mcp`), Download und Start des eigenständigen Sidecar-ZIPs (Node.js 22+ & Docker/Compose), `.env`-Konfiguration und GitHub-Pages-CORS, Mixed-Content-Regel (`http://localhost:3001` vs. `https://...`), `SharedWorker`-Tab-Auswahl, `set_remote_session`-Pairing sowie kopierbaren Konfigurations-Snippets für Claude Code, Cursor, VS Code und Antigravity.
+- **MCP-Tool-Referenz, KI-Workflows & Kontexthilfe (`T-127`):**
+  - Zweisprachiges Handbuchkapitel (`collaboration/mcp-tools-and-prompts.md`) mit vollständiger Referenz aller 17 MCP-Tools aus `toolDefinitions.json` plus `set_remote_session`, lockeren Alltags-Prompts sowie strukturierten Prompt-Workflows inklusive Warnung zu Tokenverbrauch und möglichen KI-Anbieterkosten.
+  - Querverweise in `getting-started/overview.md`, `reference/tools.md` und `reference/glossary.md` (`BYO SideCar`, `STUN / ICE`), Verdrahtung der `?`-/`F1`-Kontexthilfe in `OptionsDialog`, `SidecarDownloadDialog`, `StartCollabSessionDialog` und `JoinCollabSessionDialog` sowie automatisierte Prüfung aller MCP-Tool-Namen in `helpContentIntegrity.test.ts`.
 
 ---
 
