@@ -53,6 +53,7 @@ import { getParticipantContrastTextColor } from "../../utils/collabParticipantCo
 import { GRID_SIZE } from "../../utils/coordinateSystem";
 import { keyboardEventToWpfKeyCode } from "../../utils/keyGesture";
 
+import type { QuestMarker } from "../../help/quests/questTypes";
 import SymbolRenderer, { getSubCircuitShapePath } from "../symbols/symbolRenderer";
 
 export const CLEANUP_DIM_OPACITY = 0.25;
@@ -105,6 +106,7 @@ type CircuitSymbolViewProps = React.ComponentPropsWithoutRef<"g"> & {
   foreignLock?: CollabSoftLockEntry | null;
   foreignLockColor?: string;
   foreignSelections?: ReadonlyArray<CollabRemoteSelectionOwner>;
+  questMarker?: QuestMarker | null;
   isReadOnly?: boolean;
   onSymbolPointerDown?: (event: React.PointerEvent<SVGGElement>, symbol: CircuitSymbol) => void;
   onSymbolDoubleClick?: (event: React.MouseEvent<SVGGElement>, symbol: CircuitSymbol) => void;
@@ -609,6 +611,7 @@ const CircuitSymbolView = styled(({
   foreignLock = null,
   foreignLockColor,
   foreignSelections,
+  questMarker = null,
   isReadOnly = false,
   onSymbolPointerDown,
   onSymbolDoubleClick,
@@ -683,9 +686,20 @@ const CircuitSymbolView = styled(({
   const baseWithCleanUp = isCleanUpDimmed
     ? `${baseTooltipText}\n${t("canvas.symbol.unusedTooltip")}`
     : baseTooltipText;
-  const tooltipText = foreignLock
-    ? `${baseWithCleanUp}\n🔒 ${t("collabSync.lockedByTooltip", { name: foreignLock.ownerDisplayName })}`
+  const baseWithQuest = questMarker
+    ? `${baseWithCleanUp}\n🔒 ${t("canvas.contextMenu.questLocked")}`
     : baseWithCleanUp;
+  const tooltipText = foreignLock
+    ? `${baseWithQuest}\n🔒 ${t("collabSync.lockedByTooltip", { name: foreignLock.ownerDisplayName })}`
+    : baseWithQuest;
+
+  const questFrameColor = questMarker
+    ? questMarker.role === "in"
+      ? "var(--color-quest-in)"
+      : questMarker.role === "out"
+        ? "var(--color-quest-out)"
+        : "var(--color-quest-lock)"
+    : undefined;
 
   const {
     displayValue,
@@ -835,6 +849,38 @@ const CircuitSymbolView = styled(({
           rx={selectionRx + 2}
           className="ai-highlight-box"
         />
+      )}
+
+      {/* Fixierungs-Rahmen und Schloss-Indikator für @quest:-markierte Bauteile */}
+      {!isPreview && questMarker && questFrameColor && (
+        <g className="quest-lock-frame" data-quest-role={questMarker.role}>
+          <rect
+            x={-selectionPadding - 1}
+            y={-selectionPadding - 1}
+            width={pixelWidth + (selectionPadding + 1) * 2}
+            height={pixelHeight + (selectionPadding + 1) * 2}
+            rx={selectionRx + 1}
+            className="quest-lock-box"
+            style={{ stroke: questFrameColor }}
+          />
+          <rect
+            x={pixelWidth - 11}
+            y={-8}
+            width={14}
+            height={14}
+            rx={3}
+            className="quest-lock-badge"
+            style={{ fill: questFrameColor }}
+          />
+          <text
+            x={pixelWidth - 4}
+            y={2}
+            textAnchor="middle"
+            className="quest-lock-badge-text"
+          >
+            🔒
+          </text>
+        </g>
       )}
 
       {/* Soft-Lock-Markierung eines anderen Teilnehmers in dessen lokaler Teilnehmerfarbe */}
@@ -1244,6 +1290,7 @@ const CircuitSymbolView = styled(({
       {!effectiveIsSimulating &&
         !isPreview &&
         !foreignLock &&
+        !questMarker &&
         !isReadOnly &&
         isSelected &&
         isOnlySelected &&
@@ -1423,6 +1470,24 @@ const CircuitSymbolView = styled(({
     fill: "var(--color-bg-base)",
     stroke: "var(--color-accent-primary)",
     strokeWidth: 1.2,
+  },
+
+  "& .quest-lock-box": {
+    fill: "none",
+    strokeWidth: 1.75,
+    strokeDasharray: "4 2",
+    pointerEvents: "none",
+  },
+
+  "& .quest-lock-badge": {
+    stroke: "var(--color-bg-base)",
+    strokeWidth: 1,
+    pointerEvents: "none",
+  },
+
+  "& .quest-lock-badge-text": {
+    fontSize: "8px",
+    pointerEvents: "none",
   },
 
   "& .sensor-live-input": {

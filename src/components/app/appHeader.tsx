@@ -49,6 +49,7 @@ import ExportHdlDialog from "./exportHdlDialog";
 import ExportImageDialog from "./exportImageDialog";
 import HelpDialog from "./helpDialog";
 import MainMenu from "./mainMenu";
+import OpenExternalQuestDialog from "./openExternalQuestDialog";
 import OptionsDialog, { OPEN_OPTIONS_DIALOG_EVENT, type OptionsDialogTab } from "./optionsDialog";
 import OscilloscopeDialog from "./oscilloscopeDialog";
 import PrivacyDialog, { OPEN_PRIVACY_DIALOG_EVENT } from "./privacyDialog";
@@ -98,6 +99,7 @@ const AppHeader = styled(({ oscilloscopeOpenRequest = 0, ...other }: AppHeaderPr
   const [isJoinCollabOpen, setIsJoinCollabOpen] = React.useState(false);
   const [isPrivacyOpen, setIsPrivacyOpen] = React.useState(false);
   const [isHelpOpen, setIsHelpOpen] = React.useState(false);
+  const [isExternalQuestDialogOpen, setIsExternalQuestDialogOpen] = React.useState(false);
   const [isUsageOpen, setIsUsageOpen] = React.useState(false);
   const [isReportOpen, setIsReportOpen] = React.useState(false);
   const [isTruthTableOpen, setIsTruthTableOpen] = React.useState(false);
@@ -1209,6 +1211,7 @@ const AppHeader = styled(({ oscilloscopeOpenRequest = 0, ...other }: AppHeaderPr
         onOpenPrivacy={() => setIsPrivacyOpen(true)}
         onOpenHelp={() => setIsHelpOpen(true)}
         onOpenOnlineHelp={() => openContextualHelp("default")}
+        onOpenExternalQuest={() => setIsExternalQuestDialogOpen(true)}
         onOpenByoSidecar={() => setOptionsTab("sidecar")}
         onOpenSidecarDownload={() => setIsSidecarDownloadOpen(true)}
         isCollabDisabled={collabContext?.isDisabled}
@@ -1382,6 +1385,12 @@ const AppHeader = styled(({ oscilloscopeOpenRequest = 0, ...other }: AppHeaderPr
           setOptionsTab("sidecar");
         }}
         onClose={() => setIsSidecarDownloadOpen(false)}
+      />
+
+      {/* Externes Quest-Paket öffnen (T-133) */}
+      <OpenExternalQuestDialog
+        isOpen={isExternalQuestDialogOpen}
+        onClose={() => setIsExternalQuestDialogOpen(false)}
       />
 
       {/* Kollaborations-Start- und Beitrittsdialog (T-096 / T-097) */}

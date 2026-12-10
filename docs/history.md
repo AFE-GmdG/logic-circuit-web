@@ -2,7 +2,26 @@
 
 [← Zurück zur Übersicht](intro.md) • [📋 Zum Scrum-Board](scrum-board.md)
 
-Dieses Dokument fasst die abgeschlossenen User Stories, technischen Arbeitspakete und behobenen Fehlerberichte der Haupt- und Feature-Releases von **Logic Circuit Web** thematisch zusammen (`Release 1.3.4`, `Release 1.3.3`, `Release 1.3.2`, `Release 1.3.1`, `Release 1.3.0`, `Release 1.2.0`, `Release 1.1.0` sowie `Release 1.0.0`). Die ursprünglichen Einzeldateien der ersten Produktversion wurden im Rahmen von `US-023` (`T-064`) zugunsten einer kompakten, kontextschonenden Projektdokumentation konsolidiert.
+Dieses Dokument fasst die abgeschlossenen User Stories, technischen Arbeitspakete und behobenen Fehlerberichte der Haupt- und Feature-Releases von **Logic Circuit Web** thematisch zusammen (`Release 1.4.0`, `Release 1.3.4`, `Release 1.3.3`, `Release 1.3.2`, `Release 1.3.1`, `Release 1.3.0`, `Release 1.2.0`, `Release 1.1.0` sowie `Release 1.0.0`). Die ursprünglichen Einzeldateien der ersten Produktversion wurden im Rahmen von `US-023` (`T-064`) zugunsten einer kompakten, kontextschonenden Projektdokumentation konsolidiert.
+
+---
+
+## Release 1.4.0 – Interaktive Schaltungs-Quests, Externe Aufgabenpakete & Lösungs-Export
+
+Im Minor-Release **1.4.0** wurde die Online-Hilfe (`help.html`) um eine vollständige Plattform für interaktive, automatisch geprüfte Schaltungs-Quests inklusive externer Übungspakete, `localStorage`-Arbeitsständen und manipulationssicherem Lösungs-ZIP-Export/-Import erweitert (`US-039` inklusive `T-128` bis `T-134`):
+
+- **Quest-Datenmodell, Evaluator-Engine & Fortschritts-Speicher (`T-128`):**
+  - Deklaratives `.quest.json`-Schema (`questTypes.ts`, `questLoader.ts`), `@quest:`-Marker-Parser (`questMarkers.ts`) für `@quest:in:<name>`, `@quest:out:<name>[:<bitWidth>]` und `@quest:lock`, clientseitige Evaluations-Engine (`questEvaluator.ts`) auf einem In-Memory-Klon mit virtuellem Pin-Ersatz für kombinatorische Testvektoren, `validators`-Ausdrücke und sequenzielle Takt-Sequenzen sowie `localStorage`-Fortschrittsspeicherung (`questProgress.ts`).
+- **Gesperrte Schnittstellen-Pins im Sandbox-Editor (`T-129`):**
+  - Schutz aller markierten Schnittstellen-Bauteile im Quest-Modus gegen Verschieben, Löschen, Ausschneiden, Drehen und Umbenennen bei weiterhin freier Verdrahtung und Live-Bedienbarkeit inklusive farbigem Fixierungs-Rahmen und Schloss-Indikator.
+- **Quest-UI, Fokus-Modus & Gamification (`T-130`):**
+  - `circuit-quest`- und `quest-overview`-Markdown-Plugins (`circuitQuestPlugin.tsx`, `questOverviewPlugin.tsx`), `QuestTestRunnerPanel` mit Gegenbeispiel-Tabelle (*Erwartet vs. Ist*), Effizienz-Par-Sternen und aufklappbaren Stufen-Hinweisen (`QuestHintsAccordion`) sowie Vollbild-/Fokus-Modus mit `Esc`-Abbruch in `CircuitSandboxView`.
+- **12-Quest-Katalog & Integritäts-/Lösbarkeitstests (`T-131`, `T-132`):**
+  - Zweisprachige (DE/EN) Quest-Übersicht und 12 Aufgaben in vier Schwierigkeitsstufen (von *Sicherheits-Verriegelung* und *XOR aus Grundgattern* über *Volladdierer* und *NAND-Only-Challenge* bis zu *4-Bit-ALU* und *Modulo-3-Zähler*) sowie automatisierte Integritäts- und Lösbarkeitstests (`questCatalog.test.ts`, `questSolvability.test.ts`).
+- **Externe Quests (Ordner/ZIP) & Authoring-Anleitung (`T-133`):**
+  - Menüeintrag *„Externes Quest öffnen…“* im Haupteditor zum Laden lokaler Ordner, Einzelfiles oder ZIP-Archive (`zipReader.ts`, `externalQuestPackage.ts`) per Same-Origin-Handoff (`help.html?externalQuest=<token>`) inklusive deterministischer SHA-256-Hashes (`questHash.ts`) und zweisprachiger Authoring-Anleitung (`quests/authoring.md`).
+- **Arbeitsstände (`localStorage`) & Lösungs-ZIP-Export/-Import (`T-134`):**
+  - Abhängigkeitsfreier Pure-TS-ZIP-Writer (`zipWriter.ts`), sprachunabhängiger `questHash` für eingebaute und externe Quests, automatisches Speichern/Wiederherstellen bearbeiteter Schaltungen in `localStorage` (`questWorkState.ts`) sowie Export/Import von Lösungs-ZIPs (`questSubmissionArchive.ts`, `QuestSubmissionPanel`) mit `packageHash`-/`questHash`-Verifikation, getrenntem Prüfmodus für Lehrpersonen (*„Alle Lösungen prüfen“*) und Übernahme-Modus zum Weiterarbeiten.
 
 ---
 

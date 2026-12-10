@@ -1,0 +1,37 @@
+{
+  "id": "xor-from-basics",
+  "difficulty": "beginner",
+  "title": {
+    "de": "XOR aus Grundgattern",
+    "en": "XOR from Basic Gates"
+  },
+  "summary": {
+    "de": "Baue ein exklusives ODER (XOR) ausschließlich aus AND-, OR- und NOT-Gattern.",
+    "en": "Build an exclusive OR (XOR) using only AND, OR, and NOT gates."
+  },
+  "starterSrc": "lcweb/quests/xor-from-basics.lcweb",
+  "palette": ["not", "and", "or"],
+  "constraints": {
+    "allowedGates": ["not", "and", "or"],
+    "parGates": 5
+  },
+  "hints": [
+    {
+      "de": "XOR bedeutet: Entweder ist A=1 und B=0, oder A=0 und B=1. Das lässt sich direkt als (A AND NOT B) OR (NOT A AND B) ausdrücken.",
+      "en": "XOR means either A=1 and B=0, or A=0 and B=1. This maps directly to (A AND NOT B) OR (NOT A AND B)."
+    },
+    {
+      "de": "Mit 2 NOT-, 2 AND- und 1 OR-Gatter erreichst du genau das Par-Limit von 5 Gattern.",
+      "en": "Using 2 NOT gates, 2 AND gates, and 1 OR gate hits the exact par limit of 5 gates."
+    }
+  ],
+  "tests": {
+    "mode": "combinational",
+    "vectors": [
+      { "label": "0 ^ 0", "inputs": { "A": 0, "B": 0 }, "expected": { "Y": 0 } },
+      { "label": "0 ^ 1", "inputs": { "A": 0, "B": 1 }, "expected": { "Y": 1 } },
+      { "label": "1 ^ 0", "inputs": { "A": 1, "B": 0 }, "expected": { "Y": 1 } },
+      { "label": "1 ^ 1", "inputs": { "A": 1, "B": 1 }, "expected": { "Y": 0 } }
+    ]
+  }
+}

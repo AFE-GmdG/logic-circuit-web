@@ -48,3 +48,4 @@ caption: Internal view of the "Full Adder" subcircuit and its interface pins
 ## Next Steps
 
 - In the next chapter, [Sequential Logic & Counters](./sequential-logic.md), you will combine `Half Adder` and `D Flip-Flop` subcircuits into a 4-bit binary counter.
+- **Try it yourself:** Put modular subcircuits to work in the master quest [4-Bit ALU (ADD / XOR)](../quests/alu-4bit.md).

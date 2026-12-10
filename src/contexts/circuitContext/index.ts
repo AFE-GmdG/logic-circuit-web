@@ -59,6 +59,8 @@ export type CircuitCollabSyncBridge = {
 
 type CircuitContextType = {
   isSandbox?: boolean;
+  isQuestMode?: boolean;
+  isSymbolQuestLocked?: (symbolId: string) => boolean;
   sandboxInstanceId?: string;
   project: CircuitProject;
   setProject: React.Dispatch<React.SetStateAction<CircuitProject>>;

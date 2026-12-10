@@ -1,0 +1,37 @@
+{
+  "id": "nand-only-xor",
+  "difficulty": "pro",
+  "title": {
+    "de": "NAND-Only-Challenge: XOR",
+    "en": "NAND-Only Challenge: XOR"
+  },
+  "summary": {
+    "de": "Baue ein XOR-Gatter ausschließlich aus NAND-Gattern (Par: maximal 4 NANDs).",
+    "en": "Build an XOR gate using only NAND gates (Par: at most 4 NANDs)."
+  },
+  "starterSrc": "lcweb/quests/nand-only-xor.lcweb",
+  "palette": ["nand"],
+  "constraints": {
+    "allowedGates": ["nand"],
+    "parGates": 4
+  },
+  "hints": [
+    {
+      "de": "Beginne mit einem ersten NAND-Gatter N1 = A NAND B. Dieses gemeinsame Zwischensignal spart Gatter ein.",
+      "en": "Start with a shared first NAND gate N1 = A NAND B to save gates."
+    },
+    {
+      "de": "Berechne N2 = A NAND N1 und N3 = B NAND N1, und fasse beide im vierten Gatter N4 = N2 NAND N3 zusammen.",
+      "en": "Compute N2 = A NAND N1 and N3 = B NAND N1, then combine both in a fourth gate N4 = N2 NAND N3."
+    }
+  ],
+  "tests": {
+    "mode": "combinational",
+    "vectors": [
+      { "label": "0 ^ 0", "inputs": { "A": 0, "B": 0 }, "expected": { "Y": 0 } },
+      { "label": "0 ^ 1", "inputs": { "A": 0, "B": 1 }, "expected": { "Y": 1 } },
+      { "label": "1 ^ 0", "inputs": { "A": 1, "B": 0 }, "expected": { "Y": 1 } },
+      { "label": "1 ^ 1", "inputs": { "A": 1, "B": 1 }, "expected": { "Y": 0 } }
+    ]
+  }
+}

@@ -161,6 +161,127 @@
       ]
     },
     {
+      "id": "quests",
+      "title": {
+        "de": "Schaltungs-Quests",
+        "en": "Circuit Quests"
+      },
+      "children": [
+        {
+          "id": "quests-overview",
+          "title": {
+            "de": "Quest-Übersicht",
+            "en": "Quest Overview"
+          },
+          "path": "quests/overview"
+        },
+        {
+          "id": "quest-safety-interlock",
+          "title": {
+            "de": "Sicherheits-Verriegelung",
+            "en": "Safety Interlock"
+          },
+          "path": "quests/safety-interlock"
+        },
+        {
+          "id": "quest-xor-from-basics",
+          "title": {
+            "de": "XOR aus Grundgattern",
+            "en": "XOR from Basic Gates"
+          },
+          "path": "quests/xor-from-basics"
+        },
+        {
+          "id": "quest-mux-2to1",
+          "title": {
+            "de": "2-zu-1-Multiplexer",
+            "en": "2-to-1 Multiplexer"
+          },
+          "path": "quests/mux-2to1"
+        },
+        {
+          "id": "quest-half-adder",
+          "title": {
+            "de": "Halbaddierer",
+            "en": "Half Adder"
+          },
+          "path": "quests/half-adder"
+        },
+        {
+          "id": "quest-full-adder",
+          "title": {
+            "de": "Volladdierer",
+            "en": "Full Adder"
+          },
+          "path": "quests/full-adder"
+        },
+        {
+          "id": "quest-majority-3bit",
+          "title": {
+            "de": "Mehrheitsentscheid (3-Bit Majority)",
+            "en": "3-Bit Majority Vote"
+          },
+          "path": "quests/majority-3bit"
+        },
+        {
+          "id": "quest-comparator-2bit",
+          "title": {
+            "de": "2-Bit-Vergleicher (A == B)",
+            "en": "2-Bit Comparator (A == B)"
+          },
+          "path": "quests/comparator-2bit"
+        },
+        {
+          "id": "quest-nand-only-xor",
+          "title": {
+            "de": "NAND-Only-Challenge: XOR",
+            "en": "NAND-Only Challenge: XOR"
+          },
+          "path": "quests/nand-only-xor"
+        },
+        {
+          "id": "quest-decoder-2to4-enable",
+          "title": {
+            "de": "2-zu-4-Decoder mit Enable",
+            "en": "2-to-4 Decoder with Enable"
+          },
+          "path": "quests/decoder-2to4-enable"
+        },
+        {
+          "id": "quest-rising-edge-detector",
+          "title": {
+            "de": "Flankendetektor (Rising Edge)",
+            "en": "Rising Edge Detector"
+          },
+          "path": "quests/rising-edge-detector"
+        },
+        {
+          "id": "quest-alu-4bit",
+          "title": {
+            "de": "4-Bit-ALU (ADD / XOR)",
+            "en": "4-Bit ALU (ADD / XOR)"
+          },
+          "path": "quests/alu-4bit"
+        },
+        {
+          "id": "quest-mod3-counter",
+          "title": {
+            "de": "Modulo-3-Zähler mit Reset",
+            "en": "Modulo-3 Counter with Reset"
+          },
+          "path": "quests/mod3-counter"
+        },
+        {
+          "id": "quests-authoring",
+          "title": {
+            "de": "Eigene Quests erstellen",
+            "en": "Create Custom Quests"
+          },
+          "path": "quests/authoring"
+        }
+      ]
+    },
+    {
       "id": "analysis",
       "title": {
         "de": "Analyse, Simulation & Export",

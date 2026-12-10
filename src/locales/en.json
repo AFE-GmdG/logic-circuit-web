@@ -224,6 +224,8 @@
       "viewOptionsTooltip": "Configure startup behavior, default clock frequency, and project directories",
       "helpManual": "User Manual / Online Help",
       "helpManualTooltip": "Opens the full user manual in a new tab (F1)",
+      "helpOpenExternalQuest": "Open External Quest...",
+      "helpOpenExternalQuestTooltip": "Load a local quest package (folder, individual files, or ZIP archive) in the interactive help",
       "helpPrivacy": "Privacy (GDPR)...",
       "helpPrivacyTooltip": "Information about data processing, hosting, and controller",
       "helpShortcuts": "Keyboard Shortcuts & About Logic Circuit Web...",
@@ -1160,6 +1162,7 @@
       "selectConductor": "Select entire wire / net",
       "splitWire": "Split wire here",
       "splitWireTooltip": "Only available on the interior of a wire segment",
+      "questLocked": "Quest interface (locked)",
       "shortcutCut": "Ctrl+X",
       "shortcutCopy": "Ctrl+C",
       "shortcutPaste": "Ctrl+V",
@@ -1753,5 +1756,21 @@
     "localCopyTitle": "Unrestricted Local Continuation",
     "localCopyBody": "Your current project state remains available as an independent local copy that you can continue editing and saving freely (no automatic backporting).",
     "okButton": "Got it"
+  },
+  "externalQuestDialog": {
+    "title": "Open External Quest",
+    "description": "Open a local quest or a complete worksheet as a folder, individual files (.md, .quest.json, .lcweb), or ZIP archive. All files stay local in your browser.",
+    "dropHint": "Drop a ZIP archive (.zip / .lcquest.zip) here or choose a source:",
+    "pickZip": "Choose ZIP File...",
+    "pickFolder": "Choose Folder...",
+    "pickFiles": "Choose Files...",
+    "selectedSource": "Selected source",
+    "parsing": "Validating quest package...",
+    "validationErrorTitle": "Invalid quest package",
+    "packageHash": "Pack Hash",
+    "storeError": "Failed to store the quest package in browser storage.",
+    "openGuide": "Guide: Custom Quests",
+    "openQuest": "Open Quest",
+    "openPack": "Open Quest Pack"
   }
 }

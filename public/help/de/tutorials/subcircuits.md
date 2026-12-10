@@ -48,3 +48,4 @@ caption: Innenansicht der Subschaltung „Full Adder“ mit ihren Schnittstellen
 ## Nächste Schritte
 
 - Im nächsten Kapitel [Sequenzielle Logik & Zähler](./sequential-logic.md) verbindest du `Half Adder` und `D-Flip-Flop` zu einem 4-Bit-Binärzähler.
+- **Selbst ausprobieren:** Wende dein Wissen über Subschaltungen in der Meister-Quest [4-Bit-ALU (ADD / XOR)](../quests/alu-4bit.md) an.

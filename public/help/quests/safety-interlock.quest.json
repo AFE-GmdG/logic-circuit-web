@@ -1,0 +1,52 @@
+{
+  "id": "safety-interlock",
+  "difficulty": "beginner",
+  "title": {
+    "de": "Sicherheits-Verriegelung",
+    "en": "Safety Interlock"
+  },
+  "summary": {
+    "de": "Der Motor darf nur anlaufen, wenn Start aktiv ist und der Not-Aus (Stop) nicht betätigt wurde.",
+    "en": "The motor may only run when Start is active and the emergency Stop is not engaged."
+  },
+  "starterSrc": "lcweb/quests/safety-interlock.lcweb",
+  "palette": ["not", "and", "or"],
+  "constraints": {
+    "parGates": 2
+  },
+  "hints": [
+    {
+      "de": "Invertiere zunächst das Signal des Stop-Schalters mit einem NOT-Gatter, sodass ein nicht betätigter Stop-Schalter (0) zu einer 1 wird.",
+      "en": "First invert the Stop switch signal using a NOT gate so that an inactive Stop (0) becomes 1."
+    },
+    {
+      "de": "Verknüpfe anschließend Start und das invertierte Stop-Signal über ein AND-Gatter und verbinde dessen Ausgang mit der grünen Motor-LED.",
+      "en": "Then combine Start and the inverted Stop signal with an AND gate and wire its output to the green Motor LED."
+    }
+  ],
+  "tests": {
+    "mode": "combinational",
+    "vectors": [
+      {
+        "label": "Aus (Start=0, Stop=0)",
+        "inputs": { "Start": 0, "Stop": 0 },
+        "expected": { "Motor": 0 }
+      },
+      {
+        "label": "Not-Aus (Start=0, Stop=1)",
+        "inputs": { "Start": 0, "Stop": 1 },
+        "expected": { "Motor": 0 }
+      },
+      {
+        "label": "Freigabe (Start=1, Stop=0)",
+        "inputs": { "Start": 1, "Stop": 0 },
+        "expected": { "Motor": 1 }
+      },
+      {
+        "label": "Stop hat Vorrang (Start=1, Stop=1)",
+        "inputs": { "Start": 1, "Stop": 1 },
+        "expected": { "Motor": 0 }
+      }
+    ]
+  }
+}

@@ -1,9 +1,11 @@
 import type React from "react";
 
 import type { HelpLanguage } from "../types";
+import CircuitQuestPlugin from "./circuitQuestPlugin";
 import CircuitSandboxPlugin from "./circuitSandboxPlugin";
 import CircuitSymbolPlugin from "./circuitSymbolPlugin";
 import MermaidPlugin from "./mermaidPlugin";
+import QuestOverviewPlugin from "./questOverviewPlugin";
 import TruthTablePlaygroundPlugin from "./truthTablePlaygroundPlugin";
 
 export type MarkdownPluginProps = {
@@ -87,4 +89,6 @@ export function parsePluginParams(rawContent: string): Record<string, string> {
 registerMarkdownPlugin("mermaid", MermaidPlugin);
 registerMarkdownPlugin("circuit-symbol", CircuitSymbolPlugin);
 registerMarkdownPlugin("circuit-sandbox", CircuitSandboxPlugin);
+registerMarkdownPlugin("circuit-quest", CircuitQuestPlugin);
+registerMarkdownPlugin("quest-overview", QuestOverviewPlugin);
 registerMarkdownPlugin("truth-table-playground", TruthTablePlaygroundPlugin);

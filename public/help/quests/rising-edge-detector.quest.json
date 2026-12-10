@@ -1,0 +1,73 @@
+{
+  "id": "rising-edge-detector",
+  "difficulty": "pro",
+  "title": {
+    "de": "Flankendetektor (Rising Edge)",
+    "en": "Rising Edge Detector"
+  },
+  "summary": {
+    "de": "Erzeuge an Pulse genau dann eine 1, wenn In von 0 auf 1 gewechselt hat, bis die nächste Taktflanke an Clk den neuen Zustand übernimmt.",
+    "en": "Output Pulse=1 only when In transitions from 0 to 1, until the next rising Clk edge latches the new state."
+  },
+  "starterSrc": "lcweb/quests/rising-edge-detector.lcweb",
+  "palette": ["not", "and", "or", "nand"],
+  "constraints": {
+    "parGates": 1
+  },
+  "hints": [
+    {
+      "de": "Das D-Flip-Flop speichert den vorherigen Zustand von In: Verbinde In mit D und Clk mit dem Takteingang des Flip-Flops.",
+      "en": "The D flip-flop stores the previous state of In: connect In to D and Clk to the flip-flop clock input."
+    },
+    {
+      "de": "Eine steigende Flanke liegt genau dann vor, wenn aktuell In=1 ist und der gespeicherte Ausgang Q noch 0 (bzw. ¬Q=1) ist: Pulse = In AND ¬Q.",
+      "en": "A rising edge occurs precisely when In=1 while the stored output Q is still 0 (i.e. ¬Q=1): Pulse = In AND ¬Q."
+    }
+  ],
+  "tests": {
+    "mode": "sequential",
+    "steps": [
+      {
+        "label": "Ruhezustand (In=0)",
+        "inputs": { "In": 0, "Clk": 0 },
+        "expected": { "Pulse": 0 }
+      },
+      {
+        "label": "Steigende Flanke In: 0 -> 1",
+        "inputs": { "In": 1, "Clk": 0 },
+        "expected": { "Pulse": 1 }
+      },
+      {
+        "label": "Taktflanke übernimmt In=1",
+        "inputs": { "In": 1 },
+        "clock": "Clk",
+        "ticks": 1,
+        "expected": { "Pulse": 0 }
+      },
+      {
+        "label": "In bleibt 1 (weiterer Takt)",
+        "inputs": { "In": 1 },
+        "clock": "Clk",
+        "ticks": 1,
+        "expected": { "Pulse": 0 }
+      },
+      {
+        "label": "In fällt auf 0 (vor Takt)",
+        "inputs": { "In": 0, "Clk": 0 },
+        "expected": { "Pulse": 0 }
+      },
+      {
+        "label": "Taktflanke übernimmt In=0",
+        "inputs": { "In": 0 },
+        "clock": "Clk",
+        "ticks": 1,
+        "expected": { "Pulse": 0 }
+      },
+      {
+        "label": "Zweite steigende Flanke In: 0 -> 1",
+        "inputs": { "In": 1, "Clk": 0 },
+        "expected": { "Pulse": 1 }
+      }
+    ]
+  }
+}

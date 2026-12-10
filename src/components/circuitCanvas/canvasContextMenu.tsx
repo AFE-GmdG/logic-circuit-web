@@ -26,6 +26,7 @@ export type CanvasContextMenuProps = Omit<React.ComponentPropsWithoutRef<"div">,
   canRotateSelection: boolean;
   isSimulating?: boolean;
   isReadOnly?: boolean;
+  isQuestLockedTarget?: boolean;
   lockedByDisplayName?: string | null;
   onClose: () => void;
   onCut: () => void;
@@ -97,6 +98,7 @@ export function buildCanvasContextMenuItems({
   canRotateSelection,
   isSimulating = false,
   isReadOnly = false,
+  isQuestLockedTarget = false,
   lockedByDisplayName = null,
   onCut,
   onCopy,
@@ -224,6 +226,26 @@ export function buildCanvasContextMenuItems({
 
   if (target.kind === "symbol") {
     const isSubCircuit = target.symbol.circuit.kind === "logicalCircuit";
+    if (isQuestLockedTarget) {
+      const questItems: ContextMenuItem[] = [
+        {
+          id: "ctx-quest-locked-info",
+          label: `🔒 ${t("canvas.contextMenu.questLocked")}`,
+          disabled: true,
+        },
+      ];
+      if (isSubCircuit && selectedCount <= 1) {
+        const subCircuit = target.symbol.circuit as LogicalCircuit;
+        questItems.push({
+          id: "ctx-open-subcircuit",
+          label: t("canvas.contextMenu.openSubCircuit"),
+          separatorBefore: true,
+          onSelect: () => onOpenSubCircuit(subCircuit.logicalCircuitId),
+        });
+      }
+      return questItems;
+    }
+
     const items: ContextMenuItem[] = [
       ...selectionCommonItems,
       {
@@ -317,6 +339,7 @@ const CanvasContextMenu = ({
   canRotateSelection,
   isSimulating = false,
   isReadOnly = false,
+  isQuestLockedTarget = false,
   lockedByDisplayName = null,
   onClose,
   onCut,
@@ -346,6 +369,7 @@ const CanvasContextMenu = ({
     canRotateSelection,
     isSimulating,
     isReadOnly,
+    isQuestLockedTarget,
     lockedByDisplayName,
     onCut,
     onCopy,

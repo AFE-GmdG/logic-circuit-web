@@ -40,9 +40,89 @@ export function resolveHelpImageSrc(rawSrc: string | undefined): string {
 }
 
 type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+type CalloutKind = "tip" | "info" | "warning" | "error";
 
 const HEADING_TAGS = new Set(["h1", "h2", "h3", "h4", "h5", "h6"]);
 const CUSTOM_HEADING_ID_REGEX = /\s*\{#([a-zA-Z0-9_-]+)\}\s*$/;
+const CALLOUT_PREFIX_REGEX = /^\s*\[!(TIP|INFO|NOTE|WARNING|IMPORTANT|ERROR|CAUTION)\](?:\r?\n|\s+|$)/i;
+
+const CALLOUT_LABELS: Record<HelpLanguage, Record<CalloutKind, string>> = {
+  de: {
+    tip: "Tipp",
+    info: "Hinweis",
+    warning: "Warnung",
+    error: "Achtung",
+  },
+  en: {
+    tip: "Tip",
+    info: "Info",
+    warning: "Warning",
+    error: "Error",
+  },
+};
+
+function mapCalloutTagToKind(rawTag: string): CalloutKind {
+  const upper = rawTag.toUpperCase();
+  if (upper === "TIP") {
+    return "tip";
+  }
+  if (upper === "WARNING" || upper === "IMPORTANT") {
+    return "warning";
+  }
+  if (upper === "ERROR" || upper === "CAUTION") {
+    return "error";
+  }
+  return "info";
+}
+
+function renderCalloutIcon(kind: CalloutKind): React.ReactNode {
+  const svgProps = {
+    viewBox: "0 0 16 16",
+    width: 16,
+    height: 16,
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.4,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
+
+  if (kind === "tip") {
+    return (
+      <svg {...svgProps}>
+        <path d="M6 12h4" />
+        <path d="M6.5 14h3" />
+        <path d="M5.5 10.5c-.2-.9-.9-1.6-1.4-2.3a4.2 4.2 0 1 1 7.8 0c-.5.7-1.2 1.4-1.4 2.3H5.5z" />
+      </svg>
+    );
+  }
+  if (kind === "warning") {
+    return (
+      <svg {...svgProps}>
+        <path d="M8 2.2L1.8 13.2h12.4L8 2.2z" />
+        <path d="M8 6.4v3.4" />
+        <circle cx="8" cy="11.6" r="0.6" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  if (kind === "error") {
+    return (
+      <svg {...svgProps}>
+        <path d="M5.2 1.8h5.6l3.4 3.4v5.6l-3.4 3.4H5.2L1.8 10.8V5.2l3.4-3.4z" />
+        <path d="M8 5.2v3.6" />
+        <circle cx="8" cy="11.2" r="0.6" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...svgProps}>
+      <circle cx="8" cy="8" r="6.2" />
+      <path d="M8 7.3v4" />
+      <circle cx="8" cy="4.9" r="0.6" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 type HastText = {
   type: "text";
@@ -78,6 +158,31 @@ function visitHastNodes(node: HastNode): void {
         textChild.value = textChild.value.slice(0, match.index).trimEnd();
         if (textChild.value.length === 0) {
           node.children.pop();
+        }
+      }
+    }
+  }
+
+  if (isHastElement(node) && node.tagName === "blockquote" && node.children.length > 0) {
+    const firstParagraphIndex = node.children.findIndex(
+      (child) => isHastElement(child) && child.tagName === "p",
+    );
+    if (firstParagraphIndex >= 0) {
+      const firstParagraph = node.children[firstParagraphIndex] as HastElement;
+      const firstChild = firstParagraph.children[0];
+      if (firstChild && firstChild.type === "text" && typeof (firstChild as HastText).value === "string") {
+        const textChild = firstChild as HastText;
+        const match = CALLOUT_PREFIX_REGEX.exec(textChild.value);
+        if (match) {
+          const kind = mapCalloutTagToKind(match[1]!);
+          node.properties = { ...node.properties, "data-callout": kind };
+          textChild.value = textChild.value.slice(match[0].length);
+          if (textChild.value.length === 0) {
+            firstParagraph.children.shift();
+          }
+          if (firstParagraph.children.length === 0) {
+            node.children.splice(firstParagraphIndex, 1);
+          }
         }
       }
     }
@@ -271,6 +376,26 @@ const MarkdownRenderer = styled(({
             <table>{children}</table>
           </div>
         ),
+        blockquote: ({ children, node }) => {
+          const rawCallout = node?.properties?.["data-callout"] ?? node?.properties?.dataCallout;
+          const calloutKind = typeof rawCallout === "string" && (
+            rawCallout === "tip" || rawCallout === "info" || rawCallout === "warning" || rawCallout === "error"
+          )
+            ? rawCallout
+            : null;
+          if (!calloutKind) {
+            return <blockquote>{children}</blockquote>;
+          }
+          return (
+            <blockquote className="md-callout" data-callout={calloutKind}>
+              <div className="md-callout-header">
+                {renderCalloutIcon(calloutKind)}
+                <span>{CALLOUT_LABELS[helpLanguage][calloutKind]}</span>
+              </div>
+              <div className="md-callout-body">{children}</div>
+            </blockquote>
+          );
+        },
       };
     },
     [
@@ -388,6 +513,63 @@ const MarkdownRenderer = styled(({
 
   "& blockquote > p:last-child": {
     marginBottom: 0,
+  },
+
+  "& > blockquote.md-callout": {
+    padding: "0.75rem 1rem",
+
+    "& > .md-callout-header": {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "0.4rem",
+      marginBottom: "0.35rem",
+      fontSize: "0.84rem",
+      fontWeight: 700,
+    },
+
+    "& > .md-callout-body > p:first-of-type": {
+      marginTop: 0,
+    },
+
+    "& > .md-callout-body > p:last-child": {
+      marginBottom: 0,
+    },
+
+    "&[data-callout='tip']": {
+      borderLeftColor: "var(--color-status-running)",
+      backgroundColor: "var(--color-success-bg)",
+
+      "& > .md-callout-header": {
+        color: "var(--color-status-running)",
+      },
+    },
+
+    "&[data-callout='info']": {
+      borderLeftColor: "var(--color-accent-primary)",
+      backgroundColor: "var(--color-info-bg)",
+
+      "& > .md-callout-header": {
+        color: "var(--color-accent-primary)",
+      },
+    },
+
+    "&[data-callout='warning']": {
+      borderLeftColor: "var(--color-library-accent)",
+      backgroundColor: "var(--color-library-bg)",
+
+      "& > .md-callout-header": {
+        color: "var(--color-library-accent)",
+      },
+    },
+
+    "&[data-callout='error']": {
+      borderLeftColor: "var(--color-status-stopped)",
+      backgroundColor: "var(--color-error-bg)",
+
+      "& > .md-callout-header": {
+        color: "var(--color-status-stopped)",
+      },
+    },
   },
 
   "& code": {

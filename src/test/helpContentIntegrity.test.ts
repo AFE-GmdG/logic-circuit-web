@@ -14,6 +14,9 @@ import { extractMarkdownHeadings } from "../help/helpSearchIndex";
 import { parseInlineCircuitSymbol, resolveCircuitSymbolSpec } from "../help/plugins/circuitSymbolParser";
 import { parsePluginParams } from "../help/plugins/pluginRegistry";
 import { parseTruthTablePlaygroundConfig } from "../help/plugins/truthTablePlaygroundPlugin";
+import { evaluateQuest } from "../help/quests/questEvaluator";
+import { validateQuestDefinition } from "../help/quests/questLoader";
+import { extractQuestMarkersFromCircuit } from "../help/quests/questMarkers";
 import type { HelpManifest } from "../help/types";
 
 const HELP_ROOT = path.resolve(process.cwd(), "public/help");
@@ -38,19 +41,36 @@ function extractFencedBlocks(markdown: string, targetLang: string): string[] {
   const blocks: string[] = [];
   const lines = markdown.split(/\r?\n/);
   let inTargetBlock = false;
+  let targetFenceLen = 3;
+  let outerFenceLen = 0;
   let current: string[] = [];
 
   for (const line of lines) {
     const trimmed = line.trim();
-    if (!inTargetBlock) {
-      if (trimmed === `\`\`\`${targetLang}`) {
-        inTargetBlock = true;
-        current = [];
+    const fenceMatch = /^(`{3,})(.*)$/.exec(trimmed);
+
+    if (outerFenceLen > 0) {
+      if (fenceMatch && fenceMatch[1].length >= outerFenceLen && !fenceMatch[2].trim()) {
+        outerFenceLen = 0;
       }
       continue;
     }
 
-    if (trimmed === "```") {
+    if (!inTargetBlock) {
+      if (fenceMatch) {
+        const lang = fenceMatch[2].trim();
+        if (lang === targetLang) {
+          inTargetBlock = true;
+          targetFenceLen = fenceMatch[1].length;
+          current = [];
+        } else if (fenceMatch[1].length >= 4 || lang.length > 0) {
+          outerFenceLen = fenceMatch[1].length;
+        }
+      }
+      continue;
+    }
+
+    if (fenceMatch && fenceMatch[1].length >= targetFenceLen && !fenceMatch[2].trim()) {
       blocks.push(current.join("\n"));
       inTargetBlock = false;
       current = [];
@@ -271,5 +291,99 @@ describe("Online Help Content Integrity (US-036 / T-120)", () => {
         ).toBe(true);
       }
     }
+  });
+
+  it("verifies all quest definitions, @quest markers, starter failures, and circuit-quest/quest-overview blocks", () => {
+    const questsDir = path.join(HELP_ROOT, "quests");
+    const questFiles = fs.readdirSync(questsDir).filter((name) => name.endsWith(".quest.json"));
+    expect(questFiles.length).toBeGreaterThanOrEqual(12);
+
+    for (const fileName of questFiles) {
+      const questPath = path.join(questsDir, fileName);
+      const rawQuest: unknown = JSON.parse(fs.readFileSync(questPath, "utf-8"));
+      const quest = validateQuestDefinition(rawQuest);
+
+      const starterPath = path.join(HELP_ROOT, quest.starterSrc);
+      expect(fs.existsSync(starterPath), `Missing starter circuit ${quest.starterSrc} for ${quest.id}`).toBe(true);
+
+      const project = parseProjectFileText(fs.readFileSync(starterPath, "utf-8")).project;
+      const targetId = resolveInitialCircuitId(project, quest.circuitId);
+      const circuit = project.logicalCircuits.find((lc) => lc.logicalCircuitId === targetId) ?? project.logicalCircuits[0];
+      expect(circuit, `Missing target circuit in ${quest.starterSrc}`).toBeDefined();
+
+      const markers = extractQuestMarkersFromCircuit(circuit!);
+      const inputPorts = new Set<string>();
+      const outputPorts = new Set<string>();
+      for (const marker of markers.values()) {
+        if (marker.role === "in") {
+          expect(inputPorts.has(marker.name), `Duplicate @quest:in:${marker.name} in ${quest.starterSrc}`).toBe(false);
+          inputPorts.add(marker.name);
+        } else if (marker.role === "out") {
+          expect(outputPorts.has(marker.name), `Duplicate @quest:out:${marker.name} in ${quest.starterSrc}`).toBe(false);
+          outputPorts.add(marker.name);
+        }
+      }
+
+      if (quest.tests.mode === "combinational" && quest.tests.vectors) {
+        for (const vec of quest.tests.vectors) {
+          for (const inName of Object.keys(vec.inputs)) {
+            expect(inputPorts.has(inName), `Missing @quest:in:${inName} in ${quest.starterSrc}`).toBe(true);
+          }
+          for (const outName of Object.keys(vec.expected)) {
+            expect(outputPorts.has(outName), `Missing @quest:out:${outName} in ${quest.starterSrc}`).toBe(true);
+          }
+        }
+      } else if (quest.tests.mode === "sequential") {
+        for (const step of quest.tests.steps) {
+          for (const inName of Object.keys(step.inputs)) {
+            expect(inputPorts.has(inName), `Missing @quest:in:${inName} in ${quest.starterSrc}`).toBe(true);
+          }
+          if (step.clock) {
+            expect(inputPorts.has(step.clock), `Missing @quest:in:${step.clock} in ${quest.starterSrc}`).toBe(true);
+          }
+          if (step.expected) {
+            for (const outName of Object.keys(step.expected)) {
+              expect(outputPorts.has(outName), `Missing @quest:out:${outName} in ${quest.starterSrc}`).toBe(true);
+            }
+          }
+        }
+      }
+
+      // Keine Starter-Schaltung darf die Quest bereits im Ausgangszustand bestehen
+      const starterEval = evaluateQuest(circuit!, quest, project);
+      expect(starterEval.passed, `Starter ${quest.id} must fail initially`).toBe(false);
+    }
+
+    // Alle circuit-quest- und quest-overview-Blöcke in DE und EN müssen gültig sein
+    let questBlockCount = 0;
+    for (const lang of ["de", "en"] as const) {
+      const mdFiles = collectMarkdownFiles(path.join(HELP_ROOT, lang));
+      for (const filePath of mdFiles) {
+        const markdown = fs.readFileSync(filePath, "utf-8");
+
+        for (const rawBlock of extractFencedBlocks(markdown, "circuit-quest")) {
+          const params = parsePluginParams(rawBlock);
+          expect(params.quest, `Missing quest param in ${filePath}`).toBeTruthy();
+          const questFile = path.join(HELP_ROOT, params.quest!);
+          expect(fs.existsSync(questFile), `Missing quest file ${params.quest} referenced in ${filePath}`).toBe(true);
+          questBlockCount += 1;
+        }
+
+        for (const rawBlock of extractFencedBlocks(markdown, "quest-overview")) {
+          const lines = rawBlock.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+          expect(lines.length).toBeGreaterThanOrEqual(12);
+          for (const line of lines) {
+            const [questRel, docRel] = line.split("|").map((s) => s.trim());
+            expect(fs.existsSync(path.join(HELP_ROOT, questRel!)), `Missing quest ${questRel} in ${filePath}`).toBe(true);
+            expect(
+              fs.existsSync(path.join(HELP_ROOT, lang, `${docRel}.md`)),
+              `Missing quest doc ${docRel}.md (${lang}) in ${filePath}`,
+            ).toBe(true);
+          }
+        }
+      }
+    }
+
+    expect(questBlockCount).toBeGreaterThanOrEqual(24);
   });
 });

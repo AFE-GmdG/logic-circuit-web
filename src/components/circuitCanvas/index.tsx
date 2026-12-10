@@ -109,6 +109,7 @@ import FloatingPasteLayer from "./floatingPasteLayer";
 import SelectionBox from "./selectionBox";
 import TextNoteModal from "./textNoteModal";
 import TextNoteView from "./textNoteView";
+import { isQuestLockedSymbol, parseQuestMarker } from "../../help/quests/questMarkers";
 import ConfirmDialog from "../app/confirmDialog";
 import ProbeHistoryDialog from "../app/probeHistoryDialog";
 import SubCircuitGlyph from "../componentPalette/subCircuitGlyph";
@@ -412,6 +413,7 @@ const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: Circu
     isCleanUpVisualizationEnabled = false,
     isWireStateVisualizationEnabled = false,
     isSandbox = false,
+    isQuestMode = false,
     sandboxInstanceId,
   } = React.useContext(CircuitContext);
   const libraryContext = React.useContext(LibraryContext);
@@ -1146,8 +1148,15 @@ const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: Circu
       if (isSimulating) {
         return false;
       }
+      const copyableSymbolIds = isQuestMode
+        ? selectedSymbolIds.filter((id) => {
+          const sym = currentCircuit.circuitSymbols.find((s) => s.circuitSymbolId === id);
+          return sym ? !isQuestLockedSymbol(sym) : true;
+        })
+        : selectedSymbolIds;
+
       const hasSelection =
-        selectedSymbolIds.length > 0 ||
+        copyableSymbolIds.length > 0 ||
         selectedTextNoteIds.length > 0 ||
         selectedWireIds.length > 0;
       if (!hasSelection) {
@@ -1158,14 +1167,14 @@ const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: Circu
         ? buildClipboardXml(
           project,
           currentCircuit,
-          selectedSymbolIds,
+          copyableSymbolIds,
           selectedWireIds,
           selectedTextNoteIds,
         )
         : buildClipboardContent(
           project,
           currentCircuit,
-          selectedSymbolIds,
+          copyableSymbolIds,
           selectedWireIds,
           selectedTextNoteIds,
         );
@@ -1180,6 +1189,7 @@ const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: Circu
     },
     [
       currentCircuit,
+      isQuestMode,
       isSimulating,
       project,
       selectedSymbolIds,
@@ -1290,6 +1300,7 @@ const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: Circu
       currentCircuit,
       getVisibleViewportBoundsGrid,
       isCollabMutationBlocked,
+      isQuestMode,
       isSimulating,
       project,
       selectEntities,
@@ -1308,6 +1319,7 @@ const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: Circu
     },
     [
       isCollabMutationBlocked,
+      isQuestMode,
       isSimulating,
       startFloatingPasteFromText,
     ],
@@ -1665,6 +1677,7 @@ const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: Circu
       editingTextNote,
       findFirstForeignLock,
       isCollabMutationBlocked,
+      isQuestMode,
       isSimulating,
       pasteFromClipboard,
       project,
@@ -2321,8 +2334,10 @@ const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: Circu
               setCurrentCircuitId(subCircuitId);
               return;
             }
-          } else {
+          } else if (!(isQuestMode && isQuestLockedSymbol(symbol))) {
             handleOpenSymbolProperties(symbol);
+            return;
+          } else {
             return;
           }
         }
@@ -2385,10 +2400,21 @@ const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: Circu
           targetSymbolIds = [...targetSymbolIds, symbol.circuitSymbolId];
         }
 
+        const unlockedTargetSymbolIds = isQuestMode
+          ? targetSymbolIds.filter((id) => {
+            const sym = currentCircuit.circuitSymbols.find((s) => s.circuitSymbolId === id);
+            return sym ? !isQuestLockedSymbol(sym) : true;
+          })
+          : targetSymbolIds;
+
+        if (unlockedTargetSymbolIds.length === 0 && targetNoteIds.length === 0 && targetWireIds.length === 0) {
+          return;
+        }
+
         beginEntityDrag(
           event.pointerId,
           pointerGrid,
-          targetSymbolIds,
+          unlockedTargetSymbolIds,
           targetNoteIds,
           targetWireIds,
           { symbolId: symbol.circuitSymbolId },
@@ -2401,6 +2427,7 @@ const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: Circu
       currentCircuit.circuitSymbols,
       handleOpenSymbolProperties,
       isCollabMutationBlocked,
+      isQuestMode,
       isSimulating,
       isSpacePressed,
       selectCircuitMap,
@@ -2608,6 +2635,7 @@ const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: Circu
       currentCircuit.conductorMap,
       currentCircuit.wires,
       isCollabMutationBlocked,
+      isQuestMode,
       isSimulating,
       isSpacePressed,
       mergeWires,
@@ -2770,6 +2798,7 @@ const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: Circu
       currentCircuit.conductorMap,
       currentCircuit.wires,
       isCollabMutationBlocked,
+      isQuestMode,
       isSimulating,
       isSpacePressed,
       mergeWires,
@@ -2859,7 +2888,7 @@ const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: Circu
       hx: 0 | 1 | 2,
       hy: 0 | 1 | 2,
     ) => {
-      if (event.button !== 0 || isCollabMutationBlocked) {
+      if (event.button !== 0 || isCollabMutationBlocked || (isQuestMode && isQuestLockedSymbol(symbol))) {
         return;
       }
       event.stopPropagation();
@@ -3020,6 +3049,7 @@ const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: Circu
       currentCircuit,
       handleOpenCircuitProperties,
       isCollabMutationBlocked,
+      isQuestMode,
       isSimulating,
       isSpacePressed,
       selectEntities,
@@ -4911,6 +4941,7 @@ const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: Circu
                 foreignLock={symbolLock}
                 foreignLockColor={symbolLockColor}
                 foreignSelections={foreignSymbolSelectionMap.get(symbol.circuitSymbolId)}
+                questMarker={isQuestMode ? parseQuestMarker(symbol.circuit.note) : null}
                 isReadOnly={isCollabMutationBlocked}
                 onSymbolPointerDown={handleSymbolPointerDown}
                 onSymbolDoubleClick={(event, sym) => {
@@ -4925,7 +4956,7 @@ const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: Circu
                     });
                     return;
                   }
-                  if (sym.circuit.kind !== "logicalCircuit") {
+                  if (sym.circuit.kind !== "logicalCircuit" && !(isQuestMode && isQuestLockedSymbol(sym))) {
                     handleOpenSymbolProperties(sym);
                   }
                 }}
@@ -5328,6 +5359,11 @@ const CircuitCanvas = styled(({ className, onOpenOscilloscope, ...other }: Circu
         canRotateSelection={selectedSymbolIds.length > 0 || selectedTextNoteIds.length > 0}
         isSimulating={isSimulating}
         isReadOnly={isCollabMutationBlocked}
+        isQuestLockedTarget={Boolean(
+          isQuestMode &&
+          contextTarget?.kind === "symbol" &&
+          isQuestLockedSymbol(contextTarget.symbol),
+        )}
         lockedByDisplayName={
           contextTarget?.kind === "symbol"
             ? (foreignSymbolLockMap.get(contextTarget.symbol.circuitSymbolId)?.ownerDisplayName ??

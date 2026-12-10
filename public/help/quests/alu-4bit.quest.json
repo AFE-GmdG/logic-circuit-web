@@ -1,0 +1,44 @@
+{
+  "id": "alu-4bit",
+  "difficulty": "master",
+  "title": {
+    "de": "4-Bit-ALU (ADD / XOR)",
+    "en": "4-Bit ALU (ADD / XOR)"
+  },
+  "summary": {
+    "de": "Ergänze den 4-Bit-Addierer so, dass bei Op=0 addiert (Result = A + B mit Cout) und bei Op=1 bitweise XOR berechnet wird.",
+    "en": "Extend the 4-bit adder so that Op=0 computes addition (Result = A + B with Cout) and Op=1 computes bitwise XOR."
+  },
+  "starterSrc": "lcweb/quests/alu-4bit.lcweb",
+  "palette": ["not", "and", "or", "xor"],
+  "constraints": {
+    "parGates": 4
+  },
+  "hints": [
+    {
+      "de": "Verbinde zuerst die bereitliegenden 4-Bit-Stummel von A, B und Sum mit den Eingängen und S-Ausgängen des Halbaddierers (Bit 0) sowie der drei Volladdierer (Bits 1 bis 3).",
+      "en": "First connect the prepared 4-bit stubs of A, B, and Sum to the inputs and S outputs of the half adder (bit 0) and the three full adders (bits 1 to 3)."
+    },
+    {
+      "de": "Ein Volladdierer berechnet S = A XOR B XOR Cin. Wenn du jede Carry-Leitung zwischen den Stufen mit (NOT Op) über ein AND-Gatter sperrst, wird Cin=0 bei Op=1 und die Addiererstufen berechnen direkt A XOR B!",
+      "en": "A full adder computes S = A XOR B XOR Cin. Gating each inter-stage carry wire with (NOT Op) via an AND gate forces Cin=0 when Op=1, turning the adder directly into bitwise A XOR B!"
+    }
+  ],
+  "tests": {
+    "mode": "combinational",
+    "vectors": [
+      { "label": "ADD 0 + 0", "inputs": { "Op": 0, "A3": 0, "A2": 0, "A1": 0, "A0": 0, "B3": 0, "B2": 0, "B1": 0, "B0": 0 }, "expected": { "Result": 0, "Cout": 0 } },
+      { "label": "ADD 3 + 5 = 8", "inputs": { "Op": 0, "A3": 0, "A2": 0, "A1": 1, "A0": 1, "B3": 0, "B2": 1, "B1": 0, "B0": 1 }, "expected": { "Result": 8, "Cout": 0 } },
+      { "label": "ADD 7 + 8 = 15", "inputs": { "Op": 0, "A3": 0, "A2": 1, "A1": 1, "A0": 1, "B3": 1, "B2": 0, "B1": 0, "B0": 0 }, "expected": { "Result": 15, "Cout": 0 } },
+      { "label": "ADD 9 + 9 = 2 (C=1)", "inputs": { "Op": 0, "A3": 1, "A2": 0, "A1": 0, "A0": 1, "B3": 1, "B2": 0, "B1": 0, "B0": 1 }, "expected": { "Result": 2, "Cout": 1 } },
+      { "label": "ADD 15 + 1 = 0 (C=1)", "inputs": { "Op": 0, "A3": 1, "A2": 1, "A1": 1, "A0": 1, "B3": 0, "B2": 0, "B1": 0, "B0": 1 }, "expected": { "Result": 0, "Cout": 1 } },
+      { "label": "ADD 15 + 15 = 14 (C=1)", "inputs": { "Op": 0, "A3": 1, "A2": 1, "A1": 1, "A0": 1, "B3": 1, "B2": 1, "B1": 1, "B0": 1 }, "expected": { "Result": 14, "Cout": 1 } },
+      { "label": "XOR 0 ^ 0 = 0", "inputs": { "Op": 1, "A3": 0, "A2": 0, "A1": 0, "A0": 0, "B3": 0, "B2": 0, "B1": 0, "B0": 0 }, "expected": { "Result": 0 } },
+      { "label": "XOR 5 ^ 3 = 6", "inputs": { "Op": 1, "A3": 0, "A2": 1, "A1": 0, "A0": 1, "B3": 0, "B2": 0, "B1": 1, "B0": 1 }, "expected": { "Result": 6 } },
+      { "label": "XOR 15 ^ 15 = 0", "inputs": { "Op": 1, "A3": 1, "A2": 1, "A1": 1, "A0": 1, "B3": 1, "B2": 1, "B1": 1, "B0": 1 }, "expected": { "Result": 0 } },
+      { "label": "XOR 15 ^ 5 = 10", "inputs": { "Op": 1, "A3": 1, "A2": 1, "A1": 1, "A0": 1, "B3": 0, "B2": 1, "B1": 0, "B0": 1 }, "expected": { "Result": 10 } },
+      { "label": "XOR 12 ^ 10 = 6", "inputs": { "Op": 1, "A3": 1, "A2": 1, "A1": 0, "A0": 0, "B3": 1, "B2": 0, "B1": 1, "B0": 0 }, "expected": { "Result": 6 } },
+      { "label": "XOR 9 ^ 6 = 15", "inputs": { "Op": 1, "A3": 1, "A2": 0, "A1": 0, "A0": 1, "B3": 0, "B2": 1, "B1": 1, "B0": 0 }, "expected": { "Result": 15 } }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "mod3-counter",
+  "difficulty": "master",
+  "title": {
+    "de": "Modulo-3-Zähler mit Reset",
+    "en": "Modulo-3 Counter with Reset"
+  },
+  "summary": {
+    "de": "Baue einen synchronen Zähler, der bei jeder steigenden Taktflanke an Clk von 0 → 1 → 2 → 0 zählt und bei Reset=1 sofort auf 0 springt.",
+    "en": "Build a synchronous counter that cycles 0 → 1 → 2 → 0 on each rising Clk edge and resets immediately to 0 when Reset=1."
+  },
+  "starterSrc": "lcweb/quests/mod3-counter.lcweb",
+  "palette": ["not", "and", "or", "nor"],
+  "constraints": {
+    "parGates": 1
+  },
+  "hints": [
+    {
+      "de": "Betrachte die Zustandsübergänge für (Q1, Q0): 00 → 01, 01 → 10, 10 → 00. Das höherwertige Bit Q1 übernimmt einfach den vorherigen Wert von Q0 (D1 = Q0).",
+      "en": "Look at the state transitions for (Q1, Q0): 00 → 01, 01 → 10, 10 → 00. The upper bit Q1 simply takes the previous value of Q0 (D1 = Q0)."
+    },
+    {
+      "de": "Das niederwertige Bit Q0 darf nur dann 1 werden, wenn der aktuelle Zählerstand 00 ist: D0 = ¬Q1 AND ¬Q0 (oder NOR(Q1, Q0)). Mit den vorhandenen ¬Q-Ausgängen genügt ein einziges AND-Gatter!",
+      "en": "The lower bit Q0 should become 1 only when the current count is 00: D0 = ¬Q1 AND ¬Q0 (or NOR(Q1, Q0)). Using the DFF ¬Q outputs, a single AND gate suffices!"
+    }
+  ],
+  "tests": {
+    "mode": "sequential",
+    "steps": [
+      {
+        "label": "Reset aktiv",
+        "inputs": { "Reset": 1, "Clk": 0 },
+        "expected": { "Count": 0 }
+      },
+      {
+        "label": "Takt 1 (0 -> 1)",
+        "inputs": { "Reset": 0 },
+        "clock": "Clk",
+        "ticks": 1,
+        "expected": { "Count": 1 }
+      },
+      {
+        "label": "Takt 2 (1 -> 2)",
+        "inputs": { "Reset": 0 },
+        "clock": "Clk",
+        "ticks": 1,
+        "expected": { "Count": 2 }
+      },
+      {
+        "label": "Takt 3 (2 -> 0)",
+        "inputs": { "Reset": 0 },
+        "clock": "Clk",
+        "ticks": 1,
+        "expected": { "Count": 0 }
+      },
+      {
+        "label": "Takt 4 (0 -> 1)",
+        "inputs": { "Reset": 0 },
+        "clock": "Clk",
+        "ticks": 1,
+        "expected": { "Count": 1 }
+      },
+      {
+        "label": "Reset mitten im Zählvorgang",
+        "inputs": { "Reset": 1, "Clk": 0 },
+        "expected": { "Count": 0 }
+      },
+      {
+        "label": "Neustart nach Reset (0 -> 1)",
+        "inputs": { "Reset": 0 },
+        "clock": "Clk",
+        "ticks": 1,
+        "expected": { "Count": 1 }
+      }
+    ]
+  }
+}

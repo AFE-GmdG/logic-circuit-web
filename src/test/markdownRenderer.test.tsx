@@ -42,4 +42,53 @@ describe("MarkdownRenderer", () => {
 
     expect(html).toContain("<img class=\"md-image\" src=\"./help/png/editor/circuit-name.png\" alt=\"Schaltungsname\" loading=\"lazy\"/>");
   });
+
+  it("renders GitHub-style callout alerts (TIP, INFO/NOTE, WARNING, ERROR/CAUTION) with SVG icons", () => {
+    const markdown = [
+      "> [!TIP]",
+      "> Schalter direkt anklicken.",
+      "",
+      "> [!INFO] Wichtige Info.",
+      "",
+      "> [!WARNING] Auf Kurzschluss achten.",
+      "",
+      "> [!ERROR] Ungültige Verbindung.",
+    ].join("\n");
+
+    const html = renderToStaticMarkup(
+      <MarkdownRenderer
+        markdown={markdown}
+        helpLanguage="de"
+        currentDocPath="quests/safety-interlock"
+      />,
+    );
+
+    expect(html).toContain("data-callout=\"tip\"");
+    expect(html).toContain("Tipp");
+    expect(html).toContain("data-callout=\"info\"");
+    expect(html).toContain("Hinweis");
+    expect(html).toContain("data-callout=\"warning\"");
+    expect(html).toContain("Warnung");
+    expect(html).toContain("data-callout=\"error\"");
+    expect(html).toContain("Achtung");
+    expect(html).toContain("<svg");
+    expect(html).not.toContain("[!TIP]");
+    expect(html).not.toContain("[!INFO]");
+    expect(html).not.toContain("[!WARNING]");
+    expect(html).not.toContain("[!ERROR]");
+  });
+
+  it("keeps standard blockquotes without callout markers unchanged", () => {
+    const html = renderToStaticMarkup(
+      <MarkdownRenderer
+        markdown="> Ein normales Zitat."
+        helpLanguage="en"
+        currentDocPath="getting-started/overview"
+      />,
+    );
+
+    expect(html).toContain("<blockquote>");
+    expect(html).toContain("<p>Ein normales Zitat.</p>");
+    expect(html).not.toContain("data-callout=\"");
+  });
 });

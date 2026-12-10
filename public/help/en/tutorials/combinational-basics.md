@@ -78,3 +78,4 @@ caption: 2-to-4 Decoder – left without Enable, right with switchable Enable in
 ## Next Steps
 
 - In the next chapter, [Modular Subcircuits](./subcircuits.md), you will encapsulate half and full adders into reusable blocks and combine them into a 2-bit adder.
+- **Try it yourself:** Build these circuits from scratch in the interactive quests [Half Adder](../quests/half-adder.md), [Full Adder](../quests/full-adder.md), and [2-to-4 Decoder with Enable](../quests/decoder-2to4-enable.md).

@@ -31,9 +31,14 @@ import CircuitCanvas from "../../components/circuitCanvas";
 export type CircuitSandboxViewProps = Omit<React.ComponentPropsWithoutRef<"div">, "children"> & {
   initialProject: CircuitProject;
   initialCircuitId?: string;
+  resetProject?: CircuitProject;
   config: CircuitSandboxConfig;
   helpLanguage: HelpLanguage;
-  lockedSymbolIds?: ReadonlySet<string>;
+  questMode?: boolean;
+  allowFocusMode?: boolean;
+  hideOpenInEditor?: boolean;
+  onProjectChange?: (project: CircuitProject) => void;
+  onReset?: () => void;
   headerActionsSlot?: React.ReactNode;
   footerSlot?: React.ReactNode;
 };
@@ -47,6 +52,7 @@ type SandboxRuntimeInitProps = {
 
 type SandboxToolbarProps = {
   initialProject: CircuitProject;
+  resetProject?: CircuitProject;
   initialCircuitId?: string;
   config: CircuitSandboxConfig;
   helpLanguage: HelpLanguage;
@@ -56,6 +62,11 @@ type SandboxToolbarProps = {
   isSidebarPalette: boolean;
   isSidebarOpen: boolean;
   onToggleSidebar: () => void;
+  allowFocusMode: boolean;
+  isFocused: boolean;
+  onToggleFocus: () => void;
+  hideOpenInEditor: boolean;
+  onReset?: () => void;
   headerActionsSlot?: React.ReactNode;
 };
 
@@ -170,8 +181,32 @@ const SandboxRuntimeInit: React.FC<SandboxRuntimeInitProps> = ({
   return null;
 };
 
+const SandboxProjectSync: React.FC<{ onProjectChange?: (project: CircuitProject) => void }> = ({
+  onProjectChange,
+}) => {
+  const circuitContext = React.useContext(CircuitContext);
+  const lastProjectRef = React.useRef<CircuitProject | null>(circuitContext?.project ?? null);
+
+  React.useEffect(
+    () => {
+      if (!circuitContext || !onProjectChange) {
+        return;
+      }
+      if (lastProjectRef.current === circuitContext.project) {
+        return;
+      }
+      lastProjectRef.current = circuitContext.project;
+      onProjectChange(circuitContext.project);
+    },
+    [circuitContext, onProjectChange],
+  );
+
+  return null;
+};
+
 const SandboxToolbar: React.FC<SandboxToolbarProps> = ({
   initialProject,
+  resetProject,
   initialCircuitId,
   config,
   helpLanguage,
@@ -181,6 +216,11 @@ const SandboxToolbar: React.FC<SandboxToolbarProps> = ({
   isSidebarPalette,
   isSidebarOpen,
   onToggleSidebar,
+  allowFocusMode,
+  isFocused,
+  onToggleFocus,
+  hideOpenInEditor,
+  onReset,
   headerActionsSlot,
 }) => {
   const circuitContext = React.useContext(CircuitContext);
@@ -198,7 +238,8 @@ const SandboxToolbar: React.FC<SandboxToolbarProps> = ({
         return;
       }
 
-      const { project: freshProject } = parseProjectFileText(serializeNativeProject(initialProject));
+      const resetSource = resetProject ?? initialProject;
+      const { project: freshProject } = parseProjectFileText(serializeNativeProject(resetSource));
       circuitContext.loadProject(freshProject, { handle: null, fileName: null });
       if (
         initialCircuitId &&
@@ -206,6 +247,7 @@ const SandboxToolbar: React.FC<SandboxToolbarProps> = ({
       ) {
         circuitContext.setCurrentCircuitId(initialCircuitId);
       }
+      onReset?.();
 
       const stage = stageRef.current;
       if (canvasContext && targetBounds && stage && stage.clientWidth > 0 && stage.clientHeight > 0) {
@@ -220,6 +262,8 @@ const SandboxToolbar: React.FC<SandboxToolbarProps> = ({
       config.zoom,
       initialCircuitId,
       initialProject,
+      onReset,
+      resetProject,
       simulationContext,
       stageRef,
       targetBounds,
@@ -304,29 +348,69 @@ const SandboxToolbar: React.FC<SandboxToolbarProps> = ({
           </svg>
           <span>{strings.sandboxReset}</span>
         </button>
-        <button
-          type="button"
-          className="sandbox-action-btn primary"
-          onClick={handleMaximize}
-          title={strings.sandboxMaximize}
-        >
-          <svg
-            viewBox="0 0 16 16"
-            width="14"
-            height="14"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+        {allowFocusMode && (
+          <button
+            type="button"
+            className="sandbox-action-btn"
+            data-active={isFocused ? "true" : "false"}
+            onClick={onToggleFocus}
+            title={isFocused ? strings.sandboxFocusExit : strings.sandboxFocusEnter}
           >
-            <path d="M9.5 2.5h4v4" />
-            <path d="M13.5 2.5L8 8" />
-            <path d="M6.5 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3" />
-          </svg>
-          <span>{strings.sandboxMaximize}</span>
-        </button>
+            <svg
+              viewBox="0 0 16 16"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              {isFocused ? (
+                <>
+                  <path d="M6 2.5V6H2.5" />
+                  <path d="M10 2.5V6h3.5" />
+                  <path d="M6 13.5V10H2.5" />
+                  <path d="M10 13.5V10h3.5" />
+                </>
+              ) : (
+                <>
+                  <path d="M2.5 6V2.5H6" />
+                  <path d="M10 2.5h3.5V6" />
+                  <path d="M2.5 10v3.5H6" />
+                  <path d="M10 13.5h3.5V10" />
+                </>
+              )}
+            </svg>
+            <span>{isFocused ? strings.sandboxFocusExit : strings.sandboxFocusEnter}</span>
+          </button>
+        )}
+        {!hideOpenInEditor && (
+          <button
+            type="button"
+            className="sandbox-action-btn primary"
+            onClick={handleMaximize}
+            title={strings.sandboxMaximize}
+          >
+            <svg
+              viewBox="0 0 16 16"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9.5 2.5h4v4" />
+              <path d="M13.5 2.5L8 8" />
+              <path d="M6.5 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3" />
+            </svg>
+            <span>{strings.sandboxMaximize}</span>
+          </button>
+        )}
       </div>
     </div>
   );
@@ -522,15 +606,39 @@ const SandboxStatusBar: React.FC<SandboxStatusBarProps> = ({ helpLanguage, capti
 const CircuitSandboxView = styled(({
   initialProject,
   initialCircuitId,
+  resetProject,
   config,
   helpLanguage,
-  lockedSymbolIds: _lockedSymbolIds,
+  questMode = false,
+  allowFocusMode = questMode,
+  hideOpenInEditor = questMode,
+  onProjectChange,
+  onReset,
   headerActionsSlot,
   footerSlot,
   ...other
 }: CircuitSandboxViewProps) => {
   const stageRef = React.useRef<HTMLDivElement | null>(null);
   const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
+  const [isFocused, setIsFocused] = React.useState(false);
+
+  React.useEffect(
+    () => {
+      if (!isFocused || typeof window === "undefined") {
+        return undefined;
+      }
+      const handleKeyDown = (event: KeyboardEvent) => {
+        if (event.key === "Escape") {
+          setIsFocused(false);
+        }
+      };
+      window.addEventListener("keydown", handleKeyDown);
+      return () => {
+        window.removeEventListener("keydown", handleKeyDown);
+      };
+    },
+    [isFocused],
+  );
 
   const hasPalette = !config.readOnly && config.palette.length > 0;
   const isSidebarPalette = hasPalette && config.palette.length > SANDBOX_PALETTE_SIDEBAR_THRESHOLD;
@@ -559,6 +667,7 @@ const CircuitSandboxView = styled(({
   return (
     <div
       data-component="CircuitSandboxView"
+      data-focused={isFocused ? "true" : undefined}
       onContextMenu={(event) => {
         event.preventDefault();
       }}
@@ -568,6 +677,7 @@ const CircuitSandboxView = styled(({
         initialProject={initialProject}
         initialCircuitId={initialCircuitId}
         isSandbox={true}
+        isQuestMode={questMode}
         initialCleanUpVisualization={config.cleanup}
         initialWireStateVisualization={config.wireStates}
       >
@@ -579,8 +689,10 @@ const CircuitSandboxView = styled(({
               zoom={config.zoom}
               autoStart={config.autoStart}
             />
+            <SandboxProjectSync onProjectChange={onProjectChange} />
             <SandboxToolbar
               initialProject={initialProject}
+              resetProject={resetProject}
               initialCircuitId={initialCircuitId}
               config={config}
               helpLanguage={helpLanguage}
@@ -590,6 +702,11 @@ const CircuitSandboxView = styled(({
               isSidebarPalette={isSidebarPalette}
               isSidebarOpen={isSidebarOpen}
               onToggleSidebar={() => setIsSidebarOpen((prev) => !prev)}
+              allowFocusMode={allowFocusMode}
+              isFocused={isFocused}
+              onToggleFocus={() => setIsFocused((prev) => !prev)}
+              hideOpenInEditor={hideOpenInEditor}
+              onReset={onReset}
               headerActionsSlot={headerActionsSlot}
             />
             <SandboxStageContent
@@ -601,7 +718,7 @@ const CircuitSandboxView = styled(({
               zoom={config.zoom}
             />
             <SandboxStatusBar helpLanguage={helpLanguage} caption={config.caption} />
-            {footerSlot}
+            {footerSlot && <div className="sandbox-footer-slot">{footerSlot}</div>}
           </CanvasContextProvider>
         </SimulationContextProvider>
       </CircuitContextProvider>
@@ -615,6 +732,27 @@ const CircuitSandboxView = styled(({
   border: "1px solid var(--color-border-subtle)",
   backgroundColor: "var(--color-bg-surface)",
   overflow: "hidden",
+
+  "&[data-focused='true']": {
+    position: "fixed",
+    inset: "1rem",
+    zIndex: 1200,
+    margin: 0,
+    display: "flex",
+    flexDirection: "column",
+    boxShadow: "0 12px 48px rgba(0, 0, 0, 0.55)",
+
+    "& > .sandbox-stage": {
+      flex: 1,
+      minHeight: 0,
+      height: "auto !important",
+    },
+
+    "& > .sandbox-footer-slot": {
+      maxHeight: "36vh",
+      overflowY: "auto",
+    },
+  },
 
   "& .sandbox-toolbar": {
     display: "flex",

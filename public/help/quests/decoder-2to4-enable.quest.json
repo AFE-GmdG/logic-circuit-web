@@ -1,0 +1,40 @@
+{
+  "id": "decoder-2to4-enable",
+  "difficulty": "pro",
+  "title": {
+    "de": "2-zu-4-Decoder mit Enable",
+    "en": "2-to-4 Decoder with Enable"
+  },
+  "summary": {
+    "de": "Aktiviere bei En=1 genau die Ausgangs-LED Y0..Y3, die der Binärzahl (A1, A0) entspricht. Bei En=0 bleiben alle Ausgänge 0.",
+    "en": "When En=1, activate only the output LED Y0..Y3 matching the binary value (A1, A0). When En=0, all outputs stay 0."
+  },
+  "starterSrc": "lcweb/quests/decoder-2to4-enable.lcweb",
+  "palette": ["not", "and", "or"],
+  "constraints": {
+    "parGates": 6
+  },
+  "hints": [
+    {
+      "de": "Invertiere A1 und A0 jeweils einmal mit einem NOT-Gatter, sodass dir A1, NOT A1, A0 und NOT A0 zur Verfügung stehen.",
+      "en": "Invert A1 and A0 once each with a NOT gate so you have A1, NOT A1, A0, and NOT A0 available."
+    },
+    {
+      "de": "Verwende für jeden Ausgang Y0..Y3 ein 3-Eingangs-AND (oder kaskadierte ANDs) mit (A1/NOT A1), (A0/NOT A0) und En.",
+      "en": "Use a 3-input AND (or cascaded ANDs) per output Y0..Y3 combining (A1/NOT A1), (A0/NOT A0), and En."
+    }
+  ],
+  "tests": {
+    "mode": "combinational",
+    "vectors": [
+      { "label": "En=0 (00)", "inputs": { "En": 0, "A1": 0, "A0": 0 }, "expected": { "Y0": 0, "Y1": 0, "Y2": 0, "Y3": 0 } },
+      { "label": "En=0 (01)", "inputs": { "En": 0, "A1": 0, "A0": 1 }, "expected": { "Y0": 0, "Y1": 0, "Y2": 0, "Y3": 0 } },
+      { "label": "En=0 (10)", "inputs": { "En": 0, "A1": 1, "A0": 0 }, "expected": { "Y0": 0, "Y1": 0, "Y2": 0, "Y3": 0 } },
+      { "label": "En=0 (11)", "inputs": { "En": 0, "A1": 1, "A0": 1 }, "expected": { "Y0": 0, "Y1": 0, "Y2": 0, "Y3": 0 } },
+      { "label": "En=1 -> Y0", "inputs": { "En": 1, "A1": 0, "A0": 0 }, "expected": { "Y0": 1, "Y1": 0, "Y2": 0, "Y3": 0 } },
+      { "label": "En=1 -> Y1", "inputs": { "En": 1, "A1": 0, "A0": 1 }, "expected": { "Y0": 0, "Y1": 1, "Y2": 0, "Y3": 0 } },
+      { "label": "En=1 -> Y2", "inputs": { "En": 1, "A1": 1, "A0": 0 }, "expected": { "Y0": 0, "Y1": 0, "Y2": 1, "Y3": 0 } },
+      { "label": "En=1 -> Y3", "inputs": { "En": 1, "A1": 1, "A0": 1 }, "expected": { "Y0": 0, "Y1": 0, "Y2": 0, "Y3": 1 } }
+    ]
+  }
+}

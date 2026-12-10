@@ -88,6 +88,89 @@ export type HelpUiStrings = {
   playgroundSortHint: string;
   playgroundMultilineToggle: string;
   playgroundSingleLineToggle: string;
+  sandboxFocusEnter: string;
+  sandboxFocusExit: string;
+  questLoading: string;
+  questError: string;
+  questRetry: string;
+  questCheckSolution: string;
+  questSolvedBadge: string;
+  questFailedBadge: string;
+  questParBadge: string;
+  questGatesLabel: string;
+  questParLabel: string;
+  questTestsProgress: string;
+  questTableInput: string;
+  questTableExpected: string;
+  questTableActual: string;
+  questTableStatus: string;
+  questUnconnected: string;
+  questUndefined: string;
+  questOscillationError: string;
+  questConstraintViolationsTitle: string;
+  questConstraintForbidden: string;
+  questConstraintDisallowed: string;
+  questConstraintMaxGates: string;
+  questHintsTitle: string;
+  questHintLabel: string;
+  questDifficultyBeginner: string;
+  questDifficultyIntermediate: string;
+  questDifficultyPro: string;
+  questDifficultyMaster: string;
+  questOverviewLoading: string;
+  questOverviewError: string;
+  questOverviewProgress: string;
+  questOverviewParCount: string;
+  questOverviewSolved: string;
+  questOverviewOpen: string;
+  questOverviewReset: string;
+  questOverviewResetConfirm: string;
+  questOverviewResetCancel: string;
+  externalQuestLoading: string;
+  externalQuestErrorTitle: string;
+  externalQuestErrorBody: string;
+  externalQuestBadge: string;
+  externalQuestCountLabel: string;
+  externalQuestHashLabel: string;
+  externalQuestBackToHelp: string;
+  questWorkStateSavedBadge: string;
+  questWorkStateRestored: string;
+  questOverviewResetWarning: string;
+  questReviewNotice: string;
+  questReviewHashMismatch: string;
+  questReviewMissing: string;
+  questReviewBannerTitle: string;
+  questReviewExit: string;
+  questSubmissionTogglePanel: string;
+  questSubmissionExportBtn: string;
+  questSubmissionAuthorLabel: string;
+  questSubmissionAuthorPlaceholder: string;
+  questSubmissionCommentLabel: string;
+  questSubmissionCommentPlaceholder: string;
+  questSubmissionDownloadBtn: string;
+  questSubmissionNoWorkStates: string;
+  questSubmissionExportedInfo: string;
+  questSubmissionImportBtn: string;
+  questSubmissionImportModeLabel: string;
+  questSubmissionModeReview: string;
+  questSubmissionModeReviewDesc: string;
+  questSubmissionModeApply: string;
+  questSubmissionModeApplyDesc: string;
+  questSubmissionAppliedInfo: string;
+  questSubmissionCheckAllBtn: string;
+  questSubmissionPackHashOk: string;
+  questSubmissionPackHashMismatch: string;
+  questSubmissionStatusVerified: string;
+  questSubmissionStatusHashMismatch: string;
+  questSubmissionStatusMissing: string;
+  questSubmissionStatusInvalid: string;
+  questSubmissionStatusUnknown: string;
+  questSubmissionOpenInSandbox: string;
+  questSubmissionColQuest: string;
+  questSubmissionColIntegrity: string;
+  questSubmissionColEvaluation: string;
+  questSubmissionColAction: string;
+  questSubmissionNotEvaluatedYet: string;
 };
 
 const HELP_UI_STRINGS: Record<HelpLanguage, HelpUiStrings> = {
@@ -172,6 +255,89 @@ const HELP_UI_STRINGS: Record<HelpLanguage, HelpUiStrings> = {
     playgroundSortHint: "Klicken zum Sortieren, Shift+Klick für Mehrfachsortierung",
     playgroundMultilineToggle: "Mehrzeilig",
     playgroundSingleLineToggle: "Einzeilig",
+    sandboxFocusEnter: "Fokus-Modus",
+    sandboxFocusExit: "Fokus beenden (Esc)",
+    questLoading: "Schaltungs-Quest wird geladen...",
+    questError: "Schaltungs-Quest konnte nicht geladen werden",
+    questRetry: "Erneut laden",
+    questCheckSolution: "Lösung prüfen",
+    questSolvedBadge: "Gelöst",
+    questFailedBadge: "Noch nicht gelöst",
+    questParBadge: "Par erreicht",
+    questGatesLabel: "Gatter",
+    questParLabel: "Par",
+    questTestsProgress: "Testfälle bestanden",
+    questTableInput: "Eingänge",
+    questTableExpected: "Erwartet",
+    questTableActual: "Ist",
+    questTableStatus: "Status",
+    questUnconnected: "Nicht verbunden",
+    questUndefined: "Undefiniert (Z)",
+    questOscillationError: "Die Schaltung schwingt (Oszillation erkannt) und konnte nicht stabil geprüft werden.",
+    questConstraintViolationsTitle: "Bauteil-Vorgaben nicht erfüllt:",
+    questConstraintForbidden: "Verbotenes Bauteil verwendet",
+    questConstraintDisallowed: "Nicht erlaubtes Bauteil verwendet",
+    questConstraintMaxGates: "Maximale Gatteranzahl überschritten",
+    questHintsTitle: "Hinweise",
+    questHintLabel: "Hinweis",
+    questDifficultyBeginner: "Einsteiger",
+    questDifficultyIntermediate: "Fortgeschritten",
+    questDifficultyPro: "Profi",
+    questDifficultyMaster: "Meister",
+    questOverviewLoading: "Quest-Übersicht wird geladen...",
+    questOverviewError: "Quest-Übersicht konnte nicht geladen werden",
+    questOverviewProgress: "Quests gelöst",
+    questOverviewParCount: "Par-Sterne",
+    questOverviewSolved: "Gelöst",
+    questOverviewOpen: "Quest öffnen",
+    questOverviewReset: "Fortschritt zurücksetzen",
+    questOverviewResetConfirm: "Wirklich zurücksetzen?",
+    questOverviewResetCancel: "Abbrechen",
+    externalQuestLoading: "Externes Quest-Paket wird geladen...",
+    externalQuestErrorTitle: "Externes Quest-Paket nicht verfügbar",
+    externalQuestErrorBody: "Das angeforderte externe Quest-Paket konnte nicht geladen werden oder ist abgelaufen.",
+    externalQuestBadge: "Externes Quest-Paket",
+    externalQuestCountLabel: "Quests",
+    externalQuestHashLabel: "Paket-Hash",
+    externalQuestBackToHelp: "Zur normalen Hilfe",
+    questWorkStateSavedBadge: "Arbeitsstand",
+    questWorkStateRestored: "Gespeicherter Arbeitsstand aus diesem Browser wurde wiederhergestellt.",
+    questOverviewResetWarning: "Achtung: Löscht auch alle gespeicherten Schaltungs-Arbeitsstände dieser Quests.",
+    questReviewNotice: "Prüfmodus aktiv: Eingereichte Schüler-Schaltung wird angezeigt (lokaler Speicher bleibt unverändert).",
+    questReviewHashMismatch: "Aufgaben-Hash weicht ab (mögliche Aufgabenmanipulation).",
+    questReviewMissing: "Für dieses Quest wurde keine Lösung eingereicht (Starter-Schaltung wird angezeigt).",
+    questReviewBannerTitle: "Abgabe-Prüfmodus",
+    questReviewExit: "Prüfmodus beenden",
+    questSubmissionTogglePanel: "Lösungen exportieren / prüfen",
+    questSubmissionExportBtn: "Lösungen als ZIP exportieren",
+    questSubmissionAuthorLabel: "Name (optional)",
+    questSubmissionAuthorPlaceholder: "z. B. Max Mustermann",
+    questSubmissionCommentLabel: "Kommentar (optional)",
+    questSubmissionCommentPlaceholder: "z. B. Abgabe Übungsblatt 1",
+    questSubmissionDownloadBtn: "Lösungs-ZIP herunterladen",
+    questSubmissionNoWorkStates: "Noch keine bearbeiteten Quest-Arbeitsstände zum Exportieren vorhanden.",
+    questSubmissionExportedInfo: "Lösungs-ZIP erstellt",
+    questSubmissionImportBtn: "Lösungs-ZIP laden…",
+    questSubmissionImportModeLabel: "Import-Modus:",
+    questSubmissionModeReview: "Prüfen (Abgabe bewerten)",
+    questSubmissionModeReviewDesc: "Isoliert im Arbeitsspeicher prüfen – überschreibt keinen lokalen Arbeitsstand.",
+    questSubmissionModeApply: "Übernehmen (Weiterarbeiten)",
+    questSubmissionModeApplyDesc: "Speichert verifizierte Arbeitsstände dauerhaft in diesem Browser.",
+    questSubmissionAppliedInfo: "Arbeitsstände übernommen",
+    questSubmissionCheckAllBtn: "Alle Lösungen prüfen",
+    questSubmissionPackHashOk: "Paket-Hash verifiziert",
+    questSubmissionPackHashMismatch: "Warnung: Paket-Hash weicht ab",
+    questSubmissionStatusVerified: "Verifiziert",
+    questSubmissionStatusHashMismatch: "Hash-Abweichung",
+    questSubmissionStatusMissing: "Nicht eingereicht",
+    questSubmissionStatusInvalid: "Ungültige Schaltung",
+    questSubmissionStatusUnknown: "Unbekanntes Quest",
+    questSubmissionOpenInSandbox: "In Sandbox öffnen",
+    questSubmissionColQuest: "Quest",
+    questSubmissionColIntegrity: "Integrität",
+    questSubmissionColEvaluation: "Auswertung",
+    questSubmissionColAction: "Aktion",
+    questSubmissionNotEvaluatedYet: "Noch nicht geprüft",
   },
   en: {
     documentTitle: "Logic Circuit Web – Help",
@@ -252,6 +418,89 @@ const HELP_UI_STRINGS: Record<HelpLanguage, HelpUiStrings> = {
     playgroundSortHint: "Click to sort column, Shift+Click for multi-column sort",
     playgroundMultilineToggle: "Multiline",
     playgroundSingleLineToggle: "Single line",
+    sandboxFocusEnter: "Focus Mode",
+    sandboxFocusExit: "Exit Focus (Esc)",
+    questLoading: "Loading circuit quest...",
+    questError: "Failed to load circuit quest",
+    questRetry: "Retry",
+    questCheckSolution: "Check Solution",
+    questSolvedBadge: "Solved",
+    questFailedBadge: "Not solved yet",
+    questParBadge: "Par achieved",
+    questGatesLabel: "Gates",
+    questParLabel: "Par",
+    questTestsProgress: "test cases passed",
+    questTableInput: "Inputs",
+    questTableExpected: "Expected",
+    questTableActual: "Actual",
+    questTableStatus: "Status",
+    questUnconnected: "Unconnected",
+    questUndefined: "Undefined (Z)",
+    questOscillationError: "The circuit oscillates and could not be evaluated reliably.",
+    questConstraintViolationsTitle: "Component constraints not met:",
+    questConstraintForbidden: "Forbidden component used",
+    questConstraintDisallowed: "Disallowed component used",
+    questConstraintMaxGates: "Maximum gate count exceeded",
+    questHintsTitle: "Hints",
+    questHintLabel: "Hint",
+    questDifficultyBeginner: "Beginner",
+    questDifficultyIntermediate: "Intermediate",
+    questDifficultyPro: "Pro",
+    questDifficultyMaster: "Master",
+    questOverviewLoading: "Loading quest overview...",
+    questOverviewError: "Failed to load quest overview",
+    questOverviewProgress: "quests solved",
+    questOverviewParCount: "Par stars",
+    questOverviewSolved: "Solved",
+    questOverviewOpen: "Open Quest",
+    questOverviewReset: "Reset progress",
+    questOverviewResetConfirm: "Confirm reset?",
+    questOverviewResetCancel: "Cancel",
+    externalQuestLoading: "Loading external quest package...",
+    externalQuestErrorTitle: "External quest package unavailable",
+    externalQuestErrorBody: "The requested external quest package could not be loaded or has expired.",
+    externalQuestBadge: "External Quest Pack",
+    externalQuestCountLabel: "quests",
+    externalQuestHashLabel: "Pack Hash",
+    externalQuestBackToHelp: "Back to standard help",
+    questWorkStateSavedBadge: "Work in progress",
+    questWorkStateRestored: "Restored saved workstate from this browser.",
+    questOverviewResetWarning: "Warning: Also deletes all saved circuit workstates for these quests.",
+    questReviewNotice: "Review mode active: Showing submitted student circuit (local storage remains untouched).",
+    questReviewHashMismatch: "Quest hash mismatch (possible task tampering).",
+    questReviewMissing: "No solution submitted for this quest (showing starter circuit).",
+    questReviewBannerTitle: "Submission Review Mode",
+    questReviewExit: "Exit Review Mode",
+    questSubmissionTogglePanel: "Export / Review Solutions",
+    questSubmissionExportBtn: "Export Solutions as ZIP",
+    questSubmissionAuthorLabel: "Name (optional)",
+    questSubmissionAuthorPlaceholder: "e.g. Jane Doe",
+    questSubmissionCommentLabel: "Comment (optional)",
+    questSubmissionCommentPlaceholder: "e.g. Worksheet 1 submission",
+    questSubmissionDownloadBtn: "Download Solution ZIP",
+    questSubmissionNoWorkStates: "No edited quest workstates available to export yet.",
+    questSubmissionExportedInfo: "Solution ZIP created",
+    questSubmissionImportBtn: "Load Solution ZIP…",
+    questSubmissionImportModeLabel: "Import mode:",
+    questSubmissionModeReview: "Review (Grade Submission)",
+    questSubmissionModeReviewDesc: "Inspects in memory only without overwriting local workstates.",
+    questSubmissionModeApply: "Apply (Continue Working)",
+    questSubmissionModeApplyDesc: "Saves verified workstates permanently into this browser.",
+    questSubmissionAppliedInfo: "Workstates applied",
+    questSubmissionCheckAllBtn: "Check All Solutions",
+    questSubmissionPackHashOk: "Package hash verified",
+    questSubmissionPackHashMismatch: "Warning: Package hash mismatch",
+    questSubmissionStatusVerified: "Verified",
+    questSubmissionStatusHashMismatch: "Hash mismatch",
+    questSubmissionStatusMissing: "Missing",
+    questSubmissionStatusInvalid: "Invalid circuit",
+    questSubmissionStatusUnknown: "Unknown quest",
+    questSubmissionOpenInSandbox: "Open in Sandbox",
+    questSubmissionColQuest: "Quest",
+    questSubmissionColIntegrity: "Integrity",
+    questSubmissionColEvaluation: "Evaluation",
+    questSubmissionColAction: "Action",
+    questSubmissionNotEvaluatedYet: "Not evaluated yet",
   },
 };
 

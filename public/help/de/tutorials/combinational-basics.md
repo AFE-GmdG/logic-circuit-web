@@ -78,3 +78,4 @@ caption: 2-zu-4-Decoder – links ohne Enable, rechts mit schaltbarem Enable-Ein
 ## Nächste Schritte
 
 - Im nächsten Kapitel [Modulare Subschaltungen](./subcircuits.md) kapselst du Halb- und Volladdierer zu wiederverwendbaren Bausteinen und baust daraus einen 2-Bit-Addierer.
+- **Selbst ausprobieren:** Baue diese Schaltungen direkt als interaktive Quests nach – z. B. [Halbaddierer](../quests/half-adder.md), [Volladdierer](../quests/full-adder.md) oder [2-zu-4-Decoder mit Enable](../quests/decoder-2to4-enable.md).

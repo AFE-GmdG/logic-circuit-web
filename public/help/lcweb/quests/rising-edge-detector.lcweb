@@ -1,0 +1,771 @@
+{
+  "format": "logic-circuit-web-project",
+  "schemaVersion": 1,
+  "appVersion": "1.3.4",
+  "project": {
+    "projectId": "default-project",
+    "name": "Circuit Project",
+    "note": "",
+    "zoom": 1,
+    "frequency": 5,
+    "isMaximumSpeed": false,
+    "logicalCircuitId": "main-circuit",
+    "startupCircuitId": null,
+    "categoryTextNoteCollapsed": false,
+    "categoryInputOutputCollapsed": false,
+    "categoryPrimitivesCollapsed": false
+  },
+  "collapsedCategories": [],
+  "logicalCircuits": [
+    {
+      "logicalCircuitId": "main-circuit",
+      "name": "Rising Edge Detector",
+      "notation": "Main",
+      "note": "",
+      "category": "",
+      "circuitShape": "rectangular",
+      "showLabelAbove": false,
+      "displayMargin": "none",
+      "validators": "",
+      "exportToHDL": true,
+      "pins": [],
+      "elements": [
+        {
+          "symbolId": "b5969a67-412d-4b1d-9754-a295a2cae306",
+          "x": 2,
+          "y": 6,
+          "rotation": "up",
+          "kind": "circuitButton",
+          "componentId": "796cc3bc-6a80-4836-8edd-1dead3b52567",
+          "name": "In",
+          "notation": "In",
+          "note": "@quest:in:In",
+          "isToggle": true,
+          "pinSide": "right",
+          "inverted": false,
+          "width": 2,
+          "height": 2,
+          "modifiers": 0,
+          "keyCode": 0
+        },
+        {
+          "symbolId": "9961730b-e511-4c76-a40a-0a7ea3fb8cd0",
+          "x": 2,
+          "y": 2,
+          "rotation": "up",
+          "kind": "circuitButton",
+          "componentId": "957fd4f7-ea3c-4869-9cb3-6e01a7ff6d6a",
+          "name": "CLK",
+          "notation": "CLK",
+          "note": "@quest:in:Clk",
+          "isToggle": true,
+          "pinSide": "right",
+          "inverted": false,
+          "width": 2,
+          "height": 2,
+          "modifiers": 0,
+          "keyCode": 0
+        },
+        {
+          "symbolId": "c9ef3ba7-cfb3-4698-bac7-9d0f2fb872e3",
+          "x": 29,
+          "y": 5,
+          "rotation": "up",
+          "kind": "gate",
+          "gateType": "led",
+          "inputCount": 1,
+          "invertedOutput": false,
+          "color": "green",
+          "note": "@quest:out:Pulse"
+        },
+        {
+          "symbolId": "205fc92b-5e39-4045-9b62-eb37482ddbe5",
+          "x": 14,
+          "y": 4,
+          "rotation": "up",
+          "kind": "subCircuit",
+          "logicalCircuitId": "65139809-c28f-4913-b96e-3405c3ab3486"
+        },
+        {
+          "symbolId": "8279e535-6592-4fd5-885d-ac05990296fc",
+          "x": 2,
+          "y": 9,
+          "rotation": "up",
+          "kind": "sensor",
+          "componentId": "78ac468a-8d13-469a-93c5-ef80a74a928d",
+          "sensorType": "series",
+          "bitWidth": 1,
+          "pinSide": "right",
+          "notation": "POR",
+          "data": "0:1 2:0",
+          "note": "@quest:lock"
+        }
+      ],
+      "wires": [
+        {
+          "wireId": "9f1273f2-60e0-40b8-b4e6-10cb252c4077",
+          "x1": 6,
+          "y1": 10,
+          "x2": 15,
+          "y2": 10
+        },
+        {
+          "wireId": "a52cddb0-eb69-46cf-ad05-28b8ba70a654",
+          "x1": 15,
+          "y1": 10,
+          "x2": 15,
+          "y2": 8
+        }
+      ],
+      "textNotes": []
+    },
+    {
+      "logicalCircuitId": "65139809-c28f-4913-b96e-3405c3ab3486",
+      "name": "D-Flip-Flop-Reset",
+      "notation": "DFF",
+      "note": "@quest:lock",
+      "category": "Flip-Flops",
+      "circuitShape": "flipFlop",
+      "showLabelAbove": false,
+      "displayMargin": "none",
+      "validators": "",
+      "exportToHDL": false,
+      "pins": [
+        {
+          "symbolId": "c4482640-f6a2-4a32-9108-05b288546777",
+          "x": 4,
+          "y": 3,
+          "rotation": "up",
+          "pinId": "cb77f2e2-89ea-4b0d-8bf7-fd059dc4d306",
+          "name": "CLK",
+          "jamNotation": ">",
+          "note": "",
+          "pinType": "input",
+          "pinSide": "left",
+          "bitWidth": 1,
+          "inverted": false,
+          "index": 0,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "symbolId": "69aedd88-34cc-447c-92ad-a453cad93071",
+          "x": 4,
+          "y": 10,
+          "rotation": "up",
+          "pinId": "599d8776-3b59-4fb1-8a57-7e6110eab7f3",
+          "name": "Data",
+          "jamNotation": "D",
+          "note": "",
+          "pinType": "input",
+          "pinSide": "left",
+          "bitWidth": 1,
+          "inverted": false,
+          "index": 0,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "symbolId": "844888cc-346b-437b-968b-448d0c427b48",
+          "x": 41,
+          "y": 3,
+          "rotation": "up",
+          "pinId": "707d640b-db82-4749-8c49-600cf370a459",
+          "name": "Q",
+          "jamNotation": "Q",
+          "note": "",
+          "pinType": "output",
+          "pinSide": "right",
+          "bitWidth": 1,
+          "inverted": false,
+          "index": 0,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "symbolId": "123c1c2f-7bfe-4b4d-a064-6d6c9a4d12cc",
+          "x": 41,
+          "y": 9,
+          "rotation": "up",
+          "pinId": "844de9c4-b2df-4415-b211-4001f56cb27b",
+          "name": "¬Q",
+          "jamNotation": "¬Q",
+          "note": "",
+          "pinType": "output",
+          "pinSide": "right",
+          "bitWidth": 1,
+          "inverted": false,
+          "index": 0,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "symbolId": "5d1a68da-85a4-427d-a200-a0ebe6920557",
+          "x": 4,
+          "y": 15,
+          "rotation": "up",
+          "pinId": "811d4ffe-59c5-4934-84d9-5184d476dc84",
+          "name": "Reset",
+          "jamNotation": "R",
+          "note": "",
+          "pinType": "input",
+          "pinSide": "bottom",
+          "bitWidth": 1,
+          "inverted": false,
+          "index": 0,
+          "width": 2,
+          "height": 2
+        }
+      ],
+      "elements": [
+        {
+          "symbolId": "7d75dd47-96b0-482f-8547-3e668b8b6c24",
+          "x": 19,
+          "y": 8,
+          "rotation": "up",
+          "kind": "gate",
+          "gateType": "and",
+          "inputCount": 2,
+          "invertedOutput": true,
+          "color": null,
+          "note": ""
+        },
+        {
+          "symbolId": "7d3808cd-6121-43c9-89f8-7d7908b19846",
+          "x": 27,
+          "y": 2,
+          "rotation": "up",
+          "kind": "gate",
+          "gateType": "and",
+          "inputCount": 2,
+          "invertedOutput": true,
+          "color": null,
+          "note": ""
+        },
+        {
+          "symbolId": "c7b77c93-d373-4958-8bbe-ea7d74960cb6",
+          "x": 19,
+          "y": 2,
+          "rotation": "up",
+          "kind": "gate",
+          "gateType": "and",
+          "inputCount": 3,
+          "invertedOutput": true,
+          "color": null,
+          "note": ""
+        },
+        {
+          "symbolId": "aecc3c92-bab7-4a50-9c96-30e2d62ad174",
+          "x": 27,
+          "y": 8,
+          "rotation": "up",
+          "kind": "gate",
+          "gateType": "and",
+          "inputCount": 2,
+          "invertedOutput": true,
+          "color": null,
+          "note": ""
+        },
+        {
+          "symbolId": "98b5c5ee-f023-4a0f-93b7-5531ea0f3cd0",
+          "x": 35,
+          "y": 2,
+          "rotation": "up",
+          "kind": "gate",
+          "gateType": "and",
+          "inputCount": 2,
+          "invertedOutput": true,
+          "color": null,
+          "note": ""
+        },
+        {
+          "symbolId": "f190da4f-e9c7-4826-8b6e-1a646be677e6",
+          "x": 35,
+          "y": 8,
+          "rotation": "up",
+          "kind": "gate",
+          "gateType": "and",
+          "inputCount": 3,
+          "invertedOutput": true,
+          "color": null,
+          "note": ""
+        },
+        {
+          "symbolId": "92618b66-1075-4837-81da-cda2c690966d",
+          "x": 8,
+          "y": 14,
+          "rotation": "up",
+          "kind": "gate",
+          "gateType": "not",
+          "inputCount": 1,
+          "invertedOutput": true,
+          "color": null,
+          "note": ""
+        },
+        {
+          "symbolId": "42e4ca28-7228-42fd-a20b-4f038ff5eed3",
+          "x": 13,
+          "y": 13,
+          "rotation": "up",
+          "kind": "gate",
+          "gateType": "and",
+          "inputCount": 2,
+          "invertedOutput": false,
+          "color": null,
+          "note": ""
+        }
+      ],
+      "wires": [
+        {
+          "wireId": "61ae23c2-6764-4c4f-8acc-e8f9b75662d5",
+          "x1": 22,
+          "y1": 10,
+          "x2": 23,
+          "y2": 10
+        },
+        {
+          "wireId": "b90515e0-d297-4a99-a50d-283ecb13719c",
+          "x1": 23,
+          "y1": 10,
+          "x2": 23,
+          "y2": 8
+        },
+        {
+          "wireId": "33816ed0-e296-4f61-a56a-a059c7db77ae",
+          "x1": 23,
+          "y1": 8,
+          "x2": 18,
+          "y2": 6
+        },
+        {
+          "wireId": "7bde0d3f-bc8a-4bc2-adce-4ae3077c836a",
+          "x1": 18,
+          "y1": 6,
+          "x2": 18,
+          "y2": 5
+        },
+        {
+          "wireId": "b3df092a-c336-42a1-8560-f133f5ff4cee",
+          "x1": 18,
+          "y1": 5,
+          "x2": 19,
+          "y2": 5
+        },
+        {
+          "wireId": "c7f0a949-1e18-4a0b-9422-2dcbe278f0ce",
+          "x1": 22,
+          "y1": 4,
+          "x2": 23,
+          "y2": 4
+        },
+        {
+          "wireId": "8bcb26f8-42c9-409a-a607-480a98f3527e",
+          "x1": 23,
+          "y1": 6,
+          "x2": 18,
+          "y2": 8
+        },
+        {
+          "wireId": "e5b4dee9-ee95-4549-9789-1d66c4936054",
+          "x1": 18,
+          "y1": 8,
+          "x2": 18,
+          "y2": 9
+        },
+        {
+          "wireId": "680baa0a-cdc8-4600-a750-b555c12e7b00",
+          "x1": 18,
+          "y1": 9,
+          "x2": 19,
+          "y2": 9
+        },
+        {
+          "wireId": "bb7e940a-5630-42dc-91ba-fb09301a5327",
+          "x1": 23,
+          "y1": 4,
+          "x2": 23,
+          "y2": 6
+        },
+        {
+          "wireId": "a70c41ec-f670-4ef0-8010-8b75118d4420",
+          "x1": 30,
+          "y1": 4,
+          "x2": 31,
+          "y2": 4
+        },
+        {
+          "wireId": "2c69bbc8-34e0-4b4c-8a19-74ab9539eed4",
+          "x1": 31,
+          "y1": 4,
+          "x2": 31,
+          "y2": 6
+        },
+        {
+          "wireId": "3572edff-368f-4286-8d50-0d069622cbcc",
+          "x1": 31,
+          "y1": 6,
+          "x2": 26,
+          "y2": 8
+        },
+        {
+          "wireId": "a813ec92-8708-438c-a75b-404e1f7dd8d9",
+          "x1": 26,
+          "y1": 8,
+          "x2": 26,
+          "y2": 9
+        },
+        {
+          "wireId": "e586ac2d-9a1b-4449-b32c-e284cd6c4996",
+          "x1": 26,
+          "y1": 9,
+          "x2": 27,
+          "y2": 9
+        },
+        {
+          "wireId": "5e50872c-6a54-4fb5-83b4-f9a885bf67f8",
+          "x1": 30,
+          "y1": 10,
+          "x2": 31,
+          "y2": 10
+        },
+        {
+          "wireId": "f6c3023f-c9b5-4d3d-bc08-c16d6e9592ab",
+          "x1": 31,
+          "y1": 10,
+          "x2": 31,
+          "y2": 8
+        },
+        {
+          "wireId": "af828703-89f9-43a7-9373-a48c6d2c6c7e",
+          "x1": 31,
+          "y1": 8,
+          "x2": 26,
+          "y2": 6
+        },
+        {
+          "wireId": "fc17507c-ae56-483c-8b88-67654a1a2daa",
+          "x1": 26,
+          "y1": 6,
+          "x2": 26,
+          "y2": 5
+        },
+        {
+          "wireId": "d1899519-4444-4c66-854c-da15304f885b",
+          "x1": 26,
+          "y1": 5,
+          "x2": 27,
+          "y2": 5
+        },
+        {
+          "wireId": "d8dad6e8-1dac-4d29-b64b-27fd5db798ce",
+          "x1": 38,
+          "y1": 4,
+          "x2": 39,
+          "y2": 4
+        },
+        {
+          "wireId": "222a081d-f3ca-4258-9f1a-f746209dc1f1",
+          "x1": 38,
+          "y1": 10,
+          "x2": 39,
+          "y2": 10
+        },
+        {
+          "wireId": "03edf27d-47eb-4447-b44a-1518413df15f",
+          "x1": 39,
+          "y1": 4,
+          "x2": 39,
+          "y2": 6
+        },
+        {
+          "wireId": "a58b9198-6dc0-4cd7-8398-39b8adfd856b",
+          "x1": 39,
+          "y1": 6,
+          "x2": 34,
+          "y2": 8
+        },
+        {
+          "wireId": "2a0c0fec-f7ea-4f42-bf3f-1f58ab8667ec",
+          "x1": 34,
+          "y1": 8,
+          "x2": 34,
+          "y2": 9
+        },
+        {
+          "wireId": "1b805c66-a21f-4f89-9280-45d53327b48e",
+          "x1": 34,
+          "y1": 9,
+          "x2": 35,
+          "y2": 9
+        },
+        {
+          "wireId": "0b5ed650-9c58-499d-b130-5ddda7a09124",
+          "x1": 39,
+          "y1": 10,
+          "x2": 39,
+          "y2": 8
+        },
+        {
+          "wireId": "1f25170a-7a9c-4e8c-b2e9-173847528dc5",
+          "x1": 39,
+          "y1": 8,
+          "x2": 34,
+          "y2": 6
+        },
+        {
+          "wireId": "93f4fcf0-7d61-4f46-bcf6-62d6e1944aac",
+          "x1": 34,
+          "y1": 6,
+          "x2": 34,
+          "y2": 5
+        },
+        {
+          "wireId": "8ec7086b-fa90-4710-91d2-300216019bb6",
+          "x1": 34,
+          "y1": 5,
+          "x2": 35,
+          "y2": 5
+        },
+        {
+          "wireId": "ef8163c6-9ee0-45d1-a6bb-3759b4e4c99c",
+          "x1": 19,
+          "y1": 3,
+          "x2": 18,
+          "y2": 3
+        },
+        {
+          "wireId": "2ea79061-afbf-4200-901c-1a4849e956b7",
+          "x1": 18,
+          "y1": 3,
+          "x2": 18,
+          "y2": 2
+        },
+        {
+          "wireId": "12f3b977-1b22-4278-b631-de8a1085e24b",
+          "x1": 17,
+          "y1": 4,
+          "x2": 19,
+          "y2": 4
+        },
+        {
+          "wireId": "7463e517-34b2-44d0-bcdf-e9733645e18d",
+          "x1": 18,
+          "y1": 9,
+          "x2": 18,
+          "y2": 12
+        },
+        {
+          "wireId": "d402aae0-a02b-48be-9fd1-faebbc2a4502",
+          "x1": 18,
+          "y1": 12,
+          "x2": 32,
+          "y2": 12
+        },
+        {
+          "wireId": "457c1d64-6a22-49ec-96f4-aa7d2f0e4be2",
+          "x1": 32,
+          "y1": 12,
+          "x2": 32,
+          "y2": 11
+        },
+        {
+          "wireId": "79da0864-fc23-4263-a885-2ae910e877b2",
+          "x1": 32,
+          "y1": 11,
+          "x2": 35,
+          "y2": 11
+        },
+        {
+          "wireId": "3fa653e0-1574-4ebf-ad06-12c0b86b22f3",
+          "x1": 32,
+          "y1": 2,
+          "x2": 18,
+          "y2": 2
+        },
+        {
+          "wireId": "69c82d41-5943-48f1-9394-db4d7fe32d2d",
+          "x1": 23,
+          "y1": 8,
+          "x2": 24,
+          "y2": 8
+        },
+        {
+          "wireId": "71f6bca3-212d-44dd-9614-d9d198d19a4f",
+          "x1": 24,
+          "y1": 13,
+          "x2": 17,
+          "y2": 13
+        },
+        {
+          "wireId": "2df1d99f-2584-47d4-93d2-03eb6b2f776e",
+          "x1": 17,
+          "y1": 13,
+          "x2": 17,
+          "y2": 4
+        },
+        {
+          "wireId": "90ea945f-9ff2-41fd-8fa0-04f60d656684",
+          "x1": 31,
+          "y1": 8,
+          "x2": 32,
+          "y2": 8
+        },
+        {
+          "wireId": "52386873-3be0-453d-a397-12e6fc3113ef",
+          "x1": 24,
+          "y1": 8,
+          "x2": 24,
+          "y2": 3
+        },
+        {
+          "wireId": "0bffddc2-1819-4727-ab77-aede2b57de48",
+          "x1": 24,
+          "y1": 3,
+          "x2": 27,
+          "y2": 3
+        },
+        {
+          "wireId": "6032cdb8-c154-439f-ab54-dbf72de138e5",
+          "x1": 32,
+          "y1": 8,
+          "x2": 32,
+          "y2": 3
+        },
+        {
+          "wireId": "299219fe-a52b-4906-b137-0b27f73b1faa",
+          "x1": 32,
+          "y1": 3,
+          "x2": 35,
+          "y2": 3
+        },
+        {
+          "wireId": "cc1900fa-df0f-475f-b8f6-f6ddd17d196a",
+          "x1": 32,
+          "y1": 2,
+          "x2": 32,
+          "y2": 3
+        },
+        {
+          "wireId": "40b69ce4-9906-43fb-9cd7-0ea90d5433d5",
+          "x1": 24,
+          "y1": 13,
+          "x2": 24,
+          "y2": 11
+        },
+        {
+          "wireId": "5513eb89-8861-4e14-823f-2be32a8fe10d",
+          "x1": 24,
+          "y1": 11,
+          "x2": 27,
+          "y2": 11
+        },
+        {
+          "wireId": "9c6e545e-6e72-4101-9b30-c6c5a3af82d2",
+          "x1": 19,
+          "y1": 11,
+          "x2": 6,
+          "y2": 11
+        },
+        {
+          "wireId": "bc75c877-6f70-4965-af5e-2ab80f231c21",
+          "x1": 39,
+          "y1": 4,
+          "x2": 41,
+          "y2": 4
+        },
+        {
+          "wireId": "0efbbcb3-7857-4f20-aa6d-964d1281564e",
+          "x1": 39,
+          "y1": 10,
+          "x2": 41,
+          "y2": 10
+        },
+        {
+          "wireId": "94dcb50f-f82f-4b0c-998c-7b302effbc73",
+          "x1": 13,
+          "y1": 14,
+          "x2": 11,
+          "y2": 14
+        },
+        {
+          "wireId": "d9edb60f-5419-4eaf-a4c2-8c09c0c2e405",
+          "x1": 11,
+          "y1": 16,
+          "x2": 12,
+          "y2": 16
+        },
+        {
+          "wireId": "36ca9643-14d0-4ea7-8811-86f1cf923ce5",
+          "x1": 12,
+          "y1": 16,
+          "x2": 12,
+          "y2": 17
+        },
+        {
+          "wireId": "74671255-7642-4dc9-b732-972295569970",
+          "x1": 12,
+          "y1": 16,
+          "x2": 13,
+          "y2": 16
+        },
+        {
+          "wireId": "e4e6617f-215f-45bd-9721-754536a6ab45",
+          "x1": 6,
+          "y1": 16,
+          "x2": 8,
+          "y2": 16
+        },
+        {
+          "wireId": "8bb7b5c4-7366-4fec-a887-854a160caf42",
+          "x1": 6,
+          "y1": 4,
+          "x2": 11,
+          "y2": 4
+        },
+        {
+          "wireId": "d1fdc224-02e3-4f7b-a3fd-a545c51fdff0",
+          "x1": 11,
+          "y1": 4,
+          "x2": 11,
+          "y2": 14
+        },
+        {
+          "wireId": "b738790d-78a4-4ab5-81e2-ea1eba76ae34",
+          "x1": 16,
+          "y1": 15,
+          "x2": 17,
+          "y2": 15
+        },
+        {
+          "wireId": "24b19b7c-78a0-417b-bb7b-3d90b1091831",
+          "x1": 17,
+          "y1": 15,
+          "x2": 17,
+          "y2": 13
+        },
+        {
+          "wireId": "e8b5b1e0-d98e-4d7e-b51a-25c59ae03926",
+          "x1": 12,
+          "y1": 17,
+          "x2": 34,
+          "y2": 17
+        },
+        {
+          "wireId": "491ddcaf-c3ec-4319-b6ce-66d0517f5dbf",
+          "x1": 34,
+          "y1": 17,
+          "x2": 34,
+          "y2": 10
+        },
+        {
+          "wireId": "f87ca579-0f46-4d7e-9743-a7468daa6374",
+          "x1": 34,
+          "y1": 10,
+          "x2": 35,
+          "y2": 10
+        }
+      ],
+      "textNotes": []
+    }
+  ]
+}

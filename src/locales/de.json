@@ -224,6 +224,8 @@
       "viewOptionsTooltip": "Startverhalten, Standard-Taktfrequenz und Projektverzeichnisse konfigurieren",
       "helpManual": "Benutzerhandbuch / Online-Hilfe",
       "helpManualTooltip": "Öffnet das vollständige Benutzerhandbuch in einem neuen Tab (F1)",
+      "helpOpenExternalQuest": "Externes Quest öffnen...",
+      "helpOpenExternalQuestTooltip": "Lädt ein lokales Quest-Paket (Ordner, Einzelfiles oder ZIP-Archiv) in die interaktive Hilfe",
       "helpPrivacy": "Datenschutz (GDPR)...",
       "helpPrivacyTooltip": "Hinweise zu Datenverarbeitung, Hosting und Verantwortlichem",
       "helpShortcuts": "Tastaturkürzel & Über Logic Circuit Web...",
@@ -1160,6 +1162,7 @@
       "selectConductor": "Gesamte Leitung / Netz auswählen",
       "splitWire": "Leitung hier auftrennen",
       "splitWireTooltip": "Nur innerhalb eines Leitungssegments verfügbar",
+      "questLocked": "Quest-Schnittstelle (fixiert)",
       "shortcutCut": "Strg+X",
       "shortcutCopy": "Strg+C",
       "shortcutPaste": "Strg+V",
@@ -1753,5 +1756,21 @@
     "localCopyTitle": "Unabhängiger lokaler Weiterbetrieb",
     "localCopyBody": "Dein aktuell angezeigter Projektstand bleibt als eigenständige lokale Kopie erhalten und kann frei weiterbearbeitet und gespeichert werden (ohne automatisches Backporting).",
     "okButton": "Verstanden"
+  },
+  "externalQuestDialog": {
+    "title": "Externes Quest öffnen",
+    "description": "Öffne ein lokales Quest oder ein ganzes Übungsblatt als Ordner, Einzelfiles (.md, .quest.json, .lcweb) oder ZIP-Archiv. Alle Dateien bleiben lokal im Browser.",
+    "dropHint": "ZIP-Archiv (.zip / .lcquest.zip) hier ablegen oder Quelle auswählen:",
+    "pickZip": "ZIP-Datei wählen...",
+    "pickFolder": "Ordner wählen...",
+    "pickFiles": "Einzelfiles wählen...",
+    "selectedSource": "Ausgewählte Quelle",
+    "parsing": "Quest-Paket wird geprüft...",
+    "validationErrorTitle": "Quest-Paket ungültig",
+    "packageHash": "Paket-Hash",
+    "storeError": "Das Quest-Paket konnte nicht im Browser zwischengespeichert werden.",
+    "openGuide": "Anleitung: Eigene Quests",
+    "openQuest": "Quest öffnen",
+    "openPack": "Quest-Paket öffnen"
   }
 }

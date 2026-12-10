@@ -22,7 +22,7 @@
 
     // Clean Explorer: Hide Things we don't care about
     "files.exclude": {
-      ".continue": true,
+      ".continue": false,
       ".git": true,
       ".github": true,
       "dist": false, // sometimes useful to see, hide when not necessary

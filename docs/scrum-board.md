@@ -22,7 +22,7 @@ kanban
 
 ## ✅ Abgeschlossene User Stories & Releases
 
-Sämtliche für **Version 1.0.0**, **Version 1.1.0**, **Version 1.2.0**, **Version 1.3.0**, **Version 1.3.1**, **Version 1.3.2**, **Version 1.3.3** und **Version 1.3.4** abgeschlossenen User Stories (`US-001` bis `US-032`, `US-034`, `US-035`, `US-036`, `US-037` sowie `US-038`), Tasks (`T-001` bis `T-127`) und behobenen Bugs (`B-001` bis `B-008`) sind in der Release-Chronik (`docs/history.md`) erfasst:
+Sämtliche für **Version 1.0.0**, **Version 1.1.0**, **Version 1.2.0**, **Version 1.3.0**, **Version 1.3.1**, **Version 1.3.2**, **Version 1.3.3**, **Version 1.3.4** und **Version 1.4.0** abgeschlossenen User Stories (`US-001` bis `US-032`, `US-034` bis `US-039`), Tasks (`T-001` bis `T-134`) und behobenen Bugs (`B-001` bis `B-008`) sind in der Release-Chronik (`docs/history.md`) erfasst:
 
 👉 **[📜 Was bisher geschah – Release-Chronik (`docs/history.md`)](history.md)**
 
@@ -34,7 +34,6 @@ Sämtliche für **Version 1.0.0**, **Version 1.1.0**, **Version 1.2.0**, **Versi
 
 | Story | Titel | Priorität | Geplante Tasks | Kurzbeschreibung |
 | :--- | :--- | :--- | :--- | :--- |
-| **[US-039](user_stories/US-039-interaktive-schaltungs-quests-und-uebungsaufgaben.md)** | Interaktive Schaltungs-Quests & automatische Lösungsprüfung | Niedrig | *(offen)* | Aufgaben-Modus in `circuit-sandbox` (z. B. *„Vervollständige den Volladdierer“*) mit fixierten Schnittstellen-Pins und clientseitigen Unit-Tests zur automatischen Lösungsprüfung. |
 | **[US-033](user_stories/US-033-host-autoritative-live-simulation-fuer-gaeste.md)** | Host-autoritative Live-Simulation für Gäste | Niedrig | *(offen)* | Gemeinsame Live-Simulation auf dem Host mit Backpressure-gesteuertem Snapshot-/Delta-Streaming an Gäste, freier Sub-Schaltungs-Inspektion und Weiterleitung autorisierter Button-/Sensor-Eingaben. |
 
 ---

@@ -82,6 +82,7 @@ export type MainMenuProps = React.ComponentPropsWithoutRef<"div"> & {
   onOpenPrivacy?: () => void;
   onOpenHelp: () => void;
   onOpenOnlineHelp?: () => void;
+  onOpenExternalQuest?: () => void;
   onOpenByoSidecar?: () => void;
   onOpenSidecarDownload?: () => void;
   isCollabDisabled?: boolean;
@@ -154,6 +155,7 @@ const MainMenu = styled(({
   onOpenPrivacy,
   onOpenHelp,
   onOpenOnlineHelp,
+  onOpenExternalQuest,
   onOpenByoSidecar,
   onOpenSidecarDownload,
   isCollabDisabled,
@@ -618,6 +620,13 @@ const MainMenu = styled(({
               onSelect: onOpenOnlineHelp ?? (() => openHelp()),
             },
             {
+              id: "help-open-external-quest",
+              label: t("menu.items.helpOpenExternalQuest"),
+              disabled: !onOpenExternalQuest,
+              tooltip: t("menu.items.helpOpenExternalQuestTooltip"),
+              onSelect: onOpenExternalQuest,
+            },
+            {
               id: "help-privacy",
               label: t("menu.items.helpPrivacy"),
               tooltip: t("menu.items.helpPrivacyTooltip"),
@@ -686,6 +695,7 @@ const MainMenu = styled(({
       onLoadDemo,
       onNewProject,
       onOpenByoSidecar,
+      onOpenExternalQuest,
       onOpenHelp,
       onOpenOnlineHelp,
       onOpenOptions,

@@ -1,0 +1,48 @@
+{
+  "id": "comparator-2bit",
+  "difficulty": "intermediate",
+  "title": {
+    "de": "2-Bit-Vergleicher (A == B)",
+    "en": "2-Bit Comparator (A == B)"
+  },
+  "summary": {
+    "de": "Prüfe, ob die 2-Bit-Zahl (A1, A0) exakt gleich der 2-Bit-Zahl (B1, B0) ist.",
+    "en": "Check whether the 2-bit number (A1, A0) equals the 2-bit number (B1, B0)."
+  },
+  "starterSrc": "lcweb/quests/comparator-2bit.lcweb",
+  "palette": ["not", "and", "or", "xor", "xnor"],
+  "constraints": {
+    "parGates": 3
+  },
+  "hints": [
+    {
+      "de": "Zwei einzelne Bits sind genau dann gleich, wenn ihr XNOR (NOT XOR) den Wert 1 liefert.",
+      "en": "Two single bits are equal if and only if their XNOR (NOT XOR) evaluates to 1."
+    },
+    {
+      "de": "Prüfe (A1 XNOR B1) und (A0 XNOR B0) und verknüpfe beide Ergebnisse mit einem AND-Gatter (3 Gatter).",
+      "en": "Check (A1 XNOR B1) and (A0 XNOR B0), then combine both results with an AND gate (3 gates)."
+    }
+  ],
+  "tests": {
+    "mode": "combinational",
+    "vectors": [
+      { "label": "00 == 00", "inputs": { "A1": 0, "A0": 0, "B1": 0, "B0": 0 }, "expected": { "Eq": 1 } },
+      { "label": "00 == 01", "inputs": { "A1": 0, "A0": 0, "B1": 0, "B0": 1 }, "expected": { "Eq": 0 } },
+      { "label": "00 == 10", "inputs": { "A1": 0, "A0": 0, "B1": 1, "B0": 0 }, "expected": { "Eq": 0 } },
+      { "label": "00 == 11", "inputs": { "A1": 0, "A0": 0, "B1": 1, "B0": 1 }, "expected": { "Eq": 0 } },
+      { "label": "01 == 00", "inputs": { "A1": 0, "A0": 1, "B1": 0, "B0": 0 }, "expected": { "Eq": 0 } },
+      { "label": "01 == 01", "inputs": { "A1": 0, "A0": 1, "B1": 0, "B0": 1 }, "expected": { "Eq": 1 } },
+      { "label": "01 == 10", "inputs": { "A1": 0, "A0": 1, "B1": 1, "B0": 0 }, "expected": { "Eq": 0 } },
+      { "label": "01 == 11", "inputs": { "A1": 0, "A0": 1, "B1": 1, "B0": 1 }, "expected": { "Eq": 0 } },
+      { "label": "10 == 00", "inputs": { "A1": 1, "A0": 0, "B1": 0, "B0": 0 }, "expected": { "Eq": 0 } },
+      { "label": "10 == 01", "inputs": { "A1": 1, "A0": 0, "B1": 0, "B0": 1 }, "expected": { "Eq": 0 } },
+      { "label": "10 == 10", "inputs": { "A1": 1, "A0": 0, "B1": 1, "B0": 0 }, "expected": { "Eq": 1 } },
+      { "label": "10 == 11", "inputs": { "A1": 1, "A0": 0, "B1": 1, "B0": 1 }, "expected": { "Eq": 0 } },
+      { "label": "11 == 00", "inputs": { "A1": 1, "A0": 1, "B1": 0, "B0": 0 }, "expected": { "Eq": 0 } },
+      { "label": "11 == 01", "inputs": { "A1": 1, "A0": 1, "B1": 0, "B0": 1 }, "expected": { "Eq": 0 } },
+      { "label": "11 == 10", "inputs": { "A1": 1, "A0": 1, "B1": 1, "B0": 0 }, "expected": { "Eq": 0 } },
+      { "label": "11 == 11", "inputs": { "A1": 1, "A0": 1, "B1": 1, "B0": 1 }, "expected": { "Eq": 1 } }
+    ]
+  }
+}

@@ -124,12 +124,14 @@ import {
   deleteEntities,
   pushDelta,
 } from "./historyManager";
+import { isQuestLockedSymbol } from "../../help/quests/questMarkers";
 
 type CircuitContextProviderProps = {
   children: React.ReactNode;
   initialProject?: CircuitProject;
   initialCircuitId?: string;
   isSandbox?: boolean;
+  isQuestMode?: boolean;
   initialCleanUpVisualization?: boolean;
   initialWireStateVisualization?: boolean;
 };
@@ -251,9 +253,26 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
   initialProject,
   initialCircuitId,
   isSandbox = false,
+  isQuestMode = false,
   initialCleanUpVisualization,
   initialWireStateVisualization,
 }) => {
+  const isQuestModeRef = React.useRef<boolean>(isQuestMode);
+  isQuestModeRef.current = isQuestMode;
+
+  const isSymbolQuestLocked = React.useCallback(
+    (symbolId: string): boolean => {
+      if (!isQuestModeRef.current) {
+        return false;
+      }
+      const currentProj = projectRef.current;
+      const symbol =
+        currentProj.circuitSymbols.find((s) => s.circuitSymbolId === symbolId) ??
+        currentProj.logicalCircuits.flatMap((lc) => lc.circuitSymbols).find((s) => s.circuitSymbolId === symbolId);
+      return Boolean(symbol && isQuestLockedSymbol(symbol));
+    },
+    [],
+  );
   const [appSettings, setAppSettingsState] = React.useState<AppSettings>(() => loadAppSettings());
   const appSettingsRef = React.useRef<AppSettings>(appSettings);
   appSettingsRef.current = appSettings;
@@ -907,14 +926,18 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
         }
       }
 
-      if (payload.symbols.length === 0 && payload.textNotes.length === 0 && uniqueWires.length === 0) {
+      const allowedSymbols = isQuestModeRef.current
+        ? payload.symbols.filter((entry) => !isQuestLockedSymbol(entry.symbol))
+        : payload.symbols;
+
+      if (allowedSymbols.length === 0 && payload.textNotes.length === 0 && uniqueWires.length === 0) {
         return { symbols: [], textNotes: [], wires: [] };
       }
 
       const delta: CircuitDelta = {
         type: "add",
         logicalCircuitId: targetCircuitId,
-        symbols: payload.symbols,
+        symbols: allowedSymbols,
         textNotes: payload.textNotes,
         wires: uniqueWires.length > 0 ? uniqueWires : undefined,
       };
@@ -1298,7 +1321,7 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
       const symbol =
         currentProject.circuitSymbols.find((s) => s.circuitSymbolId === symbolId) ??
         currentProject.logicalCircuits.flatMap((lc) => lc.circuitSymbols).find((s) => s.circuitSymbolId === symbolId);
-      if (!symbol) {
+      if (!symbol || isSymbolQuestLocked(symbolId)) {
         return null;
       }
 
@@ -1974,7 +1997,7 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
       const symbol =
         currentProject.circuitSymbols.find((s) => s.circuitSymbolId === symbolId) ??
         currentProject.logicalCircuits.flatMap((lc) => lc.circuitSymbols).find((s) => s.circuitSymbolId === symbolId);
-      if (!symbol) {
+      if (!symbol || isSymbolQuestLocked(symbolId)) {
         return null;
       }
 
@@ -2153,15 +2176,22 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
         return;
       }
 
+      const filteredMoves = isQuestModeRef.current
+        ? moves.filter((m) => !isSymbolQuestLocked(m.symbolId))
+        : moves;
+      if (filteredMoves.length === 0) {
+        return;
+      }
+
       const currentProj = projectRef.current;
-      const moveMap = new Map(moves.map((m) => [m.symbolId, m.gridPoint]));
+      const moveMap = new Map(filteredMoves.map((m) => [m.symbolId, m.gridPoint]));
       const symbolPositions: { symbolId: string; before: GridPoint; after: GridPoint }[] = [];
       const movedJamShifts = new Map<string, { dx: number; dy: number }>();
       let dx = 0;
       let dy = 0;
       let logicalCircuitId = currentCircuitIdRef.current;
 
-      for (const m of moves) {
+      for (const m of filteredMoves) {
         const existing = currentProj.circuitSymbols.find((s) => s.circuitSymbolId === m.symbolId);
         if (existing && (existing.x !== m.gridPoint.x || existing.y !== m.gridPoint.y)) {
           dx = m.gridPoint.x - existing.x;
@@ -2373,7 +2403,9 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
         return { symbols: [], textNotes: [], wires: [], removedWireIds: [] };
       }
 
-      const movedSymbols = targetCircuit.circuitSymbols.filter((s) => symIdSet.has(s.circuitSymbolId));
+      const movedSymbols = targetCircuit.circuitSymbols.filter(
+        (s) => symIdSet.has(s.circuitSymbolId) && (!isQuestModeRef.current || !isQuestLockedSymbol(s)),
+      );
       const movedNotes = targetCircuit.textNotes.filter((n) => noteIdSet.has(n.textNoteId));
       const explicitWires = targetCircuit.wires.filter((w) => wireIdSet.has(w.wireId));
 
@@ -2521,7 +2553,9 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
         return;
       }
 
-      const symTargets = targetCircuit.circuitSymbols.filter((s) => targetSymSet.has(s.circuitSymbolId));
+      const symTargets = targetCircuit.circuitSymbols.filter(
+        (s) => targetSymSet.has(s.circuitSymbolId) && (!isQuestModeRef.current || !isQuestLockedSymbol(s)),
+      );
       const noteTargets = targetCircuit.textNotes.filter((n) => targetNoteSet.has(n.textNoteId));
       const wireTargets = targetCircuit.wires.filter((w) => targetWireSet.has(w.wireId));
       if (symTargets.length === 0 && noteTargets.length === 0 && wireTargets.length === 0) {
@@ -2866,7 +2900,7 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
       const currentProj = projectRef.current;
 
       const removedSymbols = currentProj.circuitSymbols
-        .filter((s) => symSet.has(s.circuitSymbolId))
+        .filter((s) => symSet.has(s.circuitSymbolId) && (!isQuestModeRef.current || !isQuestLockedSymbol(s)))
         .map((symbol) => ({
           symbol,
           circuit: symbol.circuit,
@@ -3614,6 +3648,8 @@ const CircuitContextProvider: React.FC<CircuitContextProviderProps> = ({
     <CircuitContext.Provider
       value={{
         isSandbox: Boolean(isSandbox),
+        isQuestMode: Boolean(isQuestMode),
+        isSymbolQuestLocked,
         sandboxInstanceId,
         get project() {
           return projectRef.current ?? project;

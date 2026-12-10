@@ -1,0 +1,40 @@
+{
+  "id": "full-adder",
+  "difficulty": "intermediate",
+  "title": {
+    "de": "Volladdierer",
+    "en": "Full Adder"
+  },
+  "summary": {
+    "de": "Addiere A, B und den Eingangsübertrag Cin zu Summe (Sum) und Ausgangsübertrag (Carry).",
+    "en": "Add A, B, and carry-in Cin to produce Sum and carry-out Carry."
+  },
+  "starterSrc": "lcweb/quests/full-adder.lcweb",
+  "palette": ["not", "and", "or", "xor"],
+  "constraints": {
+    "parGates": 5
+  },
+  "hints": [
+    {
+      "de": "Baue den Volladdierer aus zwei Halbaddierern: Erst S1 = A XOR B und C1 = A AND B, dann Sum = S1 XOR Cin.",
+      "en": "Build the full adder from two half adders: first S1 = A XOR B and C1 = A AND B, then Sum = S1 XOR Cin."
+    },
+    {
+      "de": "Der Ausgangsübertrag Carry entsteht über (S1 AND Cin) OR C1 (zusammen genau 5 Gatter).",
+      "en": "The carry-out Carry is formed by (S1 AND Cin) OR C1 (5 gates total)."
+    }
+  ],
+  "tests": {
+    "mode": "combinational",
+    "vectors": [
+      { "label": "0+0+0", "inputs": { "A": 0, "B": 0, "Cin": 0 }, "expected": { "Sum": 0, "Carry": 0 } },
+      { "label": "0+0+1", "inputs": { "A": 0, "B": 0, "Cin": 1 }, "expected": { "Sum": 1, "Carry": 0 } },
+      { "label": "0+1+0", "inputs": { "A": 0, "B": 1, "Cin": 0 }, "expected": { "Sum": 1, "Carry": 0 } },
+      { "label": "0+1+1", "inputs": { "A": 0, "B": 1, "Cin": 1 }, "expected": { "Sum": 0, "Carry": 1 } },
+      { "label": "1+0+0", "inputs": { "A": 1, "B": 0, "Cin": 0 }, "expected": { "Sum": 1, "Carry": 0 } },
+      { "label": "1+0+1", "inputs": { "A": 1, "B": 0, "Cin": 1 }, "expected": { "Sum": 0, "Carry": 1 } },
+      { "label": "1+1+0", "inputs": { "A": 1, "B": 1, "Cin": 0 }, "expected": { "Sum": 0, "Carry": 1 } },
+      { "label": "1+1+1", "inputs": { "A": 1, "B": 1, "Cin": 1 }, "expected": { "Sum": 1, "Carry": 1 } }
+    ]
+  }
+}
